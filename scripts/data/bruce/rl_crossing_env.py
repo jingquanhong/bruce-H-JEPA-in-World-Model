@@ -22,7 +22,7 @@ def inverse_rotate(q,v):
 class CrossingEnv:
     dt=.02
     def __init__(self,n_envs=256,seed=0,height=.01,center=.12,thickness=.02,friction=.8,body_height=.4,
-                 reward_version=2,goal_reset_prob=0.):
+                 reward_version=2,goal_reset_prob=0.,camera=False):
         import genesis as gs
         gs.init(backend=gs.gpu,seed=seed,logging_level='warning')
         self.n=n_envs;self.device=gs.device;self.height=height;self.center=center;self.thickness=thickness
@@ -36,6 +36,8 @@ class CrossingEnv:
             material=gs.materials.Rigid(friction=friction))
         self.robot=self.scene.add_entity(morph=gs.morphs.URDF(file=str(be.DEFAULT_URDF),default_armature=0.),
             material=gs.materials.Rigid(friction=friction))
+        self.camera=self.scene.add_camera(res=(640,480),pos=(1.0,-1.4,0.8),
+            lookat=(0.15,0.0,0.25),fov=45,GUI=False) if camera else None
         self.scene.build(n_envs=n_envs)
         self.robot.set_dofs_armature(np.full(10,.00182),dofs_idx_local=np.arange(6,16))
         self.robot.set_dofs_kp(np.zeros(22));self.robot.set_dofs_kv(np.zeros(22))
@@ -99,6 +101,7 @@ class CrossingEnv:
     @torch.no_grad()
     def step(self,action):
         old_pos=self.state[0][:,0].clone();old_min=self.state[6][:,:,0].min(1).values.clone()
+        old_foot_z=self.state[6][:,:,2].clone()  # 脚踝 z 快照，供差分奖励使用
         previous=self.action.clone();self.action=.5*self.action+.5*action.clamp(-2.,2.)
         target=self.nominal.expand(self.n,-1).clone();target[:,:10]+=self.action*self.scales
         target=torch.minimum(torch.maximum(target,self.lower+.01),self.upper-.01)
@@ -119,32 +122,76 @@ class CrossingEnv:
         self.hit|=contacts_now;self.elapsed+=1;self.observe()
         pos,quat,vel,ang,q,dq,foot,fv,contact=self.state
         up=1-2*(quat[:,1].square()+quat[:,2].square())
-        foot_clear=foot[:,:,0].min(1).values>self.center+self.thickness/2+.0435
-        goal_reached=foot_clear&(pos[:,0]>self.center+self.thickness/2+.065)
-        desired=torch.where(goal_reached,0.,.18)
-        if self.reward_version>=2:desired=((self.center+self.thickness/2+.1-pos[:,0])*2).clamp(-.1,.20)
-        good=goal_reached&(up>.98)&(vel.norm(dim=1)<.10)&contact.all(1)&(~self.hit)
-        self.hold=torch.where(good,self.hold+1,torch.zeros_like(self.hold))
-        terminal_success=self.hold>=50
-        screen_success=terminal_success&self.full_start
         fell=(pos[:,2]<.23)|(up<.65)|(pos[:,1].abs()>.32)|(pos[:,0]<-.25)|(pos[:,0]>1.)|(foot[:,:,1].abs().amax(1)>.24)
         timeout=self.elapsed>=300
-        reward=10*(pos[:,0]-old_pos).clamp(-.025,.025)+5*(foot[:,:,0].min(1).values-old_min).clamp(-.03,.03)
-        if self.reward_version>=2:
-            goal_x=self.center+self.thickness/2+.1
-            reward=8*((old_pos-goal_x).abs()-(pos[:,0]-goal_x).abs()).clamp(-.03,.03)
-            reward+=4*(foot[:,:,0].min(1).values.clamp(max=goal_x+.035)-old_min.clamp(max=goal_x+.035)).clamp(-.03,.03)
-            clean_goal=goal_reached&(~self.hit)
-            reward+=clean_goal.float()*(.06*torch.exp(-((pos[:,0]-goal_x)/.04).square())+.10*torch.exp(-vel.square().sum(1)/.025))
-            reward-=.02*(pos[:,0]-goal_x).abs()
-            fell|=pos[:,0]>goal_x+.35
-        reward+=.025+.025*up+.04*torch.exp(-((vel[:,0]-desired)/.25).square())
-        reward+=.02*torch.exp(-((pos[:,2]-float(self.row[2]))/.08).square())
-        reward-=.01*vel[:,1].square()+.005*ang.square().sum(1)
-        reward-=.003*(self.action-previous).square().sum(1)+.00005*effort
-        reward-=.01*(fv[:,:,:2].square().sum(2)*contact).sum(1)
-        reward-=.25*contacts_now.float()+3*fell.float()
-        reward+=(20 if self.reward_version>=2 else 80)*terminal_success.float()
+
+        if self.reward_version>=3:
+            # ---- 任务：跳上平台顶面并站稳（不是跨过去）----
+            # 脚踝应落在平台面内，脚底 z 到台面高度（踝 z ≈ height + SOLE）
+            import bruce_expert as _bx
+            sole_z=float(_bx.SOLE)
+            x_lo=self.center-self.thickness/2
+            x_hi=self.center+self.thickness/2
+            ankle_x=foot[:,:,0]                 # (n,2)
+            ankle_z=foot[:,:,2]
+            in_x=(ankle_x>=x_lo+.01)&(ankle_x<=x_hi-.01)
+            on_top=(ankle_z>=self.height+sole_z-.012)&(ankle_z<=self.height+sole_z+.020)
+            feet_on=in_x&on_top
+            both_on=feet_on.all(1)
+            goal_reached=both_on
+            desired=torch.where(goal_reached,0.,(self.center-pos[:,0]).clamp(-.2,.2))
+            good=goal_reached&(up>.98)&(vel.norm(dim=1)<.12)&(~self.hit)
+            self.hold=torch.where(good,self.hold+1,torch.zeros_like(self.hold))
+            terminal_success=self.hold>=50
+            screen_success=terminal_success&self.full_start
+            # 奖励：脚 x 靠近平台中心、脚 z 靠近台面、姿态竖直、站稳
+            cx=self.center
+            reward=torch.zeros(self.n,device=self.device)
+            # 位置势场：离平台中心越远持续扣分（站远处会一直亏，逼其前进）
+            reward+=.12*torch.exp(-((pos[:,0]-cx)/.18).square())
+            reward-=.06*(pos[:,0]-cx).abs().clamp(max=.5)
+            # 双脚 x 都往平台中心靠（势场形式，站远处持续亏）
+            tgt_x=cx
+            worst_x=(ankle_x-tgt_x).abs().amax(1)
+            reward+=.08*(.35-worst_x.clamp(max=.35))
+            # 脚高接近台面高度（用差分：只在改善时给，避免常驻刷分）
+            z_goal=self.height+sole_z
+            reward+=2*((old_foot_z-z_goal).abs().amax(1)-(foot[:,:,2]-z_goal).abs().amax(1)).clamp(-.02,.02)
+            # 只有真正达成才给奖励（去掉常驻项）
+            reward+=both_on.float()*.5
+            reward+=good.float()*.5
+            reward+=.01*up + .02*torch.exp(-vel.square().sum(1)/.03)
+            reward-=.01*vel[:,1].square()+.006*ang.square().sum(1)
+            reward-=.003*(self.action-previous).square().sum(1)+.00005*effort
+            reward-=.01*(fv[:,:,:2].square().sum(2)*contact).sum(1)
+            reward-=.30*contacts_now.float()+6*fell.float()
+            reward+=40*terminal_success.float()
+            reward-=.01*(pos[:,0]-cx).abs()
+        else:
+            foot_clear=foot[:,:,0].min(1).values>self.center+self.thickness/2+.0435
+            goal_reached=foot_clear&(pos[:,0]>self.center+self.thickness/2+.065)
+            desired=torch.where(goal_reached,0.,.18)
+            if self.reward_version>=2:desired=((self.center+self.thickness/2+.1-pos[:,0])*2).clamp(-.1,.20)
+            good=goal_reached&(up>.98)&(vel.norm(dim=1)<.10)&contact.all(1)&(~self.hit)
+            self.hold=torch.where(good,self.hold+1,torch.zeros_like(self.hold))
+            terminal_success=self.hold>=50
+            screen_success=terminal_success&self.full_start
+            reward=10*(pos[:,0]-old_pos).clamp(-.025,.025)+5*(foot[:,:,0].min(1).values-old_min).clamp(-.03,.03)
+            if self.reward_version>=2:
+                goal_x=self.center+self.thickness/2+.1
+                reward=8*((old_pos-goal_x).abs()-(pos[:,0]-goal_x).abs()).clamp(-.03,.03)
+                reward+=4*(foot[:,:,0].min(1).values.clamp(max=goal_x+.035)-old_min.clamp(max=goal_x+.035)).clamp(-.03,.03)
+                clean_goal=goal_reached&(~self.hit)
+                reward+=clean_goal.float()*(.06*torch.exp(-((pos[:,0]-goal_x)/.04).square())+.10*torch.exp(-vel.square().sum(1)/.025))
+                reward-=.02*(pos[:,0]-goal_x).abs()
+                fell|=pos[:,0]>goal_x+.35
+            reward+=.025+.025*up+.04*torch.exp(-((vel[:,0]-desired)/.25).square())
+            reward+=.02*torch.exp(-((pos[:,2]-float(self.row[2]))/.08).square())
+            reward-=.01*vel[:,1].square()+.005*ang.square().sum(1)
+            reward-=.003*(self.action-previous).square().sum(1)+.00005*effort
+            reward-=.01*(fv[:,:,:2].square().sum(2)*contact).sum(1)
+            reward-=.25*contacts_now.float()+3*fell.float()
+            reward+=(20 if self.reward_version>=2 else 80)*terminal_success.float()
         self.ep_reward+=reward;done=fell|timeout|terminal_success
         ids=done.nonzero().flatten()
         info=dict(episodes=int(len(ids)),screen_successes=int(screen_success.sum().item()),

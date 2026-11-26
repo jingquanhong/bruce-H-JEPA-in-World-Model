@@ -1,0 +1,91 @@
+{
+  "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/datasets/crossing_50x4x5cm_sensor_noise_20261126.h5",
+  "sha256": "5369ec35bae8bb1c54f3a5eeb6c12f3ddde3485da8a3789a2c7780522ea1c701",
+  "episodes": 1,
+  "transitions": 189,
+  "success_only": true,
+  "domain": "simulation",
+  "hardware_qualified": false,
+  "source_episodes": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/sensor_video_20261126_18/sensor_seed_303",
+      "length": 189,
+      "offset": 0,
+      "checks": {
+        "complete_rgb": true,
+        "aligned_commands": true,
+        "starts_before_obstacle": true,
+        "full_episode": true,
+        "strict_terminal": true,
+        "settled_required_duration": true,
+        "no_obstacle_contact": true,
+        "no_root_force": true,
+        "heel_clearance": true,
+        "base_clearance": true,
+        "corridor": true,
+        "motor_envelope": true,
+        "no_actuator_fault": true,
+        "motor_speed_guard": true,
+        "state_continuity": true,
+        "finite": true
+      },
+      "obstacle": {
+        "width": 0.5,
+        "thickness": 0.04,
+        "height": 0.05,
+        "center": 0.1
+      },
+      "seed": 303,
+      "randomized": false,
+      "friction": 0.85,
+      "controller": "LIP_preview_point_contact_WBC",
+      "hardware_qualified": false,
+      "perturbations": {
+        "feedback": {
+          "calibrated": false,
+          "scope": "assumed fused-state feedback errors, not raw-IMU estimator validation",
+          "level": 1.0,
+          "delay_s": 0.0,
+          "attitude_white_std_rad": 0.0007,
+          "attitude_bias_std_rad": 0.0007,
+          "gyro_white_std_rad_s": 0.003,
+          "gyro_bias_std_rad_s": 0.001,
+          "gyro_bias_walk_rad_s_sqrt_s": 5e-05,
+          "encoder_white_std_rad": 0.0003,
+          "encoder_bias_std_rad": 0.0003,
+          "encoder_velocity_std_rad_s": 0.006,
+          "position_estimate_std_m": 0.0003,
+          "velocity_estimate_std_m_s": 0.003,
+          "contact_dropout_probability": 0.001
+        },
+        "motor": {
+          "enabled": false
+        },
+        "hardware_calibrated": false,
+        "truth_used_only_for_evaluation": false,
+        "limitation": "Controller uses perturbed simulator fused-state outputs; real state estimator not yet qualified"
+      },
+      "state_estimator": null,
+      "available_substep_feedback": [
+        "sensor_proprio_substeps",
+        "controller_observed_state_substeps"
+      ],
+      "peak_motor_speed_rad_s": 7.4421586990356445,
+      "peak_motor_current_A": 17.154951095581055,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/sensor_video_20261126_18/sensor_seed_303/execution.mp4"
+    }
+  ],
+  "hjepa_keys_to_load": [
+    "pixels",
+    "action",
+    "proprio"
+  ],
+  "action_dim": 40,
+  "proprio_dim": 32,
+  "obstacle_schema": "width_y, thickness_x, height_z, center_x, friction",
+  "suggested_level1": {
+    "frameskip": 1,
+    "num_steps": 8,
+    "window_size": 1
+  }
+}

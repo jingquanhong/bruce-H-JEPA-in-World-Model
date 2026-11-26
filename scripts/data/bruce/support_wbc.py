@@ -49,7 +49,7 @@ class SupportController:
         self.friction=.7
 
     def command(self, state, com, feet, stance, com_vel=None, com_acc=None,
-                foot_vel=None, foot_acc=None):
+                foot_vel=None, foot_acc=None, attitude_ref=None):
         m, d = self.model, self.data
         q = self.q0.copy()
         q[:3] = state['base_pos']
@@ -110,7 +110,14 @@ class SupportController:
         task(np.eye(m.nv)[arm_axes],arm_target,self.arm_posture_weight)
         # BRUCE has no ankle-roll joint; lateral weight transfer needs torso roll.
         # Keep attitude a soft objective so that it cannot override COM support.
-        task(np.eye(m.nv)[3:6], self.attitude_kp*pin.log3(R.T) - self.attitude_kd*v[3:6], self.attitude_weight)
+        # attitude_ref（世界系目标旋转矩阵）给定时跟踪论文 Sec.III 的躯干反向
+        # 补偿姿态；否则保持原来的锁竖直目标（log3(R.T)，等价 R_ref=I）。
+        if attitude_ref is not None:
+            R_err = np.asarray(attitude_ref).T @ R
+            attitude_target = self.attitude_kp * pin.log3(R_err) - self.attitude_kd * v[3:6]
+        else:
+            attitude_target = self.attitude_kp * pin.log3(R.T) - self.attitude_kd * v[3:6]
+        task(np.eye(m.nv)[3:6], attitude_target, self.attitude_weight)
         dyn = np.c_[M, -Jcontact.T]
         bounds = np.full(m.nv, 10.5); bounds[:6] = 0.
         motor_map = np.zeros((10, m.nv))

@@ -1,0 +1,579 @@
+{
+  "domain": "simulation",
+  "hardware_io": false,
+  "hardware_qualified": false,
+  "probability_scope": "Empirical rate under listed assumed simulator perturbations only",
+  "base_config": {
+    "out": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+    "height": 0.05,
+    "center": 0.1,
+    "thickness": 0.04,
+    "body_height": 0.4,
+    "swing": 0.52,
+    "second_swing": 0.65,
+    "transfer": 0.8,
+    "middle": 0.08,
+    "landing_margin": 0.08,
+    "clearance": 0.025,
+    "swing_profile": "cycloid",
+    "x_delay": 0.2,
+    "cop_outward_bias": 0.008,
+    "settle_forward_bias": 0.008,
+    "friction": 0.85,
+    "seed": 13,
+    "randomize": false,
+    "attitude_scale": 0.5,
+    "com_weight": 5000.0,
+    "swing_weight": 1000.0,
+    "stance_weight": 10000.0,
+    "contact_aware": true,
+    "stance_kp": 50.0,
+    "hard_contact": false,
+    "capture_gain": 0.2,
+    "second_capture_gain": 0.0,
+    "early_capture": true,
+    "video": false,
+    "live": false,
+    "start_paused": false,
+    "noise_level": 1.0,
+    "motor_noise_level": null,
+    "feedback_delay_steps": 1
+  },
+  "source_hashes": {
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/model_based_crossing.py": "24a3f5ae2fdba18af638509f7799386acfe3d4e8c4daa80c515130f65ccdd0ad",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/run_model_crossing.py": "5fb477b31b5c53b4367ac5da3b638b59ed6513868fcbd2781aa2bbc9014ea56f",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_robustness.py": "7b7b02cde336d9f534f9a75859bb613ed1b2384c05b21587d2db5d4086a38dc8",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_contact_estimator.py": "3d558e79002373af029930197e777c34265634634e166ed5ae045bfacad111fb",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/trajectory_crossing_controller.py": "917c7c72b4bdbf57f98aee5719f20cf9c317de81374a5c78563fe3779ab3f2cb",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_lqr.py": "4e96891f56310f84b53ee7f7d7c82b42ac795ce30e413af193a56dc1d1410272",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/koala_actuator.py": "1d4b96acbccee9fe198f6e729d3049b9b313d47ea0efcc9821ef3871827f3afc",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_verified_env.py": "928ae13b4555e7f370898ff18751e4bd299402d6ad55f06de6f70c440e991b57",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/rl_crossing_noarm_env.py": "afd65e4b16c5dcdcdcff68be49a03ce3ef6de5e92e8cdb42ab1ec9770e654bdd"
+  },
+  "seeds": [
+    101
+  ],
+  "results": [
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.0_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.0_n0",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 48,
+      "wbc_updates": 192,
+      "seconds_simulated": 0.96,
+      "wall_seconds": 1.6978588739984843,
+      "final_base": [
+        0.00036297645419836044,
+        -0.0649193525314331,
+        0.3992936611175537
+      ],
+      "final_feet": [
+        [
+          0.00023534148931503296,
+          -0.08062463253736496,
+          0.025281235575675964
+        ],
+        [
+          0.025608256459236145,
+          0.07561405748128891,
+          0.07317721843719482
+        ]
+      ],
+      "max_sole_lift_m": 0.04555729776620865,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.07580014318227768,
+        -0.03180685266852379,
+        -0.05090257525444031
+      ],
+      "final_body_up": 0.999961256980896,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.0_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.0_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 48,
+      "wbc_updates": 192,
+      "seconds_simulated": 0.96,
+      "wall_seconds": 1.6136254999983066,
+      "final_base": [
+        0.0010415752185508609,
+        -0.06649786978960037,
+        0.3989720940589905
+      ],
+      "final_feet": [
+        [
+          0.00018684566020965576,
+          -0.080689936876297,
+          0.02529609203338623
+        ],
+        [
+          0.025702208280563354,
+          0.07519151270389557,
+          0.07622973620891571
+        ]
+      ],
+      "max_sole_lift_m": 0.04744059219956398,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.08076497912406921,
+        -0.04046304151415825,
+        -0.05040021613240242
+      ],
+      "final_body_up": 0.9999693036079407,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.1_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.1_n0",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 58,
+      "wbc_updates": 232,
+      "seconds_simulated": 1.16,
+      "wall_seconds": 1.915895278001699,
+      "final_base": [
+        0.02481069602072239,
+        -0.0506410151720047,
+        0.3954354226589203
+      ],
+      "final_feet": [
+        [
+          0.0002245471259811893,
+          -0.08022452145814896,
+          0.02515389211475849
+        ],
+        [
+          0.14668305218219757,
+          0.07964491099119186,
+          0.07728331536054611
+        ]
+      ],
+      "max_sole_lift_m": 0.06904555857181549,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.18480221927165985,
+        0.17451758682727814,
+        0.08158478140830994
+      ],
+      "final_body_up": 0.9999219179153442,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.1_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.1_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 57,
+      "wbc_updates": 228,
+      "seconds_simulated": 1.1400000000000001,
+      "wall_seconds": 1.9243949209994753,
+      "final_base": [
+        0.02316545881330967,
+        -0.05777115002274513,
+        0.3947209417819977
+      ],
+      "final_feet": [
+        [
+          0.00018182546773459762,
+          -0.08059962093830109,
+          0.02524024434387684
+        ],
+        [
+          0.144398495554924,
+          0.07916303724050522,
+          0.07995697855949402
+        ]
+      ],
+      "max_sole_lift_m": 0.06826956570148468,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.17446669936180115,
+        0.13447152078151703,
+        0.059197746217250824
+      ],
+      "final_body_up": 0.9998806715011597,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.2_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.2_n0",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 144,
+      "wbc_updates": 576,
+      "seconds_simulated": 2.88,
+      "wall_seconds": 4.996294504999241,
+      "final_base": [
+        0.19016920030117035,
+        -0.13981418311595917,
+        0.3982298970222473
+      ],
+      "final_feet": [
+        [
+          0.19023889303207397,
+          -0.08494752645492554,
+          0.025537103414535522
+        ],
+        [
+          0.15798652172088623,
+          0.08997128158807755,
+          0.03351626917719841
+        ]
+      ],
+      "max_sole_lift_m": 0.06951740384101868,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.16044631600379944,
+        -0.25785985589027405,
+        -0.04709829017519951
+      ],
+      "final_body_up": 0.9915974140167236,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.05_xd0.2_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.05_xd0.2_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 90,
+      "wbc_updates": 360,
+      "seconds_simulated": 1.8,
+      "wall_seconds": 3.196780681999371,
+      "final_base": [
+        0.17955268919467926,
+        0.01615045592188835,
+        0.40141233801841736
+      ],
+      "final_feet": [
+        [
+          0.12307991832494736,
+          -0.10541180521249771,
+          0.08841538429260254
+        ],
+        [
+          0.17370514571666718,
+          0.08010312914848328,
+          0.024673499166965485
+        ]
+      ],
+      "max_sole_lift_m": 0.06894218921661377,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_r"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.1081492155790329,
+        -0.2724008560180664,
+        -0.11196963489055634
+      ],
+      "final_body_up": 0.9957525730133057,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.0_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.0_n0",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 48,
+      "wbc_updates": 192,
+      "seconds_simulated": 0.96,
+      "wall_seconds": 1.6297617460004403,
+      "final_base": [
+        0.001137523096986115,
+        -0.0649273544549942,
+        0.39926230907440186
+      ],
+      "final_feet": [
+        [
+          0.00021141019533388317,
+          -0.08064459264278412,
+          0.025278795510530472
+        ],
+        [
+          0.02564092166721821,
+          0.07527698576450348,
+          0.07365766167640686
+        ]
+      ],
+      "max_sole_lift_m": 0.04484954848885536,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.07984273135662079,
+        -0.03159139305353165,
+        -0.05314730480313301
+      ],
+      "final_body_up": 0.9999542236328125,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.0_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.0_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 48,
+      "wbc_updates": 192,
+      "seconds_simulated": 0.96,
+      "wall_seconds": 1.6280537610000465,
+      "final_base": [
+        0.0018308120779693127,
+        -0.06650466471910477,
+        0.3989310562610626
+      ],
+      "final_feet": [
+        [
+          0.00015431642532348633,
+          -0.08069654554128647,
+          0.025294378399848938
+        ],
+        [
+          0.025680048391222954,
+          0.0747976303100586,
+          0.07677032053470612
+        ]
+      ],
+      "max_sole_lift_m": 0.04667731374502182,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.08527575433254242,
+        -0.040148355066776276,
+        -0.052432842552661896
+      ],
+      "final_body_up": 0.9999628067016602,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.1_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.1_n0",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 58,
+      "wbc_updates": 232,
+      "seconds_simulated": 1.16,
+      "wall_seconds": 1.9665436159993988,
+      "final_base": [
+        0.02709006331861019,
+        -0.050495751202106476,
+        0.3952486217021942
+      ],
+      "final_feet": [
+        [
+          0.00018021464347839355,
+          -0.08022858202457428,
+          0.025152236223220825
+        ],
+        [
+          0.15549470484256744,
+          0.07969258725643158,
+          0.07710032165050507
+        ]
+      ],
+      "max_sole_lift_m": 0.06895023584365845,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.19530285894870758,
+        0.174099400639534,
+        0.08354216068983078
+      ],
+      "final_body_up": 0.9999154806137085,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.1_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.1_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 57,
+      "wbc_updates": 228,
+      "seconds_simulated": 1.1400000000000001,
+      "wall_seconds": 1.938049869997485,
+      "final_base": [
+        0.025296445935964584,
+        -0.05763116106390953,
+        0.39450475573539734
+      ],
+      "final_feet": [
+        [
+          0.00013447129458654672,
+          -0.08058648556470871,
+          0.025239158421754837
+        ],
+        [
+          0.15299555659294128,
+          0.0791345089673996,
+          0.0798928290605545
+        ]
+      ],
+      "max_sole_lift_m": 0.06823551654815674,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_l"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.18469053506851196,
+        0.13455380499362946,
+        0.06096215173602104
+      ],
+      "final_body_up": 0.999874472618103,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.2_n0",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.2_n0",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 283,
+      "wbc_updates": 1132,
+      "seconds_simulated": 5.66,
+      "wall_seconds": 9.577147410996986,
+      "final_base": [
+        0.13754507899284363,
+        -0.04575085639953613,
+        0.39789003133773804
+      ],
+      "final_feet": [
+        [
+          0.19545145332813263,
+          -0.08909168839454651,
+          0.024655451998114586
+        ],
+        [
+          0.17953342199325562,
+          0.09410778433084488,
+          0.025453021749854088
+        ]
+      ],
+      "max_sole_lift_m": 0.06950274109840393,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        4.225248994771391e-05,
+        -0.0002688695094548166,
+        -8.856234489940107e-05
+      ],
+      "final_body_up": 0.9999998211860657,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 101,
+      "case": "m0.06_xd0.2_n1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/robust_short_step_20261126_15/m0.06_xd0.2_n1",
+      "strict_success": false,
+      "reason": "obstacle_contact",
+      "control_steps": 90,
+      "wbc_updates": 360,
+      "seconds_simulated": 1.8,
+      "wall_seconds": 3.115910756998346,
+      "final_base": [
+        0.19133509695529938,
+        0.014712328091263771,
+        0.40088313817977905
+      ],
+      "final_feet": [
+        [
+          0.1277008205652237,
+          -0.10731765627861023,
+          0.08737002313137054
+        ],
+        [
+          0.18378610908985138,
+          0.08145973086357117,
+          0.024494517594575882
+        ]
+      ],
+      "max_sole_lift_m": 0.06905017048120499,
+      "obstacle_contact": true,
+      "collision_links": [
+        "ankle_pitch_link_r"
+      ],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.11263034492731094,
+        -0.28265076875686646,
+        -0.12706494331359863
+      ],
+      "final_body_up": 0.9952062368392944,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    }
+  ],
+  "started_unix": 1795698970.7870736,
+  "status": "completed",
+  "completed": 12,
+  "successes": 0,
+  "success_rate": 0.0,
+  "current_seed": 101,
+  "current_case": "m0.06_xd0.2_n1"
+}

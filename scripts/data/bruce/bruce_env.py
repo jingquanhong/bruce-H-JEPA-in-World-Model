@@ -124,15 +124,26 @@ class BruceScene:
         self.scene.add_entity(morph=gs.morphs.Plane())
 
         # 障碍箱：建场时一次加完（顺序即 box_specs 顺序）
+        # fixed=True 的箱体是固定平台（如「跳上障碍物顶面」的台面），
+        # 不会被踩沉或推走；这类箱体不参与 park/reset。
         self.boxes = []
+        self.box_fixed = []
+        self._pending_box_props = []
         for spec in (box_specs or []):
             half = np.asarray(spec["half"], dtype=np.float64)
             pos = np.asarray(spec["pos"], dtype=np.float64)
+            fixed = bool(spec.get("fixed", False))
             box = self.scene.add_entity(
-                morph=gs.morphs.Box(lower=tuple(pos - half), upper=tuple(pos + half)))
+                morph=gs.morphs.Box(lower=tuple(pos - half), upper=tuple(pos + half),
+                                    fixed=fixed))
+            # 摩擦/质量必须在 scene.build() 之后设置：固定体没有 link，
+            # 预构建阶段无法遍历 geom。
             if spec.get("friction") is not None:
-                box.set_friction(float(spec["friction"]))
+                self._pending_box_props.append((box, 'friction', float(spec["friction"])))
+            if spec.get("mass") is not None and not fixed:
+                self._pending_box_props.append((box, 'mass', float(spec["mass"])))
             self.boxes.append(box)
+            self.box_fixed.append(fixed)
 
         self.robot = self.scene.add_entity(morph=gs.morphs.URDF(
             file=self.urdf, default_armature=default_armature))
@@ -141,6 +152,11 @@ class BruceScene:
             lookat=(0.14, 0.0, 0.26), fov=42, GUI=False,
         ) if camera else None
         self.scene.build()
+        for entity, prop, value in self._pending_box_props:
+            if prop == 'friction':
+                entity.set_friction(value)
+            else:
+                entity.set_mass(value)
         # BRUCE_macros.REFLECTED_INERTIA；对角近似，尚未建模电机差动耦合惯量。
         self.robot.set_dofs_armature(np.full(10, leg_armature),
                                      dofs_idx_local=np.arange(6, 16))
@@ -199,9 +215,12 @@ class BruceScene:
 
     # ---- 障碍箱 ----
     def park_boxes(self, boxes, keep=0):
-        """把除 keep 之外的所有箱体挪到远处，只留当前场景的箱子在场内。"""
+        """把除 keep 之外的所有箱体挪到远处，只留当前场景的箱子在场内。
+
+        固定体（fixed=True）没有可写位姿，跳上平台场景必须保持原位，因此跳过。
+        """
         for i, b in enumerate(boxes):
-            if i == keep:
+            if i == keep or (i < len(self.box_fixed) and self.box_fixed[i]):
                 continue
             self.reset_box(b, (0.0, 5.0, -1.0))
 
@@ -209,7 +228,17 @@ class BruceScene:
         box.set_friction(float(value))
 
     def reset_box(self, box, pos):
-        """把箱体位置与姿态复位到 (pos) 并清零速度（用于每 episode 重新摆障碍）。"""
+        """把箱体位置与姿态复位到 (pos) 并清零速度（用于每 episode 重新摆障碍）。
+
+        固定体位姿不可写，直接返回；固定平台的「位移」判据因此恒为 0。
+        """
+        index = None
+        for i, b in enumerate(self.boxes):
+            if b is box:
+                index = i
+                break
+        if index is not None and self.box_fixed[index]:
+            return
         n_qs = box.n_qs
         q = np.zeros(n_qs)
         q[0:3] = pos

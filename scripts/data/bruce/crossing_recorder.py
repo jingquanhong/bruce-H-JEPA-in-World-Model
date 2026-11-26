@@ -42,7 +42,7 @@ class CrossingRecorder:
             sim_foot_pos=np.array([self.scene.get_link_pos(n) for n in be.ANKLE_LINKS]),
             sim_joint_pos=state['dof_pos'][6:],sim_joint_vel=state['dof_vel'][6:])
         self.commands=[];self.forces=[]
-        if len(self.columns['timestamp'])%2==0:
+        if True:  # 每帧录制完整动作（原为 %2 抽帧，导致起跳段丢失）
             im=Image.fromarray(rgb);draw=ImageDraw.Draw(im)
             draw.rectangle((0,0,640,43),fill='#172332')
             draw.text((8,5),'OBSTACLE ATTEMPT - NOT A QUALIFIED SUCCESS',fill='white')

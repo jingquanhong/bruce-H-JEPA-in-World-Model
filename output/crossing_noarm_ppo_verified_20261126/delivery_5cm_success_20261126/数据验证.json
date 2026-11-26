@@ -1,0 +1,59 @@
+{
+  "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/datasets/crossing_50x4x5cm_nominal_20261126.h5",
+  "sha256": "ac7b53b52980faba2fd02ea9e5ff7fea443e7848485424bc912c0e2966412b8a",
+  "episodes": 1,
+  "transitions": 187,
+  "success_only": true,
+  "domain": "simulation",
+  "hardware_qualified": false,
+  "source_episodes": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "length": 187,
+      "offset": 0,
+      "checks": {
+        "complete_rgb": true,
+        "aligned_commands": true,
+        "starts_before_obstacle": true,
+        "full_episode": true,
+        "strict_terminal": true,
+        "settled_1_second": true,
+        "no_obstacle_contact": true,
+        "no_root_force": true,
+        "heel_clearance": true,
+        "base_clearance": true,
+        "corridor": true,
+        "motor_envelope": true,
+        "no_actuator_fault": true,
+        "motor_speed_guard": true,
+        "state_continuity": true,
+        "finite": true
+      },
+      "obstacle": {
+        "width": 0.5,
+        "thickness": 0.04,
+        "height": 0.05,
+        "center": 0.1
+      },
+      "seed": 13,
+      "randomized": false,
+      "friction": 0.85,
+      "peak_motor_speed_rad_s": 7.208288669586182,
+      "peak_motor_current_A": 17.21422004699707,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video/execution.mp4"
+    }
+  ],
+  "hjepa_keys_to_load": [
+    "pixels",
+    "action",
+    "proprio"
+  ],
+  "action_dim": 40,
+  "proprio_dim": 32,
+  "obstacle_schema": "width_y, thickness_x, height_z, center_x, friction",
+  "suggested_level1": {
+    "frameskip": 1,
+    "num_steps": 8,
+    "window_size": 1
+  }
+}
