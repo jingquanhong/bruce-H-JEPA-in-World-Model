@@ -1,0 +1,70 @@
+{
+  "historical_simulation": {
+    "assisted": {
+      "episodes": 12,
+      "completed": 10,
+      "fell": 0,
+      "duration_s_range": [
+        3.5,
+        3.5
+      ],
+      "base_actuated": true
+    },
+    "joint_only": {
+      "episodes": 10,
+      "completed": 0,
+      "fell": 10,
+      "duration_s_range": [
+        0.58,
+        0.59
+      ],
+      "base_actuated": false
+    }
+  },
+  "reference_trajectory": {
+    "duration_s": 3.3,
+    "platform_height_m": 0.1,
+    "modeled_mass_kg": 4.523795,
+    "single_support_lateral_offsets": [
+      {
+        "time_s": 0.2,
+        "support_foot": "r",
+        "com_y_minus_support_ankle_y_m": 0.07610428577068165
+      },
+      {
+        "time_s": 0.5,
+        "support_foot": "r",
+        "com_y_minus_support_ankle_y_m": 0.07610421204722333
+      },
+      {
+        "time_s": 0.8,
+        "support_foot": "r",
+        "com_y_minus_support_ankle_y_m": 0.07610417674736418
+      },
+      {
+        "time_s": 2.0,
+        "support_foot": "l",
+        "com_y_minus_support_ankle_y_m": -0.07560707239133435
+      },
+      {
+        "time_s": 2.3,
+        "support_foot": "l",
+        "com_y_minus_support_ankle_y_m": -0.07560714390518426
+      },
+      {
+        "time_s": 2.6,
+        "support_foot": "l",
+        "com_y_minus_support_ankle_y_m": -0.07560718731512873
+      }
+    ],
+    "max_joint_position_limit_violation_rad": 0.0,
+    "max_nominal_leg_joint_speed_rad_s": 5.632778371544811
+  },
+  "interpretation": [
+    "Historical assisted simulation drives the floating base and is not a hardware controller.",
+    "All historical joint-only 10 cm step-up episodes fell before completion.",
+    "The reference leaves the modeled COM laterally near the midline while a single foot supports it; it lacks a verified weight-transfer controller.",
+    "Joint position range passing does not establish motor speed, current, thermal, foot clearance, or landing feasibility.",
+    "No 10 cm hardware motion is authorized by this audit."
+  ]
+}

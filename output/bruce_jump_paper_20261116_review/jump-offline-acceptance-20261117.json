@@ -1,0 +1,39 @@
+{
+  "status": "NOT_READY_FOR_HARDWARE",
+  "checks": {
+    "push_integrator_completed": true,
+    "push_to_flight_configuration_continuity_1e-8": true,
+    "push_to_flight_velocity_continuity_1e-8": true,
+    "model_both_feet_over_1mm": true,
+    "first_contact_sticking_model_solved": false,
+    "controlled_landing_recovery_verified": false,
+    "physical_motor_dynamics_and_thermal_verified": false,
+    "flight_contact_detection_verified_on_real_motion": false
+  },
+  "push_flight_configuration_max_abs_gap": 0.0,
+  "push_flight_velocity_max_abs_gap": 0.0,
+  "push_end_normal_force_n": 0.0009264282131400941,
+  "push_end_com_vertical_speed_m_s": 0.20773139036834062,
+  "flight_end_reason": {
+    "time_s": 0.028,
+    "reason": "model foot reached floor; contact and impact not modeled"
+  },
+  "flight_end_tilt_deg": 5.833168021011399,
+  "first_contact_sticking_solver": "primal infeasible",
+  "first_contact_sliding_solver": "solved",
+  "sliding_postimpact_contact_velocities_m_s": [
+    [
+      -0.14172708924485206,
+      -0.017403187386584452,
+      3.412907179090041e-10
+    ]
+  ],
+  "hardware_io": false,
+  "physical_jump_validated": false,
+  "limitations": [
+    "Rigid approximate contacts and unmeasured mass, inertia and friction.",
+    "Impact is a single mathematical snapshot, not landing control.",
+    "Joint torque-speed, impact duration, actuator delay, temperature and compliance not modeled.",
+    "Numerical agreement only audits one candidate; neither success nor failure generalizes."
+  ]
+}

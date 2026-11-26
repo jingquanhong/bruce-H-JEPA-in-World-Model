@@ -1,0 +1,116 @@
+{
+  "tag": "gap0.020",
+  "landing_gap": 0.02,
+  "takeoff_ankle_x": -0.0010000000000000044,
+  "landing_ankle_x": 0.1185,
+  "stop": "loss_of_balance",
+  "fail_reasons": [
+    "低层QP不可行:interior QP: PrimalInfeasible",
+    "失衡/跌倒"
+  ],
+  "phase_reached": "flight",
+  "takeoff_time": 0.7000000000000001,
+  "touchdown_time": null,
+  "hold_seconds": 0.0,
+  "apex_base_z": 0.5834013223648071,
+  "min_upright": 0.4564682522681295,
+  "peak_torque_nm": 10.5,
+  "peak_current_a": 29.99000106539045,
+  "final_feet": [
+    [
+      -0.12196638435125351,
+      -0.06591397523880005,
+      0.4652784466743469
+    ],
+    [
+      -0.13064664602279663,
+      0.07808002829551697,
+      0.48714959621429443
+    ]
+  ],
+  "final_soles_z": [
+    0.44027844071388245,
+    0.46214959025382996
+  ],
+  "final_base": [
+    0.0787956640124321,
+    0.007487645372748375,
+    0.58558589220047
+  ],
+  "final_com_velocity": 0.2109356588082653,
+  "n_wbc_failures": 1,
+  "n_flight_wbc_failures": 0,
+  "n_landing_correction_rejected": 0,
+  "predicted_landing_ankle_x": 0.1166659453131294,
+  "predicted_flight_duration": 0.356292765186872,
+  "takeoff_pitch_deg": -9.663031335448844,
+  "takeoff_pitch_rate_rad_s": -10.804649353027344,
+  "takeoff_vcom": [
+    0.19384863702736588,
+    0.027342680061243237,
+    1.55865262804387
+  ],
+  "design": {
+    "takeoff_height": 0.44000000000000006,
+    "landing_height": 0.46000000000000013,
+    "push_accel_z": 17.0,
+    "stance_com_offset": 0.04,
+    "vx": 0.21523496341701767,
+    "vz": 1.6291469259918985,
+    "t_push": 0.0958321721171705,
+    "t_flight": 0.28166258227962143,
+    "t_land": 0.1724919323746728
+  },
+  "checks": {
+    "feet_on_platform_top": false,
+    "landing_inside_platform": false,
+    "feet_separation": true,
+    "platform_not_moved": true,
+    "torque_within_limit": true,
+    "current_within_limit": true,
+    "stood_stable": false,
+    "no_shin_contact": true
+  },
+  "candidate_screen_passed": false,
+  "autonomous_success": false,
+  "trial": "crossing_attempt",
+  "recorded_frames": 41,
+  "record_hz": 50,
+  "control_hz": 200,
+  "physics_hz": 2000,
+  "warmup_seconds": 0.02,
+  "autonomous_crossing_success": false,
+  "visual_hjepa_ready": false,
+  "control_mode": "joint_only",
+  "base_actuated": false,
+  "urdf": "/home/user/桌面/H-JEPA-main./H-JEPA-main/BRUCE-OP-main/Simulation/models/bruce/urdf/bruce_physical.urdf",
+  "urdf_sha256": "950dfffd951d47ebc9cd02fc69133cb7315040c301417a77dc339cc89ec1079e",
+  "action_kind": "four_consecutive_16_joint_torque_commands_Nm",
+  "action_order": "right_leg_5,left_leg_5,right_arm_3,left_arm_3",
+  "action_timing": "observation precedes four 5 ms commands; final incomplete block excluded",
+  "proprio_kind": "q10,dq10,body_specific_force3,body_gyro3,executed_leg_torque10",
+  "pixels_kind": "64x64 RGB fixed external camera; simulator truth, not onboard vision",
+  "physics_trace": "attempt_001.physics.npz",
+  "physics_trace_sha256": "0da3c64493f901e1f55b4bf4bad0a303d854f587fa0620dcb04e907f163b5cc3",
+  "link_names": [
+    "base_link",
+    "hip_yaw_link_r",
+    "hip_pitch_link_r",
+    "hip_roll_link_r",
+    "knee_pitch_link_r",
+    "ankle_pitch_link_r",
+    "hip_yaw_link_l",
+    "hip_pitch_link_l",
+    "hip_roll_link_l",
+    "knee_pitch_link_l",
+    "ankle_pitch_link_l",
+    "shoulder_pitch_link_r",
+    "shoulder_roll_link_r",
+    "elbow_pitch_link_r",
+    "shoulder_pitch_link_l",
+    "shoulder_roll_link_l",
+    "elbow_pitch_link_l"
+  ],
+  "leg_armature_kg_m2": 0.00182,
+  "purpose": "experimental_obstacle_attempt_not_success_demonstration"
+}

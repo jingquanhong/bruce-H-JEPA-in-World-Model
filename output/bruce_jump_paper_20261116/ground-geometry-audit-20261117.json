@@ -1,0 +1,44 @@
+{
+  "status": "LEVEL_GROUND_CONTACT_MODEL_INCONSISTENT",
+  "contact_names": [
+    "right_toe",
+    "right_heel",
+    "left_toe",
+    "left_heel"
+  ],
+  "nominal_initial_contact_z_m": [
+    -0.05588225170845319,
+    -0.05507221035095058,
+    -0.0585083357981418,
+    -0.05485671377973082
+  ],
+  "height_spread_m": 0.0036516220184109743,
+  "initial_heights_above_lowest_contact_m": [
+    0.0026260840896886045,
+    0.0034361254471912198,
+    0.0,
+    0.0036516220184109743
+  ],
+  "old_flight_final_heights_relative_to_each_initial_contact_m": [
+    0.0007642572739848738,
+    -0.0001540841323838804,
+    0.0007412696050480214,
+    -0.0001520675034361249
+  ],
+  "flight_final_heights_above_one_hypothetical_level_plane_m": [
+    0.0033903413636734783,
+    0.0032820413148073393,
+    0.0007412696050480214,
+    0.0034995545149748494
+  ],
+  "comparison_tolerance_m": 0.0001,
+  "four_initial_points_match_level_ground": false,
+  "flight_contact_validation": false,
+  "hardware_io": false,
+  "limitations": [
+    "Assumes a level ground plane and rigid model geometry.",
+    "The initial pose and model are approximations, not a real foot-height measurement.",
+    "A single plane chosen through the lowest point is an illustration, not terrain calibration.",
+    "Previous per-contact ground heights must not be treated as a level-ground jump."
+  ]
+}

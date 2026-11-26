@@ -42,3 +42,11 @@ h_jepa/unit_tests/
 # GitHub rejects any single file over 100 MB; these two 139 MB runtime-smoke
 # checkpoints stay local. Regenerate with scripts/data/bruce if needed.
 output/bruce_sim_20261113/runtime_fixture/ckpts/runtime_smoke/*.ckpt
+
+# Training checkpoints and rollout dumps under output/: 914 files / ~1.1 GB.
+# They are regenerable from scripts/data/bruce (train_crossing_noarm_ppo.py,
+# train_stepup_ppo.py, ...) and would push the repository past GitHub's 1 GB
+# soft limit. Code, JSON reports, logs, HDF5 episodes and MP4 renders of the
+# same runs are tracked.
+output/**/*.pt
+output/**/*.npz

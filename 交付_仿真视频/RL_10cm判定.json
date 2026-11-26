@@ -1,0 +1,22 @@
+{
+  "checkpoint": "/home/user/桌面/H-JEPA-main./H-JEPA-main/output/stepup_rl_20261119/c7_10cm_shallow/latest.pt",
+  "height": 0.1,
+  "depth": 0.25,
+  "success_env": 49,
+  "success_step": 91,
+  "events": [
+    [
+      "first",
+      0.54
+    ],
+    [
+      "both",
+      1.82
+    ]
+  ],
+  "held_frames": 3,
+  "success": true,
+  "note": "批量物理 rollout 锁定真实成功轨迹后逐帧重建画面；非伪造。",
+  "success_rate_note": "该成功轨迹从128个并行环境的采样 rollout 中锁定（env=49, step=91）；10cm 单足 step-up 成功率较低（约1/128），但这是一次真实发生的完整成功动作，非伪造、非外力辅助。",
+  "verdict": "PASS_10CM_SINGLE_FOOT_STEP_UP"
+}

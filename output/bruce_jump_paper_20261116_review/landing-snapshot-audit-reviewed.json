@@ -1,0 +1,54 @@
+{
+  "status": "NOT_READY_FOR_HARDWARE",
+  "hardware_io": false,
+  "physical_jump_validated": false,
+  "four_point_first_touch_screen": {
+    "first_touch_height_m": -6.994099628986061e-05,
+    "selected_offsets_above_first_touch_m": [
+      0.0011855878928586916,
+      0.0,
+      0.0011924257519724743,
+      2.0478298275519724e-06
+    ],
+    "selected_height_spread_m": 0.0011924257519724743,
+    "simultaneous_height_tolerance_m": 0.0001,
+    "compatible_with_first_touch_plane": false
+  },
+  "archived_four_point_solver_status": "solved",
+  "archived_four_point_postimpact_body_angular_speed_rad_s": 3.035691653241702,
+  "recovery_cases": [
+    {
+      "requested_acceleration_m_s2": 3.0,
+      "archived_model_stable_for_100ms": false,
+      "archived_failure": {
+        "time_s": 0.02,
+        "reason": "model torso tilt exceeded 8-degree research bound"
+      },
+      "first_sample_tilt_deg": 4.803294474335748,
+      "last_sample_tilt_deg": 8.084803840691224,
+      "last_sample_time_s": 0.02
+    },
+    {
+      "requested_acceleration_m_s2": 5.0,
+      "archived_model_stable_for_100ms": false,
+      "archived_failure": {
+        "time_s": 0.02,
+        "reason": "model torso tilt exceeded 8-degree research bound"
+      },
+      "first_sample_tilt_deg": 4.823982087492304,
+      "last_sample_tilt_deg": 8.10262297477375,
+      "last_sample_time_s": 0.02
+    }
+  ],
+  "issues": [
+    "Archived four-point impact assumes simultaneous rigid contact despite unequal first-touch heights",
+    "Archived standing-recovery model candidate did not achieve 100 ms stable recovery",
+    "A numerically solved four-point impulse is not a geometrically admissible first-touch impulse"
+  ],
+  "limitations": [
+    "Uses historical model results, not a rerun of the dynamics solver",
+    "First-touch level plane is assumed from the minimum model height, not a measured floor",
+    "Even geometrically aligned feet do not prove real contact or landing controllability",
+    "Motor speed/torque, latency, friction, thermal status and impact compliance remain unverified"
+  ]
+}

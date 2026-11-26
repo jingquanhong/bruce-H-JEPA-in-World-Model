@@ -15,19 +15,189 @@
   <em>Genesis 仿真：基座辅助参考 vs 仅腿关节驱动先导测试</em>
 </div>
 
+<div align="center">
+  <a href="assets/videos/sim_crossing_5cm.mp4">
+    <img src="assets/videos/sim_crossing_5cm.jpg" width="820" alt="Genesis 仿真：BRUCE 完整越过 50×4×5 cm 障碍"/>
+  </a>
+  <br/>
+  <em><b>2026-11-26 新进展</b>：Genesis 仿真中 BRUCE 双脚完整越过 50 cm × 4 cm × 5 cm 障碍并站稳 1 秒（模型规划 + 全身控制，无强化学习、无额外支撑）</em>
+</div>
+
 ---
 
 ## 这是什么
 
-本仓库把三条工作线合并到一个可复现的代码库里：
+本仓库把四条工作线合并到一个可复现的代码库里：
 
 1. **世界模型** —— 基于 [H-JEPA](https://github.com/kevinghst/H-JEPA) 的分层潜空间世界模型，提供 `stable_worldmodel` 的数据集契约、训练与规划链路。
 2. **仿真数据** —— 用 [Genesis](https://github.com/Genesis-Embodied-AI/Genesis) 搭建 BRUCE 人形机器人的越障采集管线，产出可直接被 H-JEPA 读取的 HDF5。
 3. **实机诊断** —— Khadas 侧的 BRUCE-OP 工具链：横移请求、反馈健康门禁、离线监督者测试。
+4. **模型规划越障**（2026-11-26 新增）—— 不训练、不试错，用 **LIP 质心轨迹预览 QP + 平滑足端轨迹 + 落点反馈修正 + 全身逆动力学 WBC** 在 Genesis 里完成 BRUCE **5 cm 高障碍的完整物理越障**，全程只对 10 个腿关节施加力矩，基座不受任何外力。详见 [5 cm 障碍完整越障](#仿真新进展bruce-5-cm-障碍完整越障2026-11-26)。
 
 核心取向是**零训练、纯内推演**：不依赖强化学习试错，而是把越障动作解算成可解析复现的轨迹，并对每一步做物理复核。
 
 > **说明**：仓库的上游血统是 H-JEPA（见 [致谢与引用](#致谢与引用)）。本仓库保留了 H-JEPA 的训练/规划代码，并在其上叠加了 BRUCE 人形机器人的数据采集与实机工具链。
+
+---
+
+## 仿真新进展：BRUCE 5 cm 障碍完整越障（2026-11-26）
+
+**这是本仓库目前最重要的新结果。** 拆除双臂的 BRUCE（无臂模型，名义质量 4.264916 kg）在 Genesis 物理仿真中**双脚完整越过 50 cm × 4 cm × 5 cm 障碍、不碰障、不绕行，并在障碍后站稳 1 秒**。
+
+点击封面播放（三条均为**物理仿真**录像，非动画、非逐帧写位姿）：
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="assets/videos/sim_crossing_5cm.mp4">
+          <img src="assets/videos/sim_crossing_5cm.jpg" width="330" alt="Genesis 仿真 5 cm 障碍完整越障（理想状态反馈）"/>
+        </a>
+        <br/>
+        <b>5 cm 完整越障</b><br/>
+        <sub>理想状态反馈 · 640×480 · 3.74 s · 50 fps</sub>
+      </td>
+      <td align="center">
+        <a href="assets/videos/sim_crossing_5cm_sensor_noise.mp4">
+          <img src="assets/videos/sim_crossing_5cm_sensor_noise.jpg" width="330" alt="Genesis 仿真 5 cm 障碍完整越障（仅传感器噪声）"/>
+        </a>
+        <br/>
+        <b>5 cm 完整越障</b><br/>
+        <sub>仅传感器噪声 · 640×480 · 3.78 s · 50 fps</sub>
+      </td>
+      <td align="center">
+        <a href="assets/videos/sim_crossing_5cm_motor_sensor_noise.mp4">
+          <img src="assets/videos/sim_crossing_5cm_motor_sensor_noise.jpg" width="330" alt="Genesis 仿真 5 cm 障碍完整越障（电机与传感器噪声）"/>
+        </a>
+        <br/>
+        <b>5 cm 完整越障</b><br/>
+        <sub>电机 + 传感器噪声 · 640×480 · 3.22 s · 50 fps</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+原始录像与全部记录在 [`output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126/`](output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126/)：三条 MP4、三个成功回合的 HDF5（RGB + 控制量 + 传感器）、以及每条录像的完整参数与逐步记录（`当前状态.json`）。
+
+### 严格成功判据
+
+判据写在 [crossing_verified_env.py](scripts/data/bruce/crossing_verified_env.py#L435-L449)，六条全部满足才算成功：
+
+| # | 判据 | 实现 |
+|---|---|---|
+| 1 | **双脚整个足底**越过障碍远端边缘 | `crossed_full_feet(lo, pos, far)` |
+| 2 | 全程**没有碰到**障碍 | 足-箱接触标志 `hit` 必须全程为假 |
+| 3 | **不能绕行**：任一足 y 超出 ±0.245 m 即判失败 | `bypass` |
+| 4 | 站姿达标：机身 up > 0.98、线速度 < 0.10 m/s、角速度 < 0.35 rad/s、双脚触地 | `stable` |
+| 5 | 上述状态**连续保持 50 个控制步 = 1.0 s** | `hold >= 50` |
+| 6 | 执行器保护无故障（转速 / 位置 / 方波力矩预算） | `KoalaActuator.guard` |
+
+### 结果一览
+
+| 条件 | 成功 / 总数 | 说明 |
+|---|---|---|
+| 理想状态反馈（无扰动） | **1 / 1** | 上方第一条录像即此回合 |
+| 仅融合状态传感器噪声 | **1 / 4** | seed 303 |
+| 电机 + 传感器噪声，无额外反馈延迟 | **1 / 8** | seed 401 |
+| 电机 + 传感器噪声 + 5 ms 反馈延迟 | **0 / 4** | 失败模式：换脚时横向失稳 |
+
+> **必须说清的边界**：噪声幅度是**未经实机标定的工程测试假设**，"融合状态加噪"也不等价于真机状态估计器；上表是**给定扰动假设下的仿真通过率**，不是实机成功率。重复相同种子只是复现，不是新的独立样本。当前**不能**声称"大概率能在真机上跑出来"。
+
+---
+
+## 越障是怎么做出来的：方法与算法
+
+整条链路是**模型规划 + 全身控制**，**没有用强化学习训练**，也没有用任何"支撑"或"作弊"手段：基座 6 个自由度的控制力/力矩全程为 0，回合内不写入任何位姿（仅 reset 时做初始化），只对 10 个腿关节施加力矩。
+
+```
+障碍几何 + 初始状态
+        │
+        ├─(1) LIP 质心轨迹预览 QP ──────────► 质心参考 x(t) v(t) a(t) + 压力中心 COP(t)
+        ├─(2) 摆动腿最小加加速度样条 ────────► 足端参考轨迹 + 相位时序
+        ├─(3) 落点反馈修正 (DCM 误差) ──────► 修正后的落脚点与抬腿曲线
+        │
+        └─(4) 全身逆动力学 WBC (OSQP QP) ───► 10 个腿关节力矩
+                 ▲                                    │
+                 └──── (5) 执行器 + (6) 传感器噪声模型 ◄──┘
+```
+
+### 1. 规划层：LIP 质心轨迹预览 QP
+
+[model_based_crossing.py](scripts/data/bruce/model_based_crossing.py) 的 `CrossingPlan` 把**线性倒立摆模型（LIPM）**离散成一个大 QP，用 OSQP 求解：
+
+- **变量**：每个时刻的质心位置、质心速度，以及二维**压力中心（COP）**。
+- **等式约束**：LIP 动力学递推 `ẍ = ω²(x − p)`（`ω = √(g/z_com)`）与首尾边界条件（起点 = 初始质心，终点 = 双脚中点）。
+- **不等式约束**：COP 必须落在**当前支撑多边形内**——单支撑时是足底连成的线段，双支撑时是两只脚足底采样点的**凸包**（`ConvexHull`）。这一条同时保证质心始终有支撑点可承接。
+- **目标函数**：最小化 COP 的时间平滑度与质心速度平方，使转移尽量快但不抖。
+
+### 2. 摆动腿轨迹：最小加加速度样条
+
+摆动腿高度用最小加加速度（min-jerk）样条抬升，水平方向用同一族曲线前送，抬脚高度 = 障碍高度 + 净空余量（本轮 25 mm）。抬脚剖面可选 `plateau`（前 1/4 抬升、中间保持）或 `cycloid`（半正弦，5 cm 试验采用）。`--x-delay 0.2` 让足**先抬起再前送**，避免蹭到障碍棱。
+
+本轮时序（`成功参数.json`）：重心转移 0.8 s → 第一摆动 0.52 s → 双支撑 0.08 s → 第二摆动 0.65 s → 站立 1.6 s。
+
+### 3. 落点反馈修正：基于 DCM 误差的 C² 重规划
+
+`CaptureLanding` 用实测质心算**发散运动分量（DCM）**`ξ = com + v/ω`，与参考 `ξ_ref` 的偏差按 `e^{ω(t_end−t)}` 放大后修正第一脚的**横向落点**（限幅 ±45 mm），并用一条 C² 多项式在剩余摆动时间内重规划抬腿曲线，保证修正后依然平滑、落脚速度连续。
+
+> 这一步只修改**腿部任务参考**，不写仿真状态、不改物理。落脚点与时序是提前解算好的，属于**开环规划 + 有限反馈修正**，尚未实现完整的在线落脚调整。
+
+### 4. 控制层：全身逆动力学 WBC
+
+`WalkingWBC` 用 Pinocchio 做全刚体逆动力学，OSQP 求一个 QP：
+
+- **变量**：关节加速度 + 4 个接触点（每只脚 toe/heel）三维接触力。
+- **硬约束**：浮动基座动力学等式；关节力矩 ±10.45 N·m（含 BEAR 差动映射 `motor_map`）；接触力非负 + 摩擦锥 `μ = 0.65`；接触力上限按支撑脚 100 N。
+- **软任务**：质心位置/速度跟踪（PD）、机身姿态保持、角动量阻尼、摆动腿足端位置与俯仰/偏航姿态、支撑脚零滑移锚定。
+- **接触感知**：支撑腿的"已触地"以**实测接触**为准，而不是按预定时间切换——这正是 5 cm 这一版能站住的关键修正之一。
+
+### 5. 执行器模型：Koala BEAR
+
+[koala_actuator.py](scripts/data/bruce/koala_actuator.py) 复现原装 BRUCE 电机的工作区间：峰值力矩 10.46 N·m（1.5 s）→ 长时 3.5 N·m、力矩-转速线性包络（`K_s = 27.3 rpm/V`、`V = 14.8 V`）、一阶响应延迟 10 ms、方波力矩热预算 `10.46² × 1.5 N·m²·s`、内部 9:1 减速比到腿关节的映射。扰动注入（增益 ±2%、偏置 ±1%、力矩白噪 0.03 N·m、响应时间 ±20%）发生在**所有物理限幅之前**，不会绕过电机保护。
+
+### 6. 反馈噪声与延迟模型
+
+[crossing_robustness.py](scripts/data/bruce/crossing_robustness.py) 给出的是**融合状态估计器输出**的误差近似（不是原始 IMU 导航估计器）：姿态白噪 0.0007 rad、陀螺零偏 0.001 rad/s + 随机游走、编码器白噪 0.0003 rad / 速度 0.006 rad/s、位置估计 0.3 mm、速度估计 3 mm/s、接触丢包 0.1%；反馈延迟按 5 ms 步长排队，并用**测量速度做常速外推**补偿。
+
+### 7. 复现
+
+```bash
+export PYOPENGL_PLATFORM=egl
+
+# 5 cm 障碍完整越障（理想状态反馈），带视频录制
+~/miniconda3/envs/nudt/bin/python scripts/data/bruce/run_model_crossing.py \
+  --out output/crossing_5cm \
+  --height .05 --thickness .04 --center .10 --body-height .4 \
+  --swing .52 --second-swing .65 --transfer .8 --middle .08 \
+  --landing-margin .08 --clearance .025 \
+  --swing-profile cycloid --x-delay .2 \
+  --cop-outward-bias .008 --settle-forward-bias .008 \
+  --friction .85 --seed 13 \
+  --attitude-scale .5 --com-weight 5000 --swing-weight 1000 --stance-weight 10000 \
+  --contact-aware --stance-kp 50 --capture-gain .2 --early-capture \
+  --video
+
+# 同一控制器 + 传感器/电机噪声 + 5 ms 反馈延迟（更接近真机）
+~/miniconda3/envs/nudt/bin/python scripts/data/bruce/run_model_crossing.py \
+  --out output/crossing_5cm_noise --height .05 --thickness .04 --center .10 \
+  --noise-level 1 --motor-noise-level 1 --feedback-delay-steps 1 --seed 303
+```
+
+### 8. 相关文件
+
+| 文件 | 职责 |
+|---|---|
+| [model_based_crossing.py](scripts/data/bruce/model_based_crossing.py) | `CrossingPlan`（LIP+QP 规划）、`CaptureLanding`（落点反馈修正）、`WalkingWBC`（全身控制） |
+| [run_model_crossing.py](scripts/data/bruce/run_model_crossing.py) | 单回合执行入口：参数、噪声注入、录像、逐步记录 |
+| [crossing_verified_env.py](scripts/data/bruce/crossing_verified_env.py) | Genesis 环境与**严格成功判据**（完整越障 / 无碰障 / 不绕行 / 站稳 1 s） |
+| [koala_actuator.py](scripts/data/bruce/koala_actuator.py) | Koala BEAR 执行器包络、热预算、扰动注入与保护 |
+| [crossing_robustness.py](scripts/data/bruce/crossing_robustness.py) | 反馈噪声与延迟模型（种子可复现） |
+| [evaluate_model_crossing_robustness.py](scripts/data/bruce/evaluate_model_crossing_robustness.py) | 固定控制器跑种子扰动套件，统计每一个结果（评测期间禁止改源码） |
+| [crossing_contact_estimator.py](scripts/data/bruce/crossing_contact_estimator.py) | 由 IMU + 编码器 + 接触几何估计基座位姿/速度 |
+| [crossing_lqr.py](scripts/data/bruce/crossing_lqr.py) | 局部 LQR 反馈（实验选项，默认关闭） |
+| [export_model_crossing_dataset.py](scripts/data/bruce/export_model_crossing_dataset.py) | 成功回合导出为 H-JEPA 可读的 HDF5 |
+| [live_crossing_view.py](scripts/data/bruce/live_crossing_view.py) | 实时观察窗口 |
+| [bruce_no_arms.urdf](BRUCE-OP-main/Simulation/models/bruce/urdf/bruce_no_arms.urdf) | 拆臂后的机器人模型（本轮全部越障仿真使用） |
 
 ---
 
@@ -63,6 +233,8 @@ IMU 姿态 → 关节目标的换算链路在 [bruce_signals.py](scripts/data/br
 ---
 
 ## 仿真：越障采集
+
+> 本节是**历史的数据采集线**（以 PPO/基座辅助为主，产出的 HDF5 给 H-JEPA 训练用）。上一节的**模型规划越障线**（LIP+QP+WBC，5 cm 完整越障）是另一条独立链路：它不用训练出来的策略，而是现场解算轨迹并逐帧做物理复核。两者的成功口径**不可合并解释**。
 
 <div align="center">
   <a href="BRUCE分场景视频/基座辅助_8cm障碍.mp4">
@@ -260,27 +432,37 @@ h_jepa/scripts/eval_droid.sh
 ```
 bruce&H-JEPA in World Model/
 ├── scripts/data/bruce/        # Genesis 越障采集、信号保真、质检、绘图
+│   │                          # + 模型规划越障：LIP/QP 规划、WBC、噪声模型
 │   └── config/bruce_stepover.yaml
 ├── scripts/data/split_cube.py # LeWM cube 数据集切分
 ├── h_jepa/                    # H-JEPA 训练与规划代码
 ├── stable_worldmodel/         # 世界模型基座与 HDF5 数据契约
 ├── output/                    # 各轮仿真与实机产出（视频、数据集、报告）
+│   └── crossing_noarm_ppo_verified_20261126/
+│       └── delivery_5cm_success_20261126/   # 5 cm 越障成功录像 + 数据 + 记录
 ├── assets/videos/             # README 用视频与封面
 ├── BRUCE-OP-main/             # BRUCE-OP 上游代码
+│   └── Simulation/models/bruce/urdf/bruce_no_arms.urdf   # 拆臂模型
 ├── BRUCE仿真命令.sh            # 仿真一键脚本
-└── BRUCE仿真说明.md            # 物理修正与验证说明
+├── BRUCE仿真说明.md            # 物理修正与验证说明
+└── BRUCE越障_接续记录.txt       # 越障任务的保存/接续记录
 ```
 
 ---
 
 ## 已知限制
 
+- **5 cm 越障的可靠性尚未达标**：理想反馈 1/1、仅传感器噪声 1/4、电机+传感器噪声 1/8、再加 5 ms 反馈延迟 **0/4**。失败模式集中在**换脚时的横向失稳**。当前**不能**声称"大概率能迁移到真机"。
+- **噪声与延迟是工程假设，不是实测**：扰动幅度、融合状态误差近似均未经本机标定；"给融合状态加噪"不等于验证了真机状态估计器。
 - **仿真的越障成功不等于实物可执行**：`assisted` 模式驱动浮动基座，仅作参考；`joint_only` 才是实物口径，且当前 8 cm 越障仍未通过自主验证。
 - **关节出力超出硬件上限**：50 集中腿关节真值控制力矩峰值 40.0 N·m，1.6 % 的样本超过 `TORQUE_MAX = 10.5 N·m`，这批轨迹尚不能直接下放实机。
 - **自主成功数为 0**：历史 `success` 标记只是轨迹判据（净空 + 未踢箱 + 未摔倒），不构成自主越障成功。
 - **噪声与量化参数未经实机标定**：力矩换算依赖 `IQ2TORQUE = 0.35` 与 ±5 % 增益误差假设。
+- **落脚点是开环规划的**：5 cm 方案只实现了第一脚的有限落点反馈修正，尚未做完整的在线落脚调整与步时协调。
+- **质量/惯量/摩擦/间隙未实测**：URDF 参数取自 CAD 名义值；执行器是保守近似模型，不是辨识出的硬件动力学。
+- **大体积训练产物未入库**：`output/**` 下的 `.pt` / `.npz` 训练检查点与 rollout dump（914 个文件、约 1.1 GB）不入库，可用 `scripts/data/bruce` 的训练脚本重新生成；同批次的代码、JSON 报告、HDF5 与 MP4 均已入库（见 `.gitignore`）。
 - **两个 139 MB 的 checkpoint 未入库**：超过 GitHub 单文件 100 MB 上限，保留在本地（见 `.gitignore`）。
-- **实机闭环尚未完成**：`output/orange_approach_20261115/` 记录的硬件侧因传感器时延问题停机，电机保持关闭使能。
+- **实机闭环尚未完成**：`output/orange_approach_20261115/` 记录的硬件侧因传感器时延问题停机，电机保持关闭使能。本轮 5 cm 越障**全程未连接真机**，未向任何电机下发指令。
 
 ---
 
@@ -301,5 +483,7 @@ bruce&H-JEPA in World Model/
 - LeWM: https://github.com/lucas-maes/le-wm
 - stable-worldmodel: https://github.com/galilai-group/stable-worldmodel
 - Genesis: https://github.com/Genesis-Embodied-AI/Genesis
+- BRUCE-OP（实机工具链与机器人资料）: https://github.com/Westwood-Robotics/BRUCE-OP
+- 越障控制器架构参考：*Implementation of a Robust Dynamic Walking Controller on a Miniature Bipedal Robot with Proprioceptive Actuation*（DCM/质心预览 + 全身控制）
 
 本仓库新增的 BRUCE 人形机器人采集与诊断代码，遵循 MIT 协议（见 [LICENSE](LICENSE)）。
