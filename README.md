@@ -32,7 +32,7 @@
 1. **世界模型** —— 基于 [H-JEPA](https://github.com/kevinghst/H-JEPA) 的分层潜空间世界模型，提供 `stable_worldmodel` 的数据集契约、训练与规划链路。
 2. **仿真数据** —— 用 [Genesis](https://github.com/Genesis-Embodied-AI/Genesis) 搭建 BRUCE 人形机器人的越障采集管线，产出可直接被 H-JEPA 读取的 HDF5。
 3. **实机诊断** —— Khadas 侧的 BRUCE-OP 工具链：横移请求、反馈健康门禁、离线监督者测试。
-4. **模型规划越障**（2026-11-26 新增）—— 不训练、不试错，用 **LIP 质心轨迹预览 QP + 平滑足端轨迹 + 落点反馈修正 + 全身逆动力学 WBC** 在 Genesis 里完成 BRUCE **5 cm 高障碍的完整物理越障**，全程只对 10 个腿关节施加力矩，基座不受任何外力。详见 [5 cm 障碍完整越障](#仿真新进展bruce-5-cm-障碍完整越障2026-11-26)。
+4. **模型规划越障**（2026-11-26 新增）—— 不训练、不试错，用 **LIP 质心轨迹预览 QP + 平滑足端轨迹 + 落点反馈修正 + 全身逆动力学 WBC** 在 Genesis 里完成 BRUCE **5 cm 高障碍的完整物理越障**，全程只对 10 个腿关节施加力矩，基座不受任何外力；每一回合同时导出为可被 H-JEPA 读取的 HDF5 数据集。详见 [5 cm 障碍完整越障](#仿真新进展bruce-5-cm-障碍完整越障2026-11-26)。
 
 核心取向是**零训练、纯内推演**：不依赖强化学习试错，而是把越障动作解算成可解析复现的轨迹，并对每一步做物理复核。
 
@@ -102,6 +102,100 @@
 | 电机 + 传感器噪声 + 5 ms 反馈延迟 | **0 / 4** | 失败模式：换脚时横向失稳 |
 
 > **必须说清的边界**：噪声幅度是**未经实机标定的工程测试假设**，"融合状态加噪"也不等价于真机状态估计器；上表是**给定扰动假设下的仿真通过率**，不是实机成功率。重复相同种子只是复现，不是新的独立样本。当前**不能**声称"大概率能在真机上跑出来"。
+
+### 采集到的数据集
+
+越障成功的每一回合都同时导出为 **HDF5 数据集**（RGB + 控制量 + 传感器 + 电机量），可直接被 H-JEPA 的 `HDF5Dataset` 读取：
+
+| 数据集 | 条件 | 回合 | 帧数 | 体积 | 说明 |
+|---|---|---|---|---|---|
+| [`5cm越障成功数据_理想反馈.h5`](output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126/5cm越障成功数据_理想反馈.h5) | 理想状态反馈 | 1 | 187 | 7.1 MB | 上方第一条录像同源 |
+| [`5cm越障成功数据_仅传感器噪声.h5`](output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126/5cm越障成功数据_仅传感器噪声.h5) | 仅融合状态噪声 | 1 | 189 | 7.5 MB | 含 `sensor_proprio_substeps` |
+| [`5cm越障成功数据_电机与传感器噪声.h5`](output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126/5cm越障成功数据_电机与传感器噪声.h5) | 电机 + 传感器噪声 | 1 | 161 | 6.4 MB | 含 200 Hz 子步记录 |
+| [`越障成功数据.h5`](output/crossing_noarm_ppo_verified_20261126/delivery_model_based_20261126/越障成功数据.h5) | 1 cm / 2 cm 障碍 | 5 | 696 | 26 MB | 最早的模型规划成功集，已通过 H-JEPA 读入验证 |
+
+四个数据集都带 `episode_sources` 属性（源回合路径、障碍几何、随机种子、摩擦系数、逐条检查结果）。
+
+<div align="center">
+  <img src="assets/figures/crossing_5cm_dataset.png" width="900" alt="5 cm 越障采集数据：XZ 轨迹、10 个腿关节电机力矩、电机转速"/>
+  <br/>
+  <em>5 cm 越障采集数据（理想状态反馈）：左＝XZ 平面轨迹与障碍，中＝10 个腿关节电机力矩，右＝电机转速与触地切换</em>
+</div>
+
+<div align="center">
+  <img src="assets/figures/crossing_5cm_dataset_noise.png" width="900" alt="5 cm 越障采集数据（电机与传感器噪声）"/>
+  <br/>
+  <em>同一条轨迹在<b>电机 + 传感器噪声</b>下的采集数据：步态形状与力矩包络保持一致</em>
+</div>
+
+#### 数据集结构
+
+HDF5 为扁平布局（`pixels` / `action` / `proprio` 为 H-JEPA 的加载键，其余为诊断用真值列）：
+
+| 键 | 形状 | 含义 |
+|---|---|---|
+| `pixels` | `(T, 224, 224, 3)` uint8 | 相机画面 |
+| `action` | `(T, 40)` float32 | **40 个请求关节力矩 [N·m]**，每个控制步 4 个 5 ms 子步、时间优先 |
+| `proprio` | `(T, 32)` float32 | `joint_q[10]` + `joint_dq[10]` + `base_quat_wxyz[4]` + `world_ang_vel[3]` + `world_base_vel[3]` + `foot_contacts[2]` |
+| `qpos` / `qvel` | `(T, 17)` / `(T, 16)` | 仿真真值位姿与速度 |
+| `next_qpos` / `next_qvel` | `(T, 17)` / `(T, 16)` | 执行本步 4 个力矩命令之后的状态 |
+| `applied_motor_torque` / `motor_speed` | `(T, 4, 10)` | 电机空间实际力矩与转速（BEAR 输出轴） |
+| `contact` | `(T, 2)` bool | 右/左足触地 |
+| `foot_bounds` | `(T, 2, 2, 3)` | 每只脚 toe/heel 的足底包围盒 |
+| `obstacle` | `(T, 5)` | `width_y, thickness_x, height_z, center_x, friction` |
+| `phase` / `screen_success` / `timestamp_s` | `(T,)` | 越障相位、严格成功标志、时间戳 |
+| `ep_offset` / `ep_len` | | HDF5 数据集契约（与 `stable_worldmodel` 一致） |
+
+文件属性记录 `control_dt_s = 0.02`、`torque_dt_s = 0.005`、`domain = Genesis simulation, armless BRUCE, free floating base`、`hardware_qualified = False`。控制频率与记录频率不同：**WBC 反馈以 200 Hz 重算**，每个 20 ms 控制步下发 4 个 5 ms 力矩命令，**数据以 50 Hz 记录**。
+
+#### 数据质量检查
+
+每个导出回合都跑 16 项自动检查，全部通过（`数据验证.json` / `仅传感器噪声_独立数据验证.json` / `电机与传感器噪声_独立数据验证.json`）：
+
+`complete_rgb`（画面完整）、`aligned_commands`（指令对齐）、`starts_before_obstacle`（起点在障碍前）、`full_episode`（完整回合）、`strict_terminal`（严格终止）、`settled_required_duration`（站稳满 1 s）、`no_obstacle_contact`（无碰障）、`no_root_force`（**基座控制力为 0**）、`heel_clearance`（脚跟净空）、`base_clearance`（机身净空）、`corridor`（未绕行）、`motor_envelope`（力矩在包络内）、`no_actuator_fault`、`motor_speed_guard`、`state_continuity`（状态连续）、`finite`（数值有限）。
+
+5 cm 三个数据集的共同结论：
+
+| 指标 | 理想反馈 | 仅传感器噪声 | 电机+传感器噪声 |
+|---|---|---|---|
+| 帧数 | 187 | 189 | 161 |
+| 峰值电机力矩 | 6.03 N·m | 6.00 N·m | 6.03 N·m |
+| 峰值电机转速 | 7.21 rad/s | 7.44 rad/s | 6.36 rad/s |
+| 基座前移 | 0.200 m | 0.196 m | 0.197 m |
+| 末帧脚跟 x（障碍远端 0.125 m） | 0.177 / 0.161 m | 0.177 / 0.161 m | 0.178 / 0.163 m |
+| **基座最大控制力** | **0** | **0** | **0** |
+
+> 峰值力矩 6.0 N·m 远低于 BEAR 的 10.46 N·m，峰值转速 7.4 rad/s 低于 10 rad/s 保护阈值——**电机余量是够的**，这也是这组结果值得继续做实机的原因。
+
+#### 怎么读
+
+```python
+import h5py, numpy as np
+
+with h5py.File('output/crossing_noarm_ppo_verified_20261126/'
+               'delivery_5cm_success_20261126/5cm越障成功数据_电机与传感器噪声.h5') as f:
+    pixels = f['pixels'][:]        # (161, 224, 224, 3) uint8
+    action = f['action'][:]        # (161, 40) 请求关节力矩 N·m，4×10 时间优先
+    proprio = f['proprio'][:]      # (161, 32) 融合状态传感器
+    print(f['ep_len'][:], f.attrs['control_dt_s'], f.attrs['hardware_qualified'])
+```
+
+也可以直接走 H-JEPA 的数据集契约（`action_dim = 40`、`proprio_dim = 32`、建议 level-1 配置 `frameskip=1, num_steps=8, window_size=1`）：
+
+```python
+from stable_worldmodel.data.dataset import HDF5Dataset
+
+ds = HDF5Dataset(
+    '越障成功数据',                                   # 不含 .h5 后缀
+    keys_to_load=('pixels', 'action', 'proprio'),
+    cache_dir='output/crossing_noarm_ppo_verified_20261126/delivery_model_based_20261126',
+    level1={'frameskip': 1, 'num_steps': 8, 'window_size': 1},
+)
+```
+
+已验证：最早的 5 集成功数据集经 `HDF5Dataset` 读入通过（5 回合 / 696 transitions / 661 clips），见 [`HJEPA读取验证.json`](output/crossing_noarm_ppo_verified_20261126/delivery_model_based_20261126/HJEPA读取验证.json)。
+
+> **两个必须记住的口径**：① 这几个数据集**只含成功回合**，因此**不能**用它估计成功率；失败回合的完整记录保留在各 `robust_*_全部试验.json` 里。② `qpos` / `qvel` / `ground_truth_*` 是**仿真评测真值标签**，不是可部署的传感器观测；噪声版本里真正给控制器用的是 `sensor_proprio_substeps`（含延迟与噪声的融合状态）。
 
 ---
 
@@ -195,7 +289,8 @@ export PYOPENGL_PLATFORM=egl
 | [evaluate_model_crossing_robustness.py](scripts/data/bruce/evaluate_model_crossing_robustness.py) | 固定控制器跑种子扰动套件，统计每一个结果（评测期间禁止改源码） |
 | [crossing_contact_estimator.py](scripts/data/bruce/crossing_contact_estimator.py) | 由 IMU + 编码器 + 接触几何估计基座位姿/速度 |
 | [crossing_lqr.py](scripts/data/bruce/crossing_lqr.py) | 局部 LQR 反馈（实验选项，默认关闭） |
-| [export_model_crossing_dataset.py](scripts/data/bruce/export_model_crossing_dataset.py) | 成功回合导出为 H-JEPA 可读的 HDF5 |
+| [export_model_crossing_dataset.py](scripts/data/bruce/export_model_crossing_dataset.py) | 成功回合导出为 H-JEPA 可读的 HDF5（含 16 项数据质量检查） |
+| [plot_crossing_dataset.py](scripts/data/bruce/plot_crossing_dataset.py) | 从导出的 HDF5 生成轨迹 / 力矩 / 转速静态图 |
 | [live_crossing_view.py](scripts/data/bruce/live_crossing_view.py) | 实时观察窗口 |
 | [bruce_no_arms.urdf](BRUCE-OP-main/Simulation/models/bruce/urdf/bruce_no_arms.urdf) | 拆臂后的机器人模型（本轮全部越障仿真使用） |
 
@@ -441,6 +536,7 @@ bruce&H-JEPA in World Model/
 │   └── crossing_noarm_ppo_verified_20261126/
 │       └── delivery_5cm_success_20261126/   # 5 cm 越障成功录像 + 数据 + 记录
 ├── assets/videos/             # README 用视频与封面
+├── assets/figures/            # README 用静态图（轨迹 / 力矩 / 转速）
 ├── BRUCE-OP-main/             # BRUCE-OP 上游代码
 │   └── Simulation/models/bruce/urdf/bruce_no_arms.urdf   # 拆臂模型
 ├── BRUCE仿真命令.sh            # 仿真一键脚本
