@@ -34,6 +34,15 @@ def main():
     for _ in range(500):m.apply(torch.full_like(q,10.),torch.zeros_like(q),.005)
     assert float(m.dose.max()) <= PROFILE['squared_torque_budget_Nm2_s']+.002
     assert bool(m.guard(q,torch.full_like(q,50.)).all())
+    # Randomization must preserve an identified faster current-loop range.
+    # Previously it silently replaced any selected response by 10 ms.
+    for response in (.00025,.002,.010):
+        n=KoalaActuator(12,'cpu',q,torch.full((10,),-2.5),torch.full((10,),2.5))
+        n.response_time_s=response
+        perturbation=n.configure_perturbations(71,1.)
+        assert float(n.response_time_s.min())>=response*.8-1e-9
+        assert float(n.response_time_s.max())<=response*1.2+1e-9
+        assert abs(perturbation['response_time_range_s'][1]-response*1.2)<1e-12
     print({'passed':True,'checks':['transmission_virtual_work','reference_speed_and_acceleration',
            'speed_dependent_drive_torque','burst_budget','overspeed_guard'],
            'reference_max_speed':max_speed,'reference_max_acceleration':max_acc})

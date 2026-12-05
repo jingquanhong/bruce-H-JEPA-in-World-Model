@@ -14,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-for _font in ('Noto Sans CJK SC', 'WenQuanYi Micro Hei', 'Droid Sans Fallback'):
+for _font in ('Noto Sans CJK SC', 'Noto Sans CJK JP', 'Noto Serif CJK JP', 'WenQuanYi Micro Hei', 'Droid Sans Fallback'):
     if any(f.name == _font for f in matplotlib.font_manager.fontManager.ttflist):
         plt.rcParams['font.sans-serif'] = [_font, 'DejaVu Sans']
         break
@@ -35,7 +35,7 @@ def main(a):
         speed = f['motor_speed'][:]
         contact = f['contact'][:]
         timestamp = f['timestamp_s'][:]
-        torque_dt_s = float(f.attrs.get('torque_dt_s', 0.005))
+        torque_dt_s = float(f.attrs.get('local_actuator_dt_s', f.attrs.get('torque_dt_s', 0.005)))
         title = a.title or Path(a.dataset).stem
 
     t = timestamp - timestamp[0]
@@ -90,7 +90,7 @@ def main(a):
             ax.axvline(t[i + 1], color=('#e4572e' if k == 0 else '#2e86ab'),
                        ls='-.', lw=1.0, alpha=.8)
     ax.set_xlabel('时间 / s')
-    ax.set_ylabel('电机转速 / rad·s⁻¹')
+    ax.set_ylabel('电机转速 / rad/s')
     ax.set_title('电机转速（虚线 = 保护阈值 10 rad/s，点划线 = 触地切换）')
     ax.grid(alpha=.25)
     ax.legend(fontsize=6.5, ncol=2)

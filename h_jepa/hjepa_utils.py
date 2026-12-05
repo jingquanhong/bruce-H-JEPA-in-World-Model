@@ -170,7 +170,7 @@ def create_world_model(cfg):
     from models.encoders.build_encoder import build_encoder
     from models.encoders.seq_encoder import SequenceEncoder, SequenceMLPEncoder
     from models.hjepa import HJEPA
-    from models.jepa import FusionEncoder, JEPA, ProjectedEncoder, ProjectedPredictor
+    from models.jepa import FusionEncoder, JEPA, ProjectedEncoder, ProjectedPredictor, ResidualPredictor
     from models.module import Embedder, build_projector
     from models.predictors.predictors import ARPredictor, CausalTransformerPredictor
     jepas = []
@@ -249,6 +249,7 @@ def create_world_model(cfg):
             )
         embed_dims[level] = embed_dim
         predictor_cfg = dict(level_cfg.predictor)
+        residual_predictor=bool(predictor_cfg.pop('residual',False))
         if predictor_cfg.pop("type", None) == "causal_transformer":
             predictor = CausalTransformerPredictor(input_dim=embed_dim, **predictor_cfg)
         else:
@@ -266,6 +267,8 @@ def create_world_model(cfg):
                     output_dim=embed_dim,
                 ),
             )
+        if residual_predictor:
+            predictor=ResidualPredictor(predictor,embed_dim)
         action_encoder = None
         queue_size = 0
         if "action_encoder" in level_cfg:

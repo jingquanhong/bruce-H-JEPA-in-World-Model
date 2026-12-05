@@ -33,8 +33,9 @@ def main(a):
     if a.overrides:cfg.update(json.loads(a.overrides))
     out=a.out.resolve();out.mkdir(exist_ok=False,parents=True)
     sources=[script.parent/name for name in ('model_based_crossing.py','run_model_crossing.py',
+        'bear_force_reference.py','static_load_estimator.py','crossing_core_rpc_client.py','crossing_core_rpc_server.py','five_cm_crossing_core.py','crossing_ik_impedance.py','crossing_split_transfer.py','crossing_standing_preparation.py','measured_crossing_plan.py','reusable_wbc_qp.py','native_imu_orientation.py',
         'crossing_robustness.py','crossing_contact_estimator.py','trajectory_crossing_controller.py','crossing_lqr.py',
-        'koala_actuator.py','crossing_verified_env.py','rl_crossing_noarm_env.py')]
+        'crossing_anchored_estimator.py','crossing_inertial_estimator.py','crossing_accelerometer.py','bruce_hardware_frames.py','hardware_condition_profile.py','koala_actuator.py','crossing_verified_env.py','rl_crossing_noarm_env.py')]
     hashes={str(p):digest(p) for p in sources}
     report=dict(domain='simulation',hardware_io=False,hardware_qualified=False,
         probability_scope='Empirical rate under listed assumed simulator perturbations only',
@@ -62,13 +63,20 @@ def main(a):
                 if v is not True:cmd.append(str(v))
             report['current_seed']=seed;report['current_case']=name;save('running')
             if a.fresh_process:
-                with (out/f'seed_{seed}.log').open('w') as log:
+                with (out/f'{name}.log').open('w') as log:
                     proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
                 code=proc.returncode
             else:
                 import run_model_crossing as runner
                 args=runner.build_parser().parse_args(cmd[2:])
-                env=runner.main(args,reuse_env=env);code=0
+                try:
+                    env=runner.main(args,reuse_env=env);code=0
+                except Exception as exc:
+                    env=getattr(runner,'LAST_ENV',env);code=1
+                    failure=dict(strict_success=False,reason=repr(exc),
+                        failure_stage='setup_before_control_or_runner_error',hardware_qualified=False)
+                    Path(values['out']).mkdir(parents=True,exist_ok=True)
+                    (Path(values['out'])/'result.json').write_text(json.dumps(failure,indent=2)+'\n')
             result_path=Path(values['out'])/'result.json'
             result=json.loads(result_path.read_text()) if result_path.exists() else dict(
                 strict_success=False,reason=f'process_exit_{code}_without_result')

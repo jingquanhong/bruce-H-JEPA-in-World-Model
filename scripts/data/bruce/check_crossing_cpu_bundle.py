@@ -20,11 +20,12 @@ def main():
     samples=np.load(root/'recorded_inputs.npz')
     controller=CrossingCPUController(samples['initial_row'],profile)
     times=[];errors=[]
-    for t,row,expected in zip(samples['time_s'],samples['state'],samples['torque_requested']):
+    for index,(t,row,expected) in enumerate(zip(samples['time_s'],samples['state'],samples['torque_requested'])):
         dof=np.r_[row[:3],np.zeros(3),row[7:17]]
         dq=np.r_[row[17:20],row[20:23],row[23:33]]
         state=dict(base_pos=row[:3],base_quat=row[3:7],base_vel=row[17:20],base_ang=row[20:23],
                    dof_pos=dof,dof_vel=dq)
+        if 'contacts' in samples and len(samples['contacts']):state['contact']=samples['contacts'][index]
         start=time.perf_counter();tau=controller.requested_torque(state,float(t));times.append(time.perf_counter()-start)
         errors.append(np.max(np.abs(tau-expected)))
     if max(errors)>1e-3:raise RuntimeError('CPU controller replay differs from recorded requests: '+str(max(errors)))

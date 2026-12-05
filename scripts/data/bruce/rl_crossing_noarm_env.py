@@ -43,9 +43,13 @@ class CrossingEnvNoArm:
 
     def __init__(self, n_envs=256, seed=0, height=.08, center=.14, thickness=.08,
                  friction=.85, body_height=.4, reward_version=2, goal_reset_prob=0.,
-                 camera=False, max_steps=400, render_env_idx=None):
+                 camera=False, max_steps=400, render_env_idx=None, control_substep_dt=.005,
+                 obstacle_spec=None,obstacle_asset_dir=None):
         import genesis as gs
-        gs.init(backend=gs.gpu, seed=seed, logging_level='warning')
+        backend_name=os.environ.get('BRUCE_SIM_BACKEND','gpu')
+        if backend_name not in ('gpu','cpu'):
+            raise ValueError('BRUCE_SIM_BACKEND must be gpu or cpu')
+        gs.init(backend=gs.cpu if backend_name=='cpu' else gs.gpu, seed=seed, logging_level='warning')
         self.n = n_envs
         self.device = gs.device
         self.height = height
@@ -56,18 +60,26 @@ class CrossingEnvNoArm:
         self.max_steps = int(max_steps)
         self.row = bx._pose({'r': (0, .025), 'l': (0, .025)}, -.035, body_height)
         self.scene = gs.Scene(show_viewer=False, show_FPS=False,
-                              sim_options=gs.options.SimOptions(dt=.005, substeps=10),
+                              sim_options=gs.options.SimOptions(dt=control_substep_dt, substeps=int(round(control_substep_dt/.0005))),
                               rigid_options=gs.options.RigidOptions(dt=.0005),
                               vis_options=gs.options.VisOptions(rendered_envs_idx=[render_env_idx])
                               if render_env_idx is not None else gs.options.VisOptions())
         self.floor = self.scene.add_entity(morph=gs.morphs.Plane(),
                                            material=gs.materials.Rigid(friction=friction))
         # 障碍：长 0.5m(y) x 厚 thickness(x) x 高 height(z)
-        self.box = self.scene.add_entity(
-            morph=gs.morphs.Box(pos=(center, 0, height / 2), size=(thickness, .5, height), fixed=True),
-            material=gs.materials.Rigid(friction=friction),
-            surface=gs.surfaces.Default(color=(.85, .18, .12))
-            if render_env_idx is not None else gs.surfaces.Default())
+        if obstacle_spec is None:
+            self.box = self.scene.add_entity(
+                morph=gs.morphs.Box(pos=(center, 0, height / 2), size=(thickness, .5, height), fixed=True),
+                material=gs.materials.Rigid(friction=friction),
+                surface=gs.surfaces.Default(color=(.85, .18, .12))
+                if render_env_idx is not None else gs.surfaces.Default())
+            self.obstacle_entities=[self.box]
+        else:
+            from obstacle_shapes import add_obstacles,validate_envelope
+            validate_envelope(obstacle_spec,center-thickness/2,thickness,height)
+            if obstacle_asset_dir is None:raise ValueError('Shape assets need an explicit output directory')
+            self.obstacle_entities=add_obstacles(self.scene,obstacle_spec,friction,obstacle_asset_dir)
+            self.box=self.obstacle_entities[0]
         self.robot = self.scene.add_entity(
             morph=gs.morphs.URDF(file=NOARM_URDF, default_armature=0.),
             material=gs.materials.Rigid(friction=friction))
@@ -175,8 +187,9 @@ class CrossingEnvNoArm:
             tau = legs * scale
             self.robot.control_dofs_force(tau, dofs_idx_local=self.joint_ids)
             self.scene.step()
-            c = self.robot.get_contacts(with_entity=self.box, is_padded=True)
-            contacts_now |= c['valid_mask'].any(1)
+            for obstacle in self.obstacle_entities:
+                c = self.robot.get_contacts(with_entity=obstacle, is_padded=True)
+                contacts_now |= c['valid_mask'].any(1)
             effort += tau.square().sum(1) * .25
         self.hit |= contacts_now
         self.elapsed += 1

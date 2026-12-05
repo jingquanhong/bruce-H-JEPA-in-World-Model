@@ -50,3 +50,40 @@ output/bruce_sim_20261113/runtime_fixture/ckpts/runtime_smoke/*.ckpt
 # same runs are tracked.
 output/**/*.pt
 output/**/*.npz
+
+# ===== 2026-12 新增产出：可再生 / 重复 / 超出 GitHub 限制的中间产物 =====
+# 新一轮批量仿真共新增 108,014 个文件 / 24.1 GB，其中绝大部分是可再生的
+# 中间产物。下面按类别排除，代码、结论性 JSON、报告、图、关键录像与
+# 数据集仍然入库。
+
+# 每次运行保存的源码快照：74,769 份与 scripts/ 重复的 .py（636 MB）
+output/**/*.py
+
+# 静态足底几何的重复副本：1,563 份内容完全相同的文件（~1.2 GB）
+output/**/native_sole_geometry.json
+
+# HDF5 数据集：单个训练集 379 MB - 2.0 GB，超过 GitHub 单文件 100 MB 硬限制。
+# 可用 scripts/data/bruce/ 下的采集脚本重建；已入库的小型闭环数据集见白名单。
+output/**/*.h5
+!output/bruce_hjepa_unseen_20261204/dataset/unseen_physics_4.h5
+
+# 逐帧轨迹转储与逐回合 rollout 记录
+output/**/*.npy
+output/**/*.jsonl
+output/**/traces/
+
+# 编译产物、求解器二进制与显卡驱动包
+output/**/*.h
+output/**/*.c
+output/**/*.so
+output/**/*.dll
+output/**/*.whl
+output/**/*.bin
+output/**/runtime/nvidia_580178/
+
+# 运行日志与中间求解器 XML（结论已写入同名 json 与 txt）
+output/**/*.log
+output/**/*.xml
+
+# 网格副本：仓库已收录 bruce_no_arms.urdf 及其 mesh
+output/**/*.stl

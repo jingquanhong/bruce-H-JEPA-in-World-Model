@@ -8,6 +8,13 @@ import h5py
 import numpy as np
 
 
+def action_spec(cfg):
+    if cfg.get('firmware_force',False):
+        return 120, ('120 native BEAR direct-force commands, time-major 4x30; each host command is '
+                     'feedforward motor torque Nm[10], raw motor position rad[10], motor velocity rad/s[10]')
+    return 40, '40 requested URDF joint torques [Nm], time-major 4x10; feedback recomputed each5ms'
+
+
 def load_and_validate(run):
     cfg=json.loads((run/'config.json').read_text())
     result=json.loads((run/'result.json').read_text())
@@ -21,7 +28,7 @@ def load_and_validate(run):
     hold_steps=int(round(cfg.get('hold_seconds',1.)/.02))
     checks={
         'complete_rgb':data['pixels'].shape==(n,224,224,3) and data['pixels'].dtype==np.uint8,
-        'aligned_commands':data['action'].shape==(n,40),
+        'aligned_commands':data['action'].shape==(n,action_spec(cfg)[0]),
         'starts_before_obstacle':float(data['qpos'][0,0])<cfg['center']-cfg['thickness']/2,
         'full_episode':bool(data['full_start'].all()),
         'strict_terminal':bool(data['success'][-1]) and int(data['outcome'][-1])==1,
@@ -56,12 +63,18 @@ def export(runs,out):
         first=next(iter(sorted((run/'traces').glob('*.h5'))))
         with h5py.File(first) as source:fields=set(source.keys())
         common_fields=fields if common_fields is None else common_fields&fields
+    configs=[json.loads((run/'config.json').read_text()) for run in runs]
+    specs=[action_spec(cfg) for cfg in configs]
+    if len(set(specs))!=1:raise ValueError('Separate datasets required for different action schemas')
+    action_dim,action_schema=specs[0]
     with h5py.File(temporary,'w') as h:
         h.attrs['controller']='See episode_sources for the actual controller of each episode; no reinforcement learning'
         h.attrs['domain']='Genesis simulation, armless BRUCE, free floating base'
+        h.attrs['pixels_view']='External static simulator camera; not calibrated to body-mounted Orbbec viewpoint'
         h.attrs['control_dt_s']=.02;h.attrs['torque_dt_s']=.005
         h.attrs['observation_action_alignment']='pixels/proprio/qpos at t before action; next_qpos after four 5ms torque commands'
-        h.attrs['action_schema']='40 requested joint torques [Nm], time-major 4x10; feedback recomputed at each 5ms substep'
+        h.attrs['action_schema']=action_schema
+        h.attrs['local_actuator_dt_s']=.001 if configs[0].get('firmware_force',False) else .005
         h.attrs['proprio_schema']='joint_q[10], joint_dq[10], base_quat_wxyz[4], world_angular_velocity[3], world_base_velocity[3], foot_contacts_r_l[2]'
         h.attrs['hardware_qualified']=False
         h.attrs['ground_truth_policy']='qpos/qvel and ground_truth_* are simulation evaluation labels, not deployable sensor observations'
@@ -107,7 +120,7 @@ def export(runs,out):
     sha=hashlib.sha256(out.read_bytes()).hexdigest()
     manifest=dict(dataset=str(out),sha256=sha,episodes=len(rows),transitions=offset,
         success_only=True,domain='simulation',hardware_qualified=False,source_episodes=rows,
-        hjepa_keys_to_load=['pixels','action','proprio'],action_dim=40,proprio_dim=32,
+        hjepa_keys_to_load=['pixels','action','proprio'],action_dim=action_dim,proprio_dim=32,
         obstacle_schema='width_y, thickness_x, height_z, center_x, friction',
         suggested_level1=dict(frameskip=1,num_steps=8,window_size=1))
     out.with_suffix('.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')

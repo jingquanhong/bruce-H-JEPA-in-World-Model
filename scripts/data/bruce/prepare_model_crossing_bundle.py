@@ -15,16 +15,18 @@ def main(run,out):
     result=json.loads((run/'result.json').read_text())
     if not result['strict_success']:raise ValueError('Successful physics execution required')
     cfg=json.loads((run/'config.json').read_text())
-    states=[];requests=[]
+    states=[];requests=[];contacts=[]
     for p in sorted((run/'traces').glob('*.h5')):
         with h5py.File(p) as h:
             states.append(h['controller_state_substeps'][:,0].reshape(-1,33))
             requests.append(h['joint_torque_request_substeps'][:,0].reshape(-1,10))
+            if 'sensor_proprio_substeps' in h:
+                contacts.append(h['sensor_proprio_substeps'][:,0,:,:][:,:,-2:].reshape(-1,2)>0.5)
     states=np.concatenate(states);requests=np.concatenate(requests)
     out.mkdir(parents=True)
     source=Path(__file__).parent
     for name in ('model_based_crossing.py','crossing_cpu_controller.py','bruce_expert.py',
-                 'qualification.py','check_crossing_cpu_bundle.py'):
+                 'qualification.py','check_crossing_cpu_bundle.py','bruce_hardware_frames.py'):
         shutil.copy2(source/name,out/name)
     urdf=source.parents[2]/'BRUCE-OP-main/Simulation/models/bruce/urdf/bruce_no_arms.urdf'
     (out/'assets/urdf').mkdir(parents=True);(out/'assets/meshes').mkdir()
@@ -37,12 +39,14 @@ def main(run,out):
     times=[];elapsed=0.
     for _ in states:times.append(elapsed);elapsed+=.005
     np.savez(out/'recorded_inputs.npz',initial_row=initial,state=states,
-             time_s=np.asarray(times),torque_requested=requests)
+             time_s=np.asarray(times),torque_requested=requests,
+             contacts=np.concatenate(contacts) if contacts else np.empty((0,2),dtype=bool))
     (out/'profile.json').write_text(json.dumps(cfg,indent=2)+'\n')
     metadata=dict(status='simulation_validated_CPU_integration_candidate',hardware_qualified=False,
         hardware_io_implemented=False,source_successful_run=str(run),
         interface='CrossingCPUController.step(state, measured_battery_voltage, dt=.005)',
         cpu_dependencies=['numpy','scipy','osqp','pinocchio'],gpu_required=False,neural_model_required=False,
+        hardware_coordinates='URDF to legacy DH uses nonlinear hip Euler conversion and virtual-work torque Jacobian; bruce_hardware_frames.py',
         check_command='python3 check_crossing_cpu_bundle.py',
         integration_target='existing BRUCE estimator and supervised motor driver; retain the validated IMU walking version',
         state_mapping=dict(base_pos='Bruce.p_wb',base_vel='Bruce.v_wb',

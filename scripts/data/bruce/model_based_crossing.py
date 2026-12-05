@@ -7,9 +7,15 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.spatial import ConvexHull
 import osqp
-import pinocchio as pin
-import bruce_expert as bx
-from qualification import BEAR_TO_JOINT_RIGHT, BEAR_TO_JOINT_LEFT
+import inspect
+
+
+_OSQP_RAISE_ERROR='raise_error' in inspect.signature(osqp.OSQP.solve).parameters
+
+
+def solve_osqp_compatible(solver):
+    """Keep the board's saved OSQP 0.6 and desktop OSQP 1.x environments."""
+    return solver.solve(raise_error=False) if _OSQP_RAISE_ERROR else solver.solve()
 
 
 def minjerk(u):
@@ -20,11 +26,22 @@ def minjerk(u):
 class CrossingPlan:
     def __init__(self, com, feet, far=.11, height=.01, swing=.4, transfer=.8,
                  middle=.15, landing_margin=.10, clearance=.025, dt=.01, settle_forward_bias=0.,
-                 swing_profile='plateau', x_delay=0., cop_outward_bias=0., second_swing=None):
+                 swing_profile='plateau', x_delay=0., cop_outward_bias=0., second_swing=None,
+                 landing_targets=None,initial_velocity=None):
         self.dt=dt
+        velocity0=np.zeros(3) if initial_velocity is None else np.asarray(initial_velocity,dtype=float)
+        if velocity0.shape!=(3,) or not np.isfinite(velocity0).all():raise ValueError('Invalid initial COM velocity')
+        # This LIP has constant height; only horizontal initial velocity enters
+        # the dynamics. Keep the saved effective reference consistent with it.
+        self.velocity0=velocity0.copy();self.velocity0[2]=0.
         self.com0=np.array(com);self.feet0=np.array(feet)
         self.feet1=self.feet0.copy();self.feet1[1,0]=far+landing_margin
         self.feet2=self.feet1.copy();self.feet2[0,0]=far+landing_margin+.015
+        if landing_targets is not None:
+            targets=np.asarray(landing_targets,dtype=float)
+            if targets.shape!=(2,3) or not np.isfinite(targets).all():
+                raise ValueError('Require two finite ankle landing targets')
+            self.feet1[1]=targets[1];self.feet2=self.feet1.copy();self.feet2[0]=targets[0]
         self.second_swing=swing if second_swing is None else second_swing
         self.ends=np.cumsum([transfer,swing,middle,self.second_swing,1.6])
         self.height=height+clearance
@@ -47,7 +64,7 @@ class CrossingPlan:
             rhs.append(target)
         for axis in range(2):
             off=axis*size
-            row([(off,1)],com[axis]);row([(off+N+1,1)],0)
+            row([(off,1)],com[axis]);row([(off+N+1,1)],velocity0[axis])
             for i in range(N):
                 row([(off+i+1,1),(off+i,-a),(off+N+1+i,-b/w),(off+2*N+2+i,a-1)],0)
                 row([(off+N+2+i,1),(off+i,-w*b),(off+N+1+i,-a),(off+2*N+2+i,w*b)],0)
@@ -82,10 +99,11 @@ class CrossingPlan:
                     P[j,j]+=1;P[j-1,j-1]+=1;P[j,j-1]-=1;P[j-1,j]-=1
         solver=osqp.OSQP();solver.setup(P=sp.triu(2*P.tocsc()),q=q,A=sp.vstack(A,format='csc'),
             l=np.array(lo),u=np.array(hi),verbose=False,eps_abs=1e-6,eps_rel=1e-6,max_iter=50000)
-        result=solver.solve(raise_error=False)
+        result=solve_osqp_compatible(solver)
         if result.info.status_val not in (1,2):raise RuntimeError('LIP plan: '+result.info.status)
         self.solution=result.x.reshape(2,size)
-        self.residual=float(max(result.info.prim_res,result.info.dual_res))
+        self.residual=float(max(getattr(result.info,'prim_res',getattr(result.info,'pri_res',np.inf)),
+                                getattr(result.info,'dual_res',getattr(result.info,'dua_res',np.inf))))
 
     def sample_feet(self,t):
         if t<self.ends[0]:return 0,self.feet0.copy(),[0,1]
@@ -128,13 +146,17 @@ class CaptureLanding:
     This modifies only leg task references. No simulator forces or pose writes.
     The nominal COM preview is retained; final standing uses the adjusted feet.
     """
-    def __init__(self,plan,gain=.5,second_gain=0.,early_capture=False,first_bias=0.,adapt_start=.45):
+    def __init__(self,plan,gain=.5,second_gain=0.,early_capture=False,first_bias=0.,adapt_start=.45,recenter_seconds=0.):
         self.plan=plan;self.gains=[second_gain,gain];self.segments=[None,None];self.next_update=0.
         self.landing_y=np.array([plan.feet2[0,1],plan.feet1[1,1]])
         self.initial_y=self.landing_y.copy()
         self.last_error=0.
         self.early_capture=early_capture;self.standing_target=None
         self.first_bias=first_bias;self.adapt_start=adapt_start
+        self.recenter_seconds=recenter_seconds;self.recenter_start=None
+        self.max_correction=.045
+        self.minimum_first_y=.055
+        self.adaptive_foot_width=False
 
     @staticmethod
     def polynomial(position,velocity,acceleration,target,duration):
@@ -169,9 +191,10 @@ class CaptureLanding:
                 xi=measured['com'][1]+measured['velocity'][1]*(1/w+.005)
                 xi_ref=c[1]+cv[1]/w
                 self.last_error=float(xi-xi_ref)
-                delta=np.clip(self.gains[active]*np.exp(w*(end-t))*self.last_error,-.045,.045)
-                target=float(np.clip(initial+delta+self.first_bias,.055,.18) if active==1 else
-                             np.clip(initial+delta,-.18,-.045))
+                delta=np.clip(self.gains[active]*np.exp(w*(end-t))*self.last_error,-self.max_correction,self.max_correction)
+                right_upper=min(.08,self.landing_y[1]-.045) if self.adaptive_foot_width else -.045
+                target=float(np.clip(initial+delta+self.first_bias,self.minimum_first_y,.18) if active==1 else
+                             np.clip(initial+delta,-.18,right_upper))
                 self.landing_y[active]=target
                 self.segments[active]=(t,end-t,self.polynomial(y,dy,ddy,target,end-t))
                 self.next_update=t+.02
@@ -193,7 +216,16 @@ class CaptureLanding:
                 low=np.array([feet[:,0].min()-.02,feet[:,1].min()+.02])
                 high=np.array([feet[:,0].max()+.035,feet[:,1].max()-.02])
                 self.standing_target=np.clip(xi,low,high)
-            c=c.copy();c[:2]=self.standing_target
+            target=self.standing_target.copy()
+            if self.recenter_seconds:
+                ready=(len(measured['stance'])==2 and np.linalg.norm(measured['velocity'])<.12
+                       and t>self.plan.ends[3]+.25)
+                if self.recenter_start is None and ready:self.recenter_start=t
+                if self.recenter_start is not None:
+                    blend=minjerk((t-self.recenter_start)/self.recenter_seconds)
+                    destination=np.mean(feet[:,:2],axis=0)+[self.plan.settle_forward_bias,0.]
+                    target=(1-blend)*target+blend*destination
+            c=c.copy();c[:2]=target
         return phase,c,cv,ca,feet,fv,fa,stance
 
 
@@ -201,10 +233,23 @@ class WalkingWBC:
     def __init__(self,row,attitude_scale=.5,com_weight=1.,swing_weight=100.,stance_weight=1000.,
                  contact_aware=False,stance_kp=0.,hard_contact=False,foot_attitude_weight=1.,
                  predictive_speed_limit=0.,landing_priority=False,hip_yaw_weight=0.,posture_weight=0.,
-                 mesh_contacts=False,stance_orientation_weight=0.,com_damping_scale=1.):
+                 mesh_contacts=False,stance_orientation_weight=0.,com_damping_scale=1.,native_frames=False,
+                 controller_mass_scale=1.):
+        # The preview/landing planner is also used on native NumPy-1 BRUCE.
+        # Pinocchio belongs only to this separate offline WBC implementation.
+        import pinocchio as pin
+        import bruce_expert as bx
+        from qualification import BEAR_TO_JOINT_RIGHT, BEAR_TO_JOINT_LEFT
+        self.pin=pin
         self.q0=bx.row_to_pin(row)
         self.model=bx._PIN['model'].copy()
         m=self.model
+        if not .75 <= controller_mass_scale <= 1.30:
+            raise ValueError('Controller mass scale outside experimental bounds')
+        for i in range(1,m.njoints):
+            inertia=m.inertias[i]
+            m.inertias[i]=pin.Inertia(inertia.mass*controller_mass_scale,
+                inertia.lever,inertia.inertia*controller_mass_scale)
         self.frames=[m.getFrameId('ankle_pitch_link_'+s) for s in ('r','l')]
         self.mapping=[(m.joints[i].idx_q,m.joints[i].idx_v,bx._ROW_SLOT[m.names[i]])
                       for i in range(2,m.njoints) if m.names[i] in bx._ROW_SLOT]
@@ -231,6 +276,13 @@ class WalkingWBC:
         self.hip_yaw_weight=hip_yaw_weight;self.posture_weight=posture_weight
         self.mesh_contacts=mesh_contacts;self.stance_orientation_weight=stance_orientation_weight
         self.com_damping_scale=com_damping_scale
+        self.native_frames=native_frames
+        self.rotor_diagonal=None
+        self.persistent_qp=False
+        self.persistent_solver=None
+        self.com_integral_gain=0.
+        self.com_integral=np.zeros(3)
+        self.com_integral_axes=np.ones(3)
         if mesh_contacts:
             from crossing_contact_estimator import ContactEstimator
             self.sole_vertices=ContactEstimator(m,self.q0,bx.URDF).vertices
@@ -243,14 +295,22 @@ class WalkingWBC:
             self.motor_velocity_map[:,iv]=self.jb[:,slot]
 
     def command(self,state,reference):
+        pin=self.pin
         phase,c,cv,ca,feet,fv,fa,stance=reference
         m,d=self.model,self.data
         q=self.q0.copy();q[:3]=state['base_pos'];q[3:7]=np.r_[state['base_quat'][1:],state['base_quat'][0]]
         R=pin.Quaternion(q[3:7]).matrix();v=np.zeros(m.nv)
         v[:3]=R.T@state['base_vel'];v[3:6]=R.T@state['base_ang']
         for iq,iv,slot in self.mapping:q[iq]=state['dof_pos'][6+slot];v[iv]=state['dof_vel'][6+slot]
+        if self.native_frames:
+            from bruce_hardware_frames import native_jacobian, NATIVE_DH_TO_BEAR
+            self.jb=NATIVE_DH_TO_BEAR@native_jacobian(state['dof_pos'][6:16])
+            self.bj=np.linalg.inv(self.jb)
+            for _,iv,slot in self.mapping:
+                self.motor_map[:,iv]=self.bj.T[:,slot]
+                self.motor_velocity_map[:,iv]=self.jb[:,slot]
         pin.computeAllTerms(m,d,q,v);M=np.triu(d.M)+np.triu(d.M,1).T;bias=d.nle.copy()
-        for _,iv,slot in self.mapping:M[iv,iv]+=.00182*np.square(self.jb[:,slot]).sum()
+        for _,iv,slot in self.mapping:M[iv,iv]+=(self.rotor_diagonal[slot] if self.rotor_diagonal is not None else .00182*np.square(self.jb[:,slot]).sum())
         pin.computeJointJacobiansTimeVariation(m,d,q,v);pin.updateFramePlacements(m,d)
         scheduled_stance=list(stance)
         if self.contact_aware:
@@ -284,10 +344,12 @@ class WalkingWBC:
             linear[:m.nv]-=J.T@(np.broadcast_to(weight,len(target))*target)
         Jcom=pin.jacobianCenterOfMass(m,d,q).copy();pin.centerOfMass(m,d,q,v,np.zeros(m.nv))
         com=d.com[0].copy();vc=d.vcom[0].copy();bc=d.acom[0].copy()
+        if self.com_integral_gain:
+            self.com_integral=np.clip(self.com_integral+self.com_integral_gain*.005*(c-com)*self.com_integral_axes,-.025,.025)
         kp=np.array([50,50,150]) if len(stance)==2 or self.com_weight>1 else np.array([0,0,150])
         kd=np.array([10,10,15]) if len(stance)==2 or self.com_weight>1 else np.array([5,5,15])
         kd=kd*np.array([self.com_damping_scale,self.com_damping_scale,1.])
-        task(Jcom,ca+kp*(c-com)+kd*(cv-vc)-bc,
+        task(Jcom,ca+kp*(c-com+self.com_integral)+kd*(cv-vc)-bc,
              np.array([max(50,self.com_weight),max(50,self.com_weight),max(100,self.com_weight)])
              if len(stance)==2 else np.array([self.com_weight,self.com_weight,max(100,self.com_weight)]))
         Ag=pin.computeCentroidalMap(m,d,q).copy();dAg=pin.computeCentroidalMapTimeVariation(m,d,q,v).copy()
@@ -295,6 +357,8 @@ class WalkingWBC:
         task(Ag[3:],-np.array([10,10,1])*momentum[3:]-(dAg@v)[3:],1.)
         kpR=np.array([1000*self.attitude_scale,1000*self.attitude_scale,200])
         kdR=np.array([100*np.sqrt(self.attitude_scale),100*np.sqrt(self.attitude_scale),20])
+        roll_scale=float(getattr(self,'body_roll_gain_scale',1.))
+        kpR[0]*=roll_scale;kdR[0]*=np.sqrt(roll_scale)
         task(np.eye(m.nv)[3:6],kpR*pin.log3(R.T)-kdR*v[3:6],10.)
         for iq,iv,slot in self.mapping:
             if self.posture_weight:
@@ -328,7 +392,9 @@ class WalkingWBC:
                     else:task(Jp,target,self.stance_weight)
                 if self.stance_orientation_weight:
                     er=pin.log3((d.oMf[f].rotation@self.foot_rot[k].T).T)
-                    task(J[4:6],np.array([150,100])*er[1:]-np.array([20,15])*(J[4:6]@v)-(dJ@v)[4:6],self.stance_orientation_weight)
+                    if getattr(self,'track_stance_roll',False):
+                        task(J[3:6],np.array([150,150,100])*er-np.array([20,20,15])*(J[3:6]@v)-(dJ@v)[3:6],self.stance_orientation_weight)
+                    else:task(J[4:6],np.array([150,100])*er[1:]-np.array([20,15])*(J[4:6]@v)-(dJ@v)[4:6],self.stance_orientation_weight)
             else:
                 self.stance_anchors.pop(k,None)
                 landing=self.contact_aware and phase==4 and k in scheduled_stance
@@ -368,10 +434,17 @@ class WalkingWBC:
                     row=np.zeros((1,size));row[0,m.nv+3*j+axis]=sign;row[0,m.nv+3*j+2]=-.65
                     A.append(row);lo.append(-np.inf);hi.append(0.)
         scale=max(self.com_weight,self.swing_weight,self.stance_weight,1.)
-        solver=osqp.OSQP();solver.setup(P=sp.triu(sp.csc_matrix(2*P/scale)),q=2*linear/scale,
-            A=sp.csc_matrix(np.concatenate(A)),l=np.array(lo),u=np.array(hi),
-            verbose=False,eps_abs=1e-4,eps_rel=1e-4,max_iter=4000,polishing=False)
-        result=solver.solve(raise_error=False)
+        if self.persistent_qp:
+            if self.persistent_solver is None:
+                from reusable_wbc_qp import ReusableWBCQP
+                self.persistent_solver=ReusableWBCQP()
+            result=self.persistent_solver.solve(2*P/scale,2*linear/scale,
+                np.concatenate(A),np.array(lo),np.array(hi))
+        else:
+            solver=osqp.OSQP();solver.setup(P=sp.triu(sp.csc_matrix(2*P/scale)),q=2*linear/scale,
+                A=sp.csc_matrix(np.concatenate(A)),l=np.array(lo),u=np.array(hi),
+                verbose=False,eps_abs=1e-4,eps_rel=1e-4,max_iter=4000,polishing=False)
+            result=solve_osqp_compatible(solver)
         if result.info.status_val not in (1,2):raise RuntimeError('Walking WBC: '+result.info.status)
         tau=dyn@result.x+bias
         command=np.zeros(10)

@@ -60,7 +60,10 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
                  lift_curriculum=False, goal_obs_scale=1., ik_prior=False, com_guidance=False,
                  lead_left=False, settle_action_gain=1., autoregressive_rho=0., synergy_actions=False,
                  render_env_idx=None, motor_realism=False, guided_reference=False,
-                 residual_scale=1.):
+                 residual_scale=1., firmware_force=False,obstacle_spec=None,obstacle_asset_dir=None,lateral_workspace=.24):
+        if not .24<=lateral_workspace<=.8:raise ValueError('Invalid declared lateral workspace')
+        self.lateral_workspace=float(lateral_workspace)
+        self.firmware_force=firmware_force
         self.ready = False
         self.randomize = randomize
         self.waypoints = waypoints
@@ -86,7 +89,8 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
         super().__init__(n_envs=n_envs, seed=seed, height=height, center=center,
                          thickness=thickness, friction=friction, body_height=body_height,
                          max_steps=max_steps, camera=camera, goal_reset_prob=0.,
-                         render_env_idx=render_env_idx)
+                         obstacle_spec=obstacle_spec,obstacle_asset_dir=obstacle_asset_dir,
+                         render_env_idx=render_env_idx, control_substep_dt=.001 if firmware_force else .005)
         self.corners = torch.tensor(foot_corners(), device=self.device)
         # Link-local Z is NOT the sole normal in this CAD model. Determine
         # the sole-up direction from the level nominal foot frame instead.
@@ -188,6 +192,10 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
             # Per-link contact friction multiplier; nominal pair friction is Genesis dependent.
             self.friction_ratio[ids] = .85 + .3 * torch.rand(len(ids), device=self.device)
             self.robot.set_friction_ratio(self.friction_ratio[ids, None].expand(-1, self.robot.n_links), envs_idx=ids)
+        else:
+            self.strength[ids]=1.
+            self.friction_ratio[ids]=1.
+            self.robot.set_friction_ratio(self.friction_ratio[ids,None].expand(-1,self.robot.n_links),envs_idx=ids)
         near_goal = torch.rand(len(ids), device=self.device) < self.settle_reset_prob
         q[:, 0] += near_goal * (self.center + self.thickness / 2 + .055 - float(self.row[0]))
         self.full_start[ids] = ~near_goal
@@ -368,13 +376,16 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
         if self.motor_realism and torque_control is None:
             target = self.actuators.govern_reference(target, self.dt)
         sub_motor_speed, sub_motor_torque, sub_motor_envelope = [], [], []
-        sub_torque_request = []
+        sub_torque_request = [];drive_commands=[]
         contacts = torch.zeros(self.n, device=self.device, dtype=torch.bool)
         collision_link_count=torch.zeros((self.n,self.robot.n_links),device=self.device,dtype=torch.int32)
         effort = torch.zeros(self.n, device=self.device)
         peak_tau = torch.zeros((self.n, NJ), device=self.device)
         peak_current = torch.zeros_like(peak_tau)
-        for _ in range(4):
+        command_groups=getattr(self,'force_command_groups',4)
+        if command_groups not in (4,10) or (command_groups!=4 and not self.firmware_force):
+            raise ValueError('Require default200Hz or native500Hz force commands')
+        for _ in range(command_groups):
             q = self.robot.get_dofs_position()[:, 6:]
             dq = self.robot.get_dofs_velocity()[:, 6:]
             raw = self.strength * (self.ff + self.kp * (target - q) - self.kd * dq)
@@ -392,27 +403,41 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
                 raw[:,2]+=correction
                 raw[:,7]+=correction
             sub_torque_request.append(raw.clone())
-            tau = raw.clamp(-10.5, 10.5)
-            motors = torch.cat((tau[:, :5] @ self.motor_r, tau[:, 5:] @ self.motor_l), -1)
-            scale = (10.46 / motors.abs().amax(-1, keepdim=True).clamp(min=1e-6)).clamp(max=1.)
-            tau *= scale
-            if self.motor_realism:
-                tau, motor_speed, motor_torque, envelope = self.actuators.apply(tau, dq, .005)
-                sub_motor_speed.append(motor_speed.clone())
-                sub_motor_torque.append(motor_torque.clone())
-                sub_motor_envelope.append(envelope.clone())
-            self.robot.control_dofs_force(tau, dofs_idx_local=self.joint_ids)
-            self.scene.step()
-            pairs=self.robot.get_contacts(with_entity=self.box,is_padded=True)
-            valid=pairs['valid_mask'];contacts |= valid.any(1)
-            for key in ('link_a','link_b'):
-                local=pairs[key]-self.robot.links[0].idx
-                mask=valid & (local>=0) & (local<self.robot.n_links)
-                collision_link_count.scatter_add_(1,local.long().clamp(0,self.robot.n_links-1),mask.to(torch.int32))
-            effort += tau.square().sum(-1) / 4
-            peak_tau = torch.maximum(peak_tau, tau.abs())
-            actual_motor = torch.cat((tau[:,:5]@self.motor_r, tau[:,5:]@self.motor_l),-1)
-            peak_current = torch.maximum(peak_current, actual_motor.abs() / .35)
+            if self.firmware_force:drive_commands.append(self.force_command.clone())
+            for local_tick in range(20//command_groups if self.firmware_force else 1):
+                local_request=raw
+                if self.firmware_force:
+                    q=self.robot.get_dofs_position()[:,6:]
+                    dq=self.robot.get_dofs_velocity()[:,6:]
+                    motor_q,velocity_map,_=self.actuators.native_maps(q)
+                    motor_q=motor_q.clone();motor_q[:,[0,5]]+=np.pi/2
+                    motor_v=(velocity_map@dq[...,None]).squeeze(-1)
+                    reference=self.force_command
+                    motor_request=reference[:,:10]+.35*(10*(reference[:,10:20]-motor_q)+(reference[:,20:30]-motor_v))
+                    local_request=(velocity_map.transpose(-1,-2)@motor_request[...,None]).squeeze(-1)
+                tau = local_request.clamp(-10.5, 10.5)
+                if not (self.motor_realism and self.actuators.native_frames):
+                    motors = torch.cat((tau[:, :5] @ self.motor_r, tau[:, 5:] @ self.motor_l), -1)
+                    scale = (10.46 / motors.abs().amax(-1, keepdim=True).clamp(min=1e-6)).clamp(max=1.)
+                    tau *= scale
+                if self.motor_realism:
+                    tau, motor_speed, motor_torque, envelope = self.actuators.apply(tau, dq, .001 if self.firmware_force else .005, q)
+                    sub_motor_speed.append(motor_speed.clone())
+                    sub_motor_torque.append(motor_torque.clone())
+                    sub_motor_envelope.append(envelope.clone())
+                self.robot.control_dofs_force(tau, dofs_idx_local=self.joint_ids)
+                self.scene.step()
+                for obstacle in self.obstacle_entities:
+                    pairs=self.robot.get_contacts(with_entity=obstacle,is_padded=True)
+                    valid=pairs['valid_mask'];contacts |= valid.any(1)
+                    for key in ('link_a','link_b'):
+                        local=pairs[key]-self.robot.links[0].idx
+                        mask=valid & (local>=0) & (local<self.robot.n_links)
+                        collision_link_count.scatter_add_(1,local.long().clamp(0,self.robot.n_links-1),mask.to(torch.int32))
+                effort += tau.square().sum(-1) / (20 if self.firmware_force else 4)
+                peak_tau = torch.maximum(peak_tau, tau.abs())
+                actual_motor = motor_torque if self.motor_realism else torch.cat((tau[:,:5]@self.motor_r, tau[:,5:]@self.motor_l),-1)
+                peak_current = torch.maximum(peak_current, actual_motor.abs() / .35)
         self.hit |= contacts
         self.elapsed += 1
         self.phase_elapsed += self.dt
@@ -433,8 +458,8 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
         up = 1 - 2 * (quat[:, 1].square() + quat[:, 2].square())
         finite = torch.isfinite(self.obs).all(-1) & torch.isfinite(self.robot.get_qpos()).all(-1)
         # The entire robot must cross the 50 cm bar, not go around its ends.
-        bypass = (lo[:, :, 1].amin(1) < -.245) | (hi[:, :, 1].amax(1) > .245)
-        fell = (pos[:, 2] < .23) | (up < .70) | (pos[:, 1].abs() > .24) | bypass | (~finite)
+        bypass = (lo[:, :, 1].amin(1) < -self.lateral_workspace-.005) | (hi[:, :, 1].amax(1) > self.lateral_workspace+.005)
+        fell = (pos[:, 2] < .23) | (up < .70) | (pos[:, 1].abs() > self.lateral_workspace) | bypass | (~finite)
         actuator_fault = self.actuators.guard(q,dq) if self.motor_realism else torch.zeros_like(fell)
         if self.motor_realism:
             actuator_fault |= torch.stack(sub_motor_speed,1).abs().amax((1,2)) > 10
@@ -533,6 +558,7 @@ class VerifiedCrossingEnv(CrossingEnvNoArm):
                          truncated=timeout, success=success & self.full_start, outcome=outcome, hold=self.hold.clone(),
                          waypoint_phase=self.phase.clone(),
                          root_control_force=self.robot.get_dofs_control_force()[:, :6].clone())
+        if self.firmware_force:self.last["drive_command_substeps"]=torch.stack(drive_commands,1)
         if self.guided_reference:
             self.last.update(**support_diagnostics, support_gate_waiting=waiting)
         if self.motor_realism:

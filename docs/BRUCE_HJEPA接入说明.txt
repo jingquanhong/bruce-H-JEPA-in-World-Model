@@ -1,0 +1,106 @@
+BRUCE 越障数据接入 H-JEPA：2026-12-04
+
+本轮完成的内容
+
+现有成功示例的来源是 LIP 质心预览规划、足端轨迹、落点反馈和 WBC。
+无需先训练 PPO，就可以用这些规划控制器产生世界模型训练轨迹，同时把它们作为控制基线。
+H-JEPA 用动作条件未来表示预测学习成功与失败轨迹；episode 成败标签保留用于评估，未作为模型观测输入。
+
+实际复用本仓库的 create_world_model、HJEPA、JEPA、hjepa_forward 和 SIGReg，完成三层训练与单层对照。
+训练从随机初始化开始，采用适合本地 GPU 的小模型，不声称复现论文的完整规模和结果。
+三层时间尺度为 20 / 40 / 80 ms，状态 latent 各 96 维。低层融合 64x64 RGB 与 32 维本体感。
+三个层级各有 encoder、action encoder/embedding 和 action-conditioned predictor。
+训练使用每层 3 帧历史、3 步滚动预测；SIGReg 随机投影数为 64。
+
+动作接口与低层执行
+
+原始数据保留 300 维电机动作：一个 20 ms 记录块内包含十个 2 ms 命令，每条为前馈力矩10、角度10、速度10。
+本轮主要实验改用 130 维任务动作：十个 2 ms 样本，每条为支撑相位1、重心位置3、重心速度3、右踝位置3、左踝位置3。
+这些是实际发给控制器的目标。trace.tasks 的实测足位等后九列被排除，没有把未来测量当成动作。
+原始电机命令另存作诊断；训练输入只加载 pixels、action、proprio。
+
+scripts/data/bruce/hjepa_task_reference.py 提供纯数组的任务参考转换，输出给 WBC 使用，未写入机器人共享内存。
+旧日志没有保存期望足端速度，因此这里用位置差分估计速度，支撑脚速度置零；不能称与原生命令逐位相同。
+真正接入执行时，还须由接触/平衡状态机接管支撑相位、验证摆脚起点连续性，并让 WBC 重新计算电机输出。
+本轮未连接 Khadas、未启动电机，旧真机 WBC 在重心转移时触发执行器限制的问题尚未由本轮工作解决。
+
+数据清单与隔离
+
+总目录：output/bruce_hjepa_20261204
+原有接触模型修正后、带图像的有效数据：5 回合，3 成功、2 失败，1,580 帧。
+本轮重新进行 8 个 Genesis 自由基座物理回合：6 成功、2 失败。视频、完整 trace、源码哈希、参数和失败原因均保留。
+合并数据：diverse_dataset/native_crossing_13.h5，共 13 回合，9 成功、4 失败，4,640 帧，即 92.8 秒。
+这些数量是独立回合数；重叠训练窗口不是新增独立实验。
+
+训练：原回合 0、1、2、5、6、7、8；7 回合，4 成功、3 失败，2,396 帧。
+验证：原回合 3、4、9、10；4 回合，3 成功、1 失败，1,354 帧。
+测试：原回合 11、12；2 回合，2 成功，890 帧。
+训练/验证障碍高 2–4 cm、前后厚 5/7 cm；测试障碍高 5 cm、厚 5/7 cm。横向宽均为 50 cm。
+当前用户目标为宽 50 cm、厚 5 cm、高 4 cm。
+
+按完整轨迹划分，内容哈希排除重复轨迹，窗口不跨回合。归一化统计和诊断探针仅在训练集拟合。
+5 cm 高测试数据未用于训练、拟合探针或设置拒选阈值。测试只有两条成功轨迹，不能据此评估失败识别率或统计可靠性。
+两条 5 cm 高物理成功来自既有规划控制器，并非 H-JEPA 控制后的成功。
+
+动作、RGB 与本体感按 20 ms 记录；根部外部控制力为零。附加噪声的参数仍是仿真假设。
+当前图像来自外部固定仿真相机，与真机 Orbbec 相机视角不同，不能直接等同于板端视觉输入。
+
+首轮训练与预测评估
+
+diverse_experiment/l3_seed42 与 l1_seed42 都实际完成 40 个 epoch，使用相同轨迹、21 帧输入窗口、2,256 个训练窗口。
+三层模型约 139 万参数，单层约 73 万参数；模型参数量和计算量未匹配，属于接入实验，不是正式论文对比。
+检查点 last.pt 保存模型、优化器、已解析配置、归一化统计和数据划分记录。
+各层非零有限梯度通过检查；训练与推理都使用仓库原有 JEPA 模型。
+
+完整指标见 summary.json 和各模型 evaluation.json，包括：
+实际动作预测、批内打乱动作、状态不变基线、各回合指标、训练/验证/尺寸测试误差。
+不同模型的 latent 坐标系不同，不能直接比较原始 latent MSE 就宣称哪种模型更好。
+
+可解释性采用冻结模型后的诊断探针：从 latent 回归机身位置/倾角和两只脚的包围盒。
+仿真真值仅用于拟合和评估探针，不进入 JEPA 的观测输入或自监督训练损失。
+倾角从当前 qpos 四元数计算；足底包围盒由上一记录块对齐到当前观测。每回合第一帧没有前一块，相关探针目标置缺失并排除。
+较早的五回合试跑曾把电流列误标成倾角，也遗漏了包围盒对齐。这些试跑的物理探针图已标记无效；新 diverse_experiment 已重新准备数据、训练和评估。
+
+候选预演与拒选
+
+rank 接收同一段真实历史 RGB/本体感、过去动作和多个候选未来动作。
+三个层级分别进行自回归预演；上层动作由下层动作 embedding 分块编码，未读取候选未来图像。
+按多层目标 latent 距离、探针预测倾角和障碍几何交叠计算研究分数，并检查动作支撑相位、空间范围、速度和数据覆盖。
+这是有限候选预演筛选器；未接入上游 HierarchicalSolver 的自顶向下梯度优化，也未声称实现想象中的策略精炼。
+示例候选包含已记录任务参考、保持当前参考和故意无效命令。替代候选尚未进行同一初始条件的闭环物理执行。
+
+planning_readiness.json 对验证集精度进行检查；ranking_demo.json 同时保留研究分数和拒选结果。
+当前足端水平位置误差仍在厘米量级，低层滚动预测未优于状态不变基线，故 selected_index=null、decision=abstain。
+这表示预测尚不足以支撑可靠选择；没有把分数最低的候选当成已经成功的动作。
+下一阶段的主要数据缺口是同一初始状态下多种跨步参数的配对结果，以及不同相机/状态分布覆盖。
+仍需在独立场景中比较“原规划控制器”与“H-JEPA 筛选 + 同一 WBC”的真实闭环成功率，才能证明控制收益。
+世界模型不会自动弥补电机出力、可达性和真实平衡控制缺口，也不能保证从 4 cm 跨越能力跳到 10 cm。
+
+复现命令（在本机终端，全部离线）
+
+cd /home/user/桌面/H-JEPA/H-JEPA-main
+bash scripts/run_bruce_hjepa.sh /home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_repeat 40
+
+上述命令使用已经采好的 13 回合数据，重新划分、训练三层与单层模型、评估并生成候选例子。
+请选择新的输出目录，以保留已有实验。Python 默认为 /home/user/miniconda3/envs/hjepa/bin/python，可用 BRUCE_HJEPA_PYTHON 覆盖。
+
+单独重跑当前三层模型评估：
+/home/user/miniconda3/envs/hjepa/bin/python scripts/bruce_hjepa.py evaluate --out output/bruce_hjepa_20261204/diverse_experiment --checkpoint output/bruce_hjepa_20261204/diverse_experiment/l3_seed42/last.pt
+
+单独调用候选预演接口：
+/home/user/miniconda3/envs/hjepa/bin/python scripts/bruce_hjepa.py rank --out output/bruce_hjepa_20261204/diverse_experiment --checkpoint output/bruce_hjepa_20261204/diverse_experiment/l3_seed42/last.pt --request output/bruce_hjepa_20261204/diverse_experiment/l3_seed42/example_candidates.npz --result output/bruce_hjepa_20261204/my_ranking.json --height 0.04 --depth 0.05 --near 0.08
+
+request.npz 契约：pixels=(H,64,64,3) RGB uint8，proprio=(H,32)，past_actions=(H-1,130)，candidates=(N,T,130)。
+三层模型 H 至少 9，H-1 能被 4 整除，T 能被 4 整除。40 个低层步对应 0.8 秒，即 10 个最高层步。
+数据必须使用与训练一致的世界/落地复位坐标；rank 不会把外部相机坐标转换成真机落地坐标。
+
+重新采集这一套物理场景（需要 Genesis 环境和冻结源码，输出到新目录）：
+/home/user/miniconda3/envs/hjepa/bin/python scripts/bruce_hjepa_collect.py --out output/bruce_hjepa_recollect --jobs 2
+
+验证：
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /home/user/miniconda3/envs/hjepa/bin/python -m pytest scripts/test_bruce_hjepa.py -q
+
+方法依据：
+H-JEPA 上游代码 https://github.com/kevinghst/H-JEPA
+H-JEPA 项目说明 https://h-jepa.com/
+上游明确将解码器用于后训练可视化；latent 本身不自动提供可靠的落脚位置或碰撞解释。

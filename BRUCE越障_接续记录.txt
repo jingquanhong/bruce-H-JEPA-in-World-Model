@@ -1,3 +1,243 @@
+最新接续2026-12-05T20:53:43.517681+08:00：支撑参考/收尾对照完成；本阶段57源43S14F，累计957源。新46001..4三方法原7/8、support7/8、组合8/8；组合对原赢1输0，只限已见两窄形状/4噪声簇，不当H-JEPA收益或宽梁绕行。旧默认全部冻结源未变，无PPO、无模型训练、无硬件；下一轮训练加入旧真机有效片段的要求保留。六个新评价集成功失败均导出；无后台作业。详见/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/支撑参考修正与落地回稳_20261205.txt。整体未完成。
+
+用户要求暂停（2026-12-05T18:57:10.754396+08:00）：即将断电，停止启动新的仿真/训练/测试。刚才单次候选已结束，匹配运行作业数量0；本轮未连接真机、未训练PPO。未完成任务优先级仍是仿真末端回稳和多策略闭环；旧真机数据后续循序渐进加入，下一轮实际训练纳入旧真机数据的要求仍保留。新文件 observed_contact_terminal.py、run_observed_contact_terminal_sim.py、test_observed_contact_terminal.py 为独立候选，没有修改默认或旧控制器。4项单元测试通过，但 low_arch/43002 实际物理试验 tilt_over15、4.94s失败，不能宣称修复。手工核对前2000条state/tasks/motor_request/controller_proprio/truth_robot_state与原对照逐项一致；此项未另导出正式审计。原始视频/RGB/传感器/状态/命令和接触诊断保留在 observed_contact_terminal_development_v1；首个候选未改善，不推广、不计泛化收益。下一步先分析其接触/捕获状态，再继续有界开发；没有模型训练或真机采集。断电接续：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/observed_contact_terminal_development_v1/shutdown_checkpoint.json。
+
+最新用户要求（2026-12-05T18:50:29.806143+08:00）：下一次训练必须加入已保存的BRUCE真机数据；先做时间/动作对齐、新鲜度、坐标与单位、缺失片段和人工支撑审查，按原始实验会话分组隔离训练/验证，真机与仿真来源及有效窗口数量单独报告。保留同模型、同更新预算的纯仿真对照；不能把扶持动作当自主成功、不能以重复采样冒充数据增加。无需新增真机越障采集，不连接或控制真机，不训练PPO；允许离线整理和训练旧真机记录。此条仅记录下一轮训练要求，尚未导出混合训练集或执行混合训练。详细要求：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/下次训练加入旧真机数据_要求.json。历史模型仍为原仿真训练结果，不回写成已用真机数据。
+
+最新接续 2026-12-05T18:14:57.884011+08:00：已归档900源432S468F。24探索H3/8flat2/8height1/8；2强制楔形绕行均S；canonical8 H1/4flat1/4；新4种子几何规则8次5S3F；末端dcm4次1S3F比原2/4差，不采用。18当前相关测试通过。当前作业[]。当前控制器新36已完成16S20F、合并60箱形专家为45train15val；新coverage模型H/flat固定1960更新，15val H2.459cmflat3.556cm未过2cm，模型验证详见coverage_skill_forecast_validation_v1/report.json；勿重复启动。全成果见/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/数据修正与新形状后续验证_20261205.txt。当前只仿真/数据/世界模型，无PPO无硬件。整体研究可靠性、长时预测和分层收益仍未完成；不以硬件标定为本任务欠项。旧结果全部保留。
+
+最新接续 2026-12-05T18:06:45.050482+08:00：已归档864源416S448F。24探索H3/8flat2/8height1/8；2强制楔形绕行均S；canonical8 H1/4flat1/4；新4种子几何规则8次5S3F；末端dcm4次1S3F比原2/4差，不采用。18当前相关测试通过。当前作业['current_controller_coverage_v1']。当前控制器固定18train6val分层预测对照（按配置筛选，无结果标签），模型验证详见profile_skill_forecast_validation_v1/report.json；勿重复启动。全成果见/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/数据修正与新形状后续验证_20261205.txt。当前只仿真/数据/世界模型，无PPO无硬件。整体研究可靠性、长时预测和分层收益仍未完成；不以硬件标定为本任务欠项。旧结果全部保留。
+
+最新接续：profile配置显式11维40轮 H2.868cmflat2.486cm仍不过门槛。已启动current_controller_coverage_v1固定36条箱形当前控制器专家采集（四seed44001..4、4/5/6cm、宽50cross+窄10cross/by），seed44004 val其余train，27train9val，原守卫和控制器不变，勿重复启动。目前累积已导出864源416S448F，5新数据包全已核验。新36完成需prepare脚本bruce_coverage_skill_prepare.py导出旧cal24+新36成60（45train15val），b.prepare按父组/seed隔离，再换已知15D宏。新bruce_coverage_skill_training.py已编译但尚未启动：全部60当前控制器45/15、profile11维、父114冻结、物理预测头，固定1960更新40重采样阶段。启动GPUlauncher，之后bruce_coverage_skill_forecast_audit.py（15val含新9单独统计）。新形状/评价集不进训练。当前相关18测试已过，v4源hash未变。仍需数据补采/训练/验证和更新新交付总览，最终不调旧delivery覆盖状态。当前只仿真，无PPO无真机。
+
+最新继续：canonical8已完成，H1/4 flat1/4，H比原masked少1成功，规范化不能解决选路。counterf2已核前缀和真绕行并导出；canonical8已导出，累计852源410S442F。新增proprio_skill_worldmodels_v1 H/flat40轮，仅将物理风险头的视觉历史置零且去视觉目标损失，原156train58val缓存/掩码/动作不变。val H3.192cm flat2.583cm，原2cm门槛仍失败，不推广。新route_geometry_fresh_v1八次自主深度几何选路（不是H收益）已完5/8，4新噪声seed43001..4，原已看过lowarch/wedge窄障碍；3失败均需核落地后发散。terminal_capture_ablation_v1正跑4次同条件末端控制消融：只exponential改已有dcm可行CoP控制，无扫增益；相同首次落地前缀需核。不要重复启动。无PPO无真机；当前未完仅仿真可靠性/因果预测/收益对照，硬件全排除。需导出新8+4并新交付记录，不调旧delivery覆盖状态。
+
+最新继续：新24探索试验已全部结束并导出evaluation_skill_block_shape_exploration_24，6S18F，累计842源406S436F。H3/8、flat2/8、height1/8，配对H vsrule赢2输0、vsflat赢1输0，仍仅2噪声簇不证明普遍优势。H低拱窄障碍2/2绕行合格；楔形H选cross两例失败，追加posthoc forcedbypass两例都成功，counterfactual_v1尚需导出/前缀核验。现在canonical_skill_worldmodels_v1有界H/flat各40轮训练：near/depth作为控制参数只有sumfar进入原生任务，固定near.07、depth=far-.07，实际深度图/障碍几何不改，纠正不应存在的输入分解依赖。复用masked缓存context/targets/masks，仅重编码已知action，未用test和成功标签拟合。两个不变性测试已过；需完成val与同条件探索消融，旧24结果不能改成新结果。当前无硬件PPO。
+
+最新继续：masked40epoch H/flat已结束，val6 H3.19cm/97.9%contact、flat2.42cm/98.6%，均未过原2cm门槛。skill_block_shape_exploration_v1正跑24条新low_arch/opposed_wedges几何×宽50/窄10×2新seed42001/2×rule/H/flat。先查进程勿重复；protocol明确这是后声明的新探索性纯仿真诊断，公开豁免旧精度门槛只为研究误差如何影响策略选择，旧门槛仍失败，不是资格/部署验证，不推广默认。全部原v4接触/电机/倾角守卫不改。模型仅一次起脚前2秒预测选策略，低层WBC反馈执行，不假称高层连续MPC。完整脚底前向进展min(bothfeet)修正旧max(anyfoot)评分缺口，新增全身CAD凸包风险，模型无成功结果头。完成需全前缀/hash/真绕行/原始RGB/成功失败核验、导出24数据和诚实对照。mask采样每回合20context=3120train1160val、原156/58不变，短失败决策时刻目标进入训练不补终端。strict input_equivalence的flat视觉特征绝对误差.00219未过1e-4，H已1e-6；进一步feature_precision_audit正在量化是否只是尺度/数值误差，须查，不悄悄删失败。无PPO无真机，整体目标未完成。
+
+最新继续：masked_skill_worldmodels_v1正在执行，勿重复启动。上一skill_block40epoch已结束但val6 H9.53cm/flat6.87cm，都失败，保留结果。进一步context_coverage审计发现20?原8窗口稀疏+109完整span造成当前控制版本11train失败里7条无法在实际2.9s决策开始完整2sec训练，所有18都有完整.96未来；最近训练context平均偏.34s。新masked训练20个围绕实际决策时刻的历史/回合，包括精确决策，未来仅到真实终止、无原始/准备序列补帧；缓存缺失目标placeholder用显式mask损失权重0且不进encoder。三项时刻/截尾/零梯度测试已过；156train58val角色不变，固定40轮，未用test，无成功标签拟合，无PPO无真机。完成须审计val门槛和cache/inference一致性，不预报成功。
+
+最新继续：正在运行skill_block_worldmodels_v1有界任务，H/flat固定40轮latent block predictor，只train156/val58，保留父physical114及所有旧失败；先查进程勿重复。先做hierarchy_rollout_diagnosis_v1，发现Hfine.24误差0.59cm，H3单步给真实历史3.08cm、AR7.57cm；flatAR2.06/teacherforcing.45cm。teacherforcing仅离线诊断，绝不online。新技能块只用历史及已知未来macro，未来编码只作为JEPA训练目标。Hfine保留，H2/H3预测完整块，flat单块对照，两项时间对齐/无未来状态输入测试通过。完成后需同val6门槛审计，不能预报成功。当前范围明确排除PPO和全部真机连接/标定/控制，不能将真机列为当前未完成原因。
+
+最新接续（2026-12-05T14:13:48.170840+08:00，physical_hierarchy v2有界作业结束）
+当前无后台训练/仿真，勿按旧v1/v2进行中记录重复启动。新H/flat104来源追加10轮到114，H各层identity观察35免粗层decoder；高层encoder/predictor明确重置，flat同额外训练且容量不同须披露。相同156train58val/1248train464valwindows，未用test，核心/协议哈希检查通过。
+val6(1噪声簇) .96足端H6.64cm/contact88.9%，flat2.17cm/contact96.5%；2cm门槛={'hierarchy': False, 'flat': False}。高效预测与联合编码/独立展开误差2.4e-06。无新模型物理执行，不推广默认。
+全身CAD凸包+观测深度SAT已补上，首版OBB误报保留；convex在4cm成功无误报、6cm右膝3.24sflag vs3.42s实际碰撞。对新114预测的碰撞指标见physical_body_collision_validation_v2/report.json，不能把几何风险当接触标签。新必读全层物理预测与碰撞前瞻_20261205.txt、physical_hierarchy_delivery_verification.json。818源目录400S418F不变，原v4/H88未改，无PPO无硬件。整体稳健多策略和成功率增益仍未完成。
+
+最新接续（2026-12-05T14:13:47.294016+08:00，技能级模型及动作开发全部结束）
+已核对有界作业结束，勿将旧13:30记录误当仍在训练。最新总览当前工作总览_20261205.txt，完整阶段说明技能级预测与动作改进_20261205.txt，核验macro_stage_delivery_verification.json。无PPO、无硬件、默认v4/H88未改。
+宏接口15D已知skill/clock/观察几何，未来不依赖未来低层cmd或传感；H/flat94来源各追加10轮，2秒，156train/58val等回合8windows，配对1248/464且无test。val6的.96足端H3.29cm/100%contact、flat4.45cm/95.1%，均未过2cm门槛，未做新模型物理测试。2sec只有4uncensored，不能补终端。高效实现训练范围数值一致。desktop2候选20轮配对H22.9ms/flat46.8ms，非Khadas资格。
+另开发-only纯解析专家两条，跨越净空.06->.02、绕行仍.06、2.9s前前缀逐项相同、守卫不改。10cm宽侧偏box4cm成功、6cm虽站住但右膝碰撞计失败。4cm速度8.42->6.12rad/s、倾角9.01->7.64度，不能声称真机抖动已解决。已导出evaluation_crossing_clearance_development_2，1S1F。总818源目录400S418F，非818独立试验。
+后续应解决粗层观察状态/接触事件与腿段几何碰撞前瞻；不是再拟合同条件结果头，也不要复用现test改称未见测试。GPU进程私有可用，全局驱动版本冲突未改，不连接真机。整个研究性能目标仍未完成。
+
+最新：physical_hierarchy_worldmodels_v2才是正在训练的有界作业；v1模型初始化前64->99投影尺寸错误，保留software_initialization_failure.json，不计轨迹。测试已修正并通过，实际启动新v2。先看project_status/process，勿重复。
+
+最新接续：正在执行physical_hierarchy_worldmodels_v1，有界H/flat各10轮，exec72499；先检查进程，勿重复。H各层都保留35维观察identity，免粗层线性读出；旧macro104/全部数据不改。当前这批需训练后val门槛审计及更新总览，勿把下方“无任务”旧快照当当前状态。已补全身CAD凸包/深度SAT检查，4cm无误报、6cm右膝风险3.24s vs真碰3.42s；saved macro val6检出2碰撞但H2误报/flat1误报，不推广。无PPO无硬件。
+
+最新接续（2026-12-05T13:54:17.166868+08:00，技能级模型及动作开发全部结束）
+已核对有界作业结束，勿将旧13:30记录误当仍在训练。最新总览当前工作总览_20261205.txt，完整阶段说明技能级预测与动作改进_20261205.txt，核验macro_stage_delivery_verification.json。无PPO、无硬件、默认v4/H88未改。
+宏接口15D已知skill/clock/观察几何，未来不依赖未来低层cmd或传感；H/flat94来源各追加10轮，2秒，156train/58val等回合8windows，配对1248/464且无test。val6的.96足端H3.29cm/100%contact、flat4.45cm/95.1%，均未过2cm门槛，未做新模型物理测试。2sec只有4uncensored，不能补终端。高效实现训练范围数值一致。desktop2候选20轮配对H22.9ms/flat46.8ms，非Khadas资格。
+另开发-only纯解析专家两条，跨越净空.06->.02、绕行仍.06、2.9s前前缀逐项相同、守卫不改。10cm宽侧偏box4cm成功、6cm虽站住但右膝碰撞计失败。4cm速度8.42->6.12rad/s、倾角9.01->7.64度，不能声称真机抖动已解决。已导出evaluation_crossing_clearance_development_2，1S1F。总818源目录400S418F，非818独立试验。
+后续应解决粗层观察状态/接触事件与腿段几何碰撞前瞻；不是再拟合同条件结果头，也不要复用现test改称未见测试。GPU进程私有可用，全局驱动版本冲突未改，不连接真机。整个研究性能目标仍未完成。
+
+最新接续（2026-12-05约13:30，当前仍在继续）
+当前 bruce-macro-worldmodels-20261205 GPU适配正在运行，请先核对，勿重复。新macro_worldmodels_v1把worldmodel action改成已知15维技能参数+实际已知墙钟elapsed（不是未来传感器生成的130维指令），将native闭环控制器纳入所学技能转移；H3/flat都2秒，同train156val58、每回合8完整窗口均权、10epoch。94模型迁移除action input层130->15，train-only affine旧task embedding初始化新输入，原视觉/状态/预测器沿用。绝无PPO/测试拟合。源码bruce_macro_worldmodels.py、skill_macro_actions.py、skill_macro_forecast.py；四项prefix/几何因果/未来输入无传感器测试已通过。
+已完成grounded_worldmodels_v1 H/flat91->94，future观察+URDFfoot自监督。grounding_forecast_validation_v1同val6条：H给定录制未来cmd条件误差3.17->1.95cm，但自己生成未来cmd的反馈误差8.81->6.55cm、contact80.6%，未过2cm/90%门槛；flat反馈2.3->3.96cm。条件预测不能冒充online，预测前缀原生任务重放误差4e-17。额外nominal_phase_validation_v1仅改想象clone时序，实际守卫仍开，H误差4.87cm/contact100%，flat3.84cm，都未过门槛，未新增物理。第二脚想象时间0.72s vsactual约0.61s机制证据phase_event_diagnostic.json。
+因此改高层技能条件模型，避免递归猜未来低层cmd。尚需macro模型完成后的val6条自主已知macro未来预测审计（前.96足端<=2cm，contact>=90%才考虑新物理）。新macro训练不新增原始执行数据，仍816源执行399S417F；原v4默认H88不变。此前landing_delivery_verification记录42物理与91模型仅是历史阶段，最新模型宏接口未完成。所有失败/模型版本/权重保存；无硬件无PPO，不宣称毕业目标完成。
+
+最新接续（2026-12-05 约13:10，继续同一任务）
+42新物理已归档816条399S417F、MPC比较/源码/模型检查已完成，但本轮继续针对粗层误差做实质训练目标修正。当前有界GPU单位 bruce-grounded-worldmodels-20261205 正在运行，勿重复。新grounded_worldmodels_v1 H/flat91->94，同156train58val与事件窗口。增加未来观察35维+URDF足端中心自监督，decoder冻结91训练组拟合系数，不用物理真值/成功标签/测试拟合。脚本bruce_grounded_worldmodels.py、observed_geometry_grounding.py，三项几何/梯度/时间对齐测试已通过。
+协议要求先做隔离val新校准6条的条件.96s预测审计（允许录制未来指令只用于预测审计，绝不作为在线输入），H足端RMSE相对91下降20%且绝对<=2cm、contact>=90%才考虑新物理测试，否则不继续堆相同失败。现有42物理结果不改，原v4默认H88仍不变，无PPO无硬件。旧MPC Hlong2/8,Hfine2/8,height2/8,flat1/8，右足.96预测误差~4cm。PrivateCUDA launcher正常可用，普通系统GPU版本仍冲突。
+
+最新接续（2026-12-05T13:06:22.762373+08:00，长时MPC本轮已结束）
+已完成所有有界作业，无后台进程。新增42源执行9S33F，累计816源执行399S417F；三新H5为evaluation-only。无PPO、无SSH/硬件。最新说明本次长时预测与闭环对照_20261205.txt、landing_delivery_verification.json。
+GPU进程内恢复：NVIDIA官方178.04.run仅校验/解压到runtime，私有计算库匹配内核178.04，RTX3060训练真实成功；系统196.07用户库未改，未重启。scripts/bruce_gpu_exec.py可正确按已加载驱动选择库，勿宣称全局修复。
+landing_worldmodels_v1两模型88->91，156train58val，同3941/1487个57帧窗口，所有测试不拟合。H粗层观察状态读出只拟合train，std floor.05，URDF/native几何评价，不用旧失真几何probe。
+landing_mpc_frozen_v1 32新测试：height2/8,Hfine2/8,Hlong2/8,flatlong1/8。Hlong76次/flat73次全部.96，没有退回/无模型伪成功。模型均选bypass。Hlong相对height与fine各赢1输1，未证明分层优势。development2条1/2；choice_only8条1/8为事后同条件消融，不能叫独立测试。完整H与choice_only8组策略相同，去偏置不解决问题。
+零偏置实际分支.96预测诊断右足前/后缘X平均逐轨迹RMSE~4cm，接触准确93.75%；长时误差仍大，尤其后续摆脚/落地事件。新MPC桌面中位.482s大于.24s间隔，不具实机实时资格。不要把视频编码速度当实时。原v4/H88默认哈希未变，新91只研究，不提升默认。后续应训练粗层物理状态一致性/接触事件，新的测试组验证；不再用30001/2调参或重复换结果头。整体目标仍未完成。
+
+最新接续（2026-12-05，中午约12:52）
+已完成landing_worldmodels_v1 H/flat两者从88适配3轮到91，研究长时profile .96s；train156/val58，实际同3941/1487个57帧事件窗口哈希完全一致，未使用测试训练。PrivateCUDA路径见runtime_environment_private_cuda_20261205.json。普通系统环境依旧驱动不匹配，仅进程私有GPU已恢复，不要全局改驱动/重启。
+landing_mpc_development_v1两条box验证组已结束：4cm绕行成功，6cm time_limit失败；没有软件错误。新规划器直接评价长时预测的观察状态+URDF/native几何接触/DCM/倾角/碰撞风险，0.24s反馈调整≤2cm/s COM速度，无完整选项结果头，旧v4低层/全部守卫不变。源码landing_forecast_risk.py、run_landing_mpc_sim.py。四个时间覆盖/缺失读出/无效姿态等测试通过。未基于开发结果扫参数。
+当前正在systemd --user bruce-landing-mpc-test-20261205，勿重复启动。新landing_mpc_frozen_v1：double/skew，4/6cm，seed30001/2，height_rule/Hfine/Hlong/flatlong共32条；冻结代码模型读出，新的测试不能调参。待完成后需做相同2.9s之前前缀核对、成功失败和模型fallback/真实.96调用统计、导出评价数据、更新inventory与所有接续总览。无PPO、无硬件。整体分层优势仍不能先宣称。
+
+最新接续（2026-12-05，中午继续）
+当前有界GPU任务systemd --user bruce-landing-worldmodels-20261205正在跑，先核对进程，勿重复启动。NVIDIA官方580.178.04.run只解压在工作目录，LD_LIBRARY_PATH进程私有匹配计算库已验证RTX3060前后向，无重启/无系统驱动改动。普通环境仍178/196不匹配，不能说已全局修好。见runtime_environment_private_cuda_20261205.json。
+新landing_worldmodels_v1：H/flat从同代88轮分别适配3轮到91；0.96s分层/单层同完整57帧事件窗口抽样，数据旧train138/val52加箱形校准train18/val6，合计156train58val，原test16和新测试均不拟合。只复用既有校准训练/验证角色，不用evaluation-only样本。新源码bruce_landing_worldmodel_pipeline.py，所有失败保留，不修改v4默认。接下来需新的因果长时状态风险评估和新种子闭环对照，而非再换完整动作结果头。无PPO/无硬件。
+
+最新接续（2026-12-05T07:47:17.862279+08:00，07:23心跳本轮已完成）
+本轮全部有界单位已结束，无后台任务。未接硬件/未PPO/世界模型未改权重。成果见07时23续作成果与复现.txt和当前工作总览_20261205.txt。
+新增58次24S34F，累计774源执行390S384F；四新数据卡片已导出。新16反事实诊断5/8父组两策略结果不同。新24校准18train/6val只拟合监督头；冻结后新16测试H/flat/causal/interaction均3/8，height_rule4/8，oracle5/8，所有学习头仍选绕行，不能宣称泛化/分层优势。另2预声明在线H监督读出均绕行成功，全状态/任务/电机/实际力矩与选定库分支完全一致，属于复现不增加独立条件。
+新头不推广默认。原v4入口和6/6的控制/权重哈希不变。0.96s旧flat几何探针严重外推，保留原数据，readout_diagnosis中用已有观察状态读出+URDF诊断后flat更好；不可拿坏探针构造H优势。
+GPU当前不可用：内核NVIDIA580.178.04 vs用户库580.196.07，不匹配；CUDA804/NVML错误，详见runtime_environment_0723.json。本轮CPU继续完成，未重启/改驱动。后续若需GPU训练要先恢复匹配环境，不编造“内核不支持H-JEPA”。
+继续研究应针对落地/失稳的可靠前瞻，而不是重复换结果头或在当前test上扫参数。新实验新协议新测试组；8cm、宽梁绕行、H额外收益和实机标定仍开放。所有失败保留，不能声称整体完成。
+
+最新接续（2026-12-05 07:23 heartbeat续作中）
+已完成late_counterfactual_bank_v1的16配对：7成功9失败，8条件5组两策略结果不同；前缀全部精确一致。已导出evaluation_late_counterfactual_16，累计732条373成功359失败。0.24预测有效但0.96旧flat几何线性probe外推异常，readout_diagnosis改用现有观察状态读出+URDF做诊断，不拟合不改权重；修正后flat优于H，不能声称分层优势。runtime_environment_0723.json记录当前驱动内核580.178.04与用户库580.196.07不匹配，CUDA不可用，本轮CPU继续，不重启/不改驱动。
+在跑systemd --user bruce-late-outcome-20261205：预声明新box24条（9train3val父组），固定C=.1监督完整动作结果读出H/flat/causal-only；拟合冻结后才执行round/tri新种子16条test，禁止回流旧16。源码脚本bruce_late_outcome_pipeline.py。另bruce-late-outcome-live-20261205等待其完成，随后2个预声明H读出真实闭环仿真，验证与配对库选择/全轨迹一致。当前无硬件/PPO。不要重复启动这两个单位。最终需汇总、导出、更新当前工作总览/project_status等。整体硕士研究性能目标仍未全部建立。
+
+最新接续（07:23 heartbeat已实际恢复，2026-12-05）
+有界新评价正在运行 systemd --user bruce-late-forecast-bank-20261205，协议late_counterfactual_bank_v1/protocol.json。圆/三角4/6cm×seed26001/2×cross/bypass共16次；v4底层冻结不改，四个现有模型动作前生成双候选反馈预测，不拟合不接硬件。不得重复启动。源码/模型/场景哈希冻结；后续统计脚本待完成。此前716数据和最终6/6结论保留，分层额外收益尚未建立。
+
+最新接续（2026-12-05T04:19:12.476684+08:00，优先于下方历史）
+本轮仿真原型、预定评价和归档已交付；研究性能目标仍未全部建立。无PPO、无新SSH/真机动作。实际cwd=/home/user/桌面/H-JEPA/H-JEPA-main。
+默认入口 scripts/bruce_hjepa_sim.py，默认H88；64x64真实三级H-JEPA，原生WBC闭环。宽50×厚5×高4cm自动跨越；10cm宽、偏置13.5cm窄梁可绕行。晚决策共用COM前缀，2.9s选择，.24s预测包含摆腿。默认motion_aware_imu=True，12mm侧向捕获裕量，exponential/measured_stop末端；不启用失败的crouch/press/T.4/vertical_hold。
+最终late_v4_validation六次6/6（3新种子几何条件+3回归，只有3共享种子），含宽横梁跨越和窄倒角/斜梁绕行，无碰撞/根力，站稳3秒，峰速7.31<10。模型及该组代码hash匹配。新数据loader+三级CUDA前向已通过，未更新模型。
+累计去重导出716条366成功350失败。新evaluation_late_profiles_33.h5含17成功16失败，全部evaluation-only并区分开发/新种子/回归。模型实际拟合206条，138train/52val/16test，分层/单层均追加3到88轮。源码快照和所有失败均保留。
+重要负面：原新形状225：规则31/45,H24/45,flat23/45,nohier24/45,nooutcome13/45。原40联合：H4cm4/4但8cm0/4；无模型努力规则与H8/8整轨迹一致，不能宣称分层收益。晚决策一对counterfactual诊断预测高度差18mm vs实际22mm，但只是一个训练初始条件，不是总体泛化证据。
+完整当前状态见 output/bruce_hjepa_thesis_20261204/当前工作总览_20261205.txt、本轮成果与运行说明_20261205.txt、late_profile_summary.json、project_status.json。
+所有本轮有界systemd批次都已结束，无未完成后台训练。07:23北京时间单次heartbeat仍有效id07-23-bruce-h-jepa。接续先核对文件/进程，勿重复整套实验。用户要求快、不要过度打磨；优先真正缺失的模型收益/更长时域风险能力，禁止为正面结果反复挑测试集或无止境扫增益。新对照须用新输出/新协议，不覆盖历史统计。保持不连接硬件、不训练PPO。
+再研究的开放点：8cm/宽障碍绕行/实机标定未解决，分层效益尚未建立。当前已经有可运行的有边界仿真原型和完整证据，不要误报整体硕士目标已完成。不要再把电脑内核说成无法跑H-JEPA，原始具体报错未知且当前GPU训练已经实证。
+物理环境nudt、模型训练hjepa；明确workdir，ambient旧cwd带点号错误。
+
+最新接续（2026-12-05 03:15，北京时间；优先于下方历史）
+本轮继续仅本地研究，无PPO、无SSH/真机操作。实际cwd=/home/user/桌面/H-JEPA/H-JEPA-main。
+关键突破：限定窄偏置障碍自主绕行成功。4cm高10cm宽5cm厚/Y中心-13.5cm，零碰撞、零基座力、1ms足底XY无重叠、站稳3秒。typed_raw_hjepa_smoke由旧H85+监督结果头+明确nominal_lift_cost实际选择bypass并成功，不冒充新冻结评价。原先全部绕行失败的旧结论已过期；居中50cm宽绕行和6/8cm高仍未解决。
+新38配对专家（训练18/验证4/测试16），10成功28失败；原168+38导出native_multistrategy_206.h5（79成功127失败，138train/52val/16test）。全部去重导出635条326成功309失败。新测试round/triangular不用于适配。旧135/225/OFAT统计不变，禁止只报正面结果。
+活跃systemd单位：bruce-multistrategy-pipeline-20261205（H/flat各3额外epoch，H已完88累计，flat正在跑）、bruce-multistrategy-evaluation-20261205（等适配后训练/验证组拟合新读出，然后40次新seed24001/2×round/triangular×h4/8×5方法冻结联合物理）、bruce-multistrategy-finalize-20261205（等物理结束统计导出评价H5/更新inventory和报告）。先查文件状态和systemctl，不要重复启动！
+流水线脚本：scripts/bruce_multistrategy_pipeline.py --epochs3 --resume（H从完成epoch1的优化器checkpoint续到3，10轮预算为用户加快要求缩到3，记录training_budget）。模型环境hjepa；物理/结果头环境nudt。首次eval和finalizer等待进程曾在代码完善后重启，当前进程使用最终代码。
+策略必须在clock2s、COM转移之前选择；到2.9s临起脚才切绕行会破坏已验证的前缀并失稳。早期commit与专家整条状态/任务/指令/施加力矩bit一致证据typed_strategy_execution_equivalence.json。
+影像：旧配对MP4解码RGB有小压缩差异，不能声称字节一致；本体/真实物理/指令前2s均逐项一致。新typed worker保存causal_rgb.h5实际动作前224图像，exporter优先用它。raw烟测9帧决策RGB完全一致，导出raw逐像素一致，见typed_raw_observation_audit.json。不要为了图像细小差异重跑所有旧数据。
+新模块typed_strategy_tasks.py、hjepa_typed_strategy.py、run_typed_strategy_sim.py。代价含显式nominal swing-height proxy，非实测能耗；完整选项结果头单独监督，0.24s模型并未精确想象完整7s动作。验证2组全失败，读出固定C=.1、不选成功阈值，不能声称概率校准。统计分开model commit和fallback，保留所有失败。
+最新测试8个（typed tasks3+capture release3+route audit2）已通过；新数据导出物理烟测通过。项目总体仍未完成。详见output/bruce_hjepa_thesis_20261204/当前工作总览_20261205.txt和*_status.json。
+07:23北京时间单次接续automation仍有效，id07-23-bruce-h-jepa；不能直接读取或恢复额度。
+
+最新接续状态（2026-12-05 02:41，北京时间；优先于下方历史）
+任务尚未全部完成；仅本地仿真与H-JEPA研究，不训练PPO、不连接真机。
+实际项目目录 /home/user/桌面/H-JEPA/H-JEPA-main；当前成果 output/bruce_hjepa_thesis_20261204。
+225次冻结新形状+30次运行消融全部完成，归档finalizer完成；当前这些systemd批次已退出。去重导出597条（316成功281失败），评价数据不回流训练。
+新45条件：规则31/45、单层23/45、分层24/45、去分层24/45、去结果评分13/45。分层与去分层全部同选项，未证明分层收益。必须保留负面结论。
+三级与单层扩展模型均累计85轮；RTX3060上真实三级前向/反向已验证，约151万参数64x64适配配置，非原论文完整配置复现。此前整机内核无法运行的笼统说法已纠正，原始具体报错未找到。
+自主绕行仍无合格成功；diagonal_capture_timing在4.38秒倾角超限，足底XY无重叠也不能当成功。不得把脚从梁上方经过算绕行、不得取消保护凑视频。
+下一步：诊断横向DCM/接触交接/第二脚落地恢复，形成真实绕行专家，再做显式跨越/绕行多策略数据、规划和联合冻结评价。最终研究验收与交付仍未完成。
+详见 当前工作总览_20261205.txt、project_status.json、research_inventory.json。
+用户要求额度用尽后自动接续，已创建本聊天单次07:23（2026-12-05北京时间）heartbeat，id=07-23-bruce-h-jepa。先检查进程避免重复；无法直接读取/恢复账户额度。
+物理python=/home/user/miniconda3/envs/nudt/bin/python；模型python=/home/user/miniconda3/envs/hjepa/bin/python。禁止采用ambient错误cwd，显式设置上述实际目录。
+
+当前接续状态（2026-12-04T19:19:55.845442+08:00）
+完整 H-JEPA 研究任务仍在进行，尚未全部完成。当前不连接 Khadas、不启用电机、不训练 PPO。
+主目录：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204
+已完成主对照：MuJoCo 短时 H-JEPA 8/9，单层7/9，规则9/9；未证明优于规则。
+长时0.96s对照：分层6/9，单层1/9；不能说长时优于短时。
+消融：去分层7/9，去结果评分器3/9。结果评分器是额外有监督模块。
+运行优化：自适应监测少23.5%调用，9组物理轨迹逐项一致；提议器8/9但有一组选择变化。
+数据：75条记录（38成功、37失败），包含历史测试归档，不能称75条全部训练数据；测试与训练隔离。
+正在进行：33次参数敏感性 +135次形状/高度/新种子完整交叉对照；冻结模型，不回流拟合。
+未完成：无支撑自主绕行仍失败；完整多策略联合评估、总报告与最终验收证据尚未齐全。
+真实部署尚未合格，仿真接触/电机响应/质量等仍有未标定参数。
+详细状态：output/bruce_hjepa_thesis_20261204/project_status.json
+以下保留此前接续记录，旧结果应按其版本理解。
+
+【2026-12-04 完整 H-JEPA 研究任务继续中，尚未完成】
+当前输出：output/bruce_hjepa_thesis_20261204/
+当前范围：不同形状未见障碍、滚动分层规划、平层/规则对照、成功失败数据、MuJoCo核对；不连接真机，不训练PPO。
+已完成三组随机种子短时预测模型，新增10条反馈分支并形成39条数据集（21成功18失败）。分层闭环在矩形和圆柱有成功，三角棱柱仍失败；不能据此宣称分层优于平层。
+正式三类新形状27次配对物理测试已启动，协议见 held_out_shape_v1_protocol.json。
+主要未完：MuJoCo非真值闭环稳定越障、绕行恢复、多策略数据训练、规划加速独立验证、正式测试统计和完整报告。具体进度见 project_status.json。
+
+2026-12-04 H-JEPA未见障碍在线首轮已完成（优先于下方第二轮离线状态）
+当前用户要求每轮有产出，继续H-JEPA未见障碍；暂不处理真机。新增scripts/data/bruce/hjepa_online_clearance.py、scripts/bruce_hjepa_unseen.py、bruce_hjepa_unseen_report.py、test_bruce_hjepa_online.py。run_native_reference_sim.py增加默认关闭的--hjepa-checkpoint/--hjepa-experiment入口；没有SSH/电机操作，没有重新训练。
+结果output/bruce_hjepa_unseen_20261204/report.json与本轮说明.txt，docs/BRUCE_HJEPA未见障碍首轮实测说明.txt。冻结598f97…c6c5残差checkpoint，用当前9帧观测和8个已执行任务块，从当前NativeCrossingTasks克隆生成1mm/2cm/4cm净空候选，预测0.24s并在第一脚前选择一次，实际仍由因果估计器/接触门控/DCM/WBC闭环执行。候选保持当前估计状态、推进名义相位，非完整滚动MPC，非视觉障碍尺寸估计。训练动作只作取值范围统计，不读记录未来轨迹。
+两个新障碍尺寸高4.5厚6与高5.5厚6cm，宽50cm，seed9501/9502；训练尺寸只有高2厚5、高3厚5/7、高4厚5。先存manifest再跑4次方法对照。4.5组HJEPA选4cm净空、固定2cm对照均完整成功8.8s，双脚整脚超过远面、无碰撞、根力0、稳定3s；5.5组HJEPA选2cm，与固定方案轨迹相同，4.8s双脚跨过后回稳时电机速度10.804rad/s触发guard失败。两方法各1成功1失败，未证明成功率提升。
+4次记录只有3条唯一轨迹、2独立初始条件，已在数据与报告标记。dataset/unseen_physics_4.h5含1360帧2成功2失败，仅评估未混入训练。选择前2.98s的状态/观测/电机命令逐元素相同，报告检查通过。成功视频h45_d60_s9501_hjepa/execution.mp4，失败视频同目录h55…。新3项候选因果性测试通过，旧11项回归通过；所有作业已结束。
+暴露的下一缺口：在线名义候选与真实反馈/相位门控不一致，4.5组0.24s脚X约19mm/Z9.3mm误差，侧向重心速度任务差RMSE约0.107m/s；要将模型预测状态反馈到未来任务生成，补第二脚及落地回稳的电机风险规划，再冻结算法用新尺寸/种子对照。不能声称广泛未见障碍泛化、MPC或真机成功，不能取消guard改标签。旧真实电机退出问题本轮未处理。
+
+2026-12-04 H-JEPA配对第二轮已完成（优先于下方所有旧状态）
+用户当前任务是继续接入H-JEPA；本轮没有连接Khadas，没有发送电机指令，全部本地仿真/训练/评估已结束。结果入口output/bruce_hjepa_paired_20261204/summary.json、current_status.json，说明docs/BRUCE_HJEPA配对改进说明.txt。
+新采16条（5成功11失败）合并旧13条后共29条、14成功15失败8980帧；新16条来自4个共同初始条件，每组4分支，整组划分防泄漏。宽50cm厚5cm，高度3/4cm训练、4cm验证、5cm测试。模型35维输入为原32维加因果native-rolling基座估计位置，不能用仿真真值替代；URDF几何解码。
+三层HJEPA残差/直接预测两组各40epoch，12步0.24s训练与验证对齐；仅验证集选residual后再开test。相同数据观测解码下，0.24s验证足端X最差RMSE 15.90mm降至6.59mm，脚底Z最差4.01mm。净空配对验证0.48s左底Z 1.58mm；选中模型5cm高配对test左底Z 1.90mm但左后缘X 22.43mm，长预测漂移。配对未来指令来自已记录闭环输出，非在线候选策略，不能把预测评估当成HJEPA控制成功。
+ranking_short.json在0.24s验证范围内选择recorded_commands而非hold_current_command，并滤掉invalid_command；0.8s ranking_demo仍因超预测范围abstain。11项测试通过，所有作业已结束。下一步需在线候选生成+世界模型选短段动作后实际仿真执行及baseline对照，电机保护风险建模仍不充分；真机WBC总力矩包络退出未解决，不得声称可部署/真机成功。
+新增scripts/bruce_geometry_decoder.py、bruce_hjepa_paired_eval.py、bruce_hjepa_paired_report.py与assets/hjepa_urdf_foot_geometry.json；jepa.py/hjepa_utils.py残差预测默认关闭，老配置保持兼容。工作目录实际/home/user/桌面/H-JEPA/H-JEPA-main，HJEPA解释器/home/user/miniconda3/envs/hjepa/bin/python；仿真用nudt。此前2026-11-29真机十电机OFF及用户确认承重无损伤仅作历史，不可当成下轮实时现场状态。
+
+2026-12-04 H-JEPA离线首轮已完成（优先于下方工作中历史）
+代码 scripts/bruce_hjepa.py、bruce_hjepa_collect.py、bruce_hjepa_report.py、run_bruce_hjepa.sh；说明 docs/BRUCE_HJEPA接入说明.txt。output/bruce_hjepa_20261204/summary.json为结果入口。原5条+新8条=13条独立自由基座仿真，9成功4失败4640帧；新8条6成功2失败。主实验diverse_experiment使用130维重心/踝目标任务动作，保留300维电机诊断；7训练、4验证、2个5cm高尺寸测试。三层HJEPA与单层JEPA各40epoch，7单元测试通过，全部离线作业结束，未连接/启动真机。三层验证足端水平观测探针RMSE约3.2cm，0.24s滚动约2.2-2.4cm；候选决策abstain，未验证HJEPA闭环增益，真机执行/低层WBC超限尚未解决。最早五回合pilot物理探针标签无效，已标记；新diverse实验四元数倾角与动作前包围盒对齐已修正。已有控制器不是PPO；禁止把9条仿真成功写成HJEPA或真机成功。
+
+2026-12-04 最新：当前任务改为离线接入 H-JEPA，未连接或启动真机
+2026-11-29 最后实际 v4 试验 step-20261129-034730 已确认十电机关闭。进入crossing约0.07秒、双支撑转移阶段触发总力矩-转速/电压包络，未摆腿；用户确认支架承重、无磕碰损伤。下面“v4正在初始化”为过期历史，不得据此发送落地或跨步。当前 H-JEPA 脚本 scripts/bruce_hjepa.py 与 bruce_hjepa_collect.py 不含真机驱动入口；输出 output/bruce_hjepa_20261204。未解决真实越障，不能声称训练成功PPO或真机自主成功。
+
+2026-11-29 当前正在v4真机初始化（优先于下面已关电的v3历史）
+v4路径 /home/khadas/BRUCE/integrated_native_v4_candidate_20261129；supervisor PID16879，/dev/shm/bruce-step-16879。用户刚确认双脚悬空、支架承重、在旁可急停；已启动，正在initializing_saved_pose，会通电初始化。尚未确认落地，不可发balance/cross。初始化到await_ground后需询问双脚承重、仅防倒、前方空旷，再balance稳定后按本次授权自动cross。
+v4新增支撑髋yaw的逆动力学等式约束，非扭矩屏蔽；当前真实站立角度4组3成功1落地失败，原较早姿态失败未全解决，不能称自主可靠。13220条真实桥接限制回放通过；板端输出丢弃联调step-20261129-034618通过，关电寄存器全0。v4原始初始化姿态未变，v3旧失败版本试验gate已关闭。
+
+2026-11-29 最新：v3真机本轮已退出，十电机已确认关闭；用户确认支架承重、无磕碰损伤（优先于历史）
+本轮归档 step-20261129-033510，output/bruce_response_identification_20261129/hardware。v3已实际初始化并接入平衡，达到balanced_ready；cross请求已发送，但preparing_crossing阶段左髋航向从约-1.569漂至-1.917rad，目标固定-1.569，触发0.35rad跟踪误差，未进入摆腿。末尾左髋电机前馈1.608Nm几乎抵消角度/速度反馈，实测总力矩约-0.083Nm。不能称已跨步。用户最后回复支架完全承重无损伤，未重新确认双脚悬空；重新初始化前需要脚下活动空间确认。
+本轮已修正NativeSimSensors脚尖/脚跟误按URDF局部X（厚度轴）分割；现按native前向分割；旧31.7N离地触点审计的接触位置信息受此错误影响，不再作为物理缺失支撑的有效量化证据。电流时序拟合支持更快电流响应而非旧10ms假设（0.25ms精度不可确证）；ARM模型源码/二进制一致。
+新闭环含接触感知WBC、stance_pitch_weight=.01、5DOF一致摆脚速度、落脚跟踪增益1、velocity_lead=.5，六组定时/噪声仿真均通过且26540条电机指令通过真实bridge限制，但新盲测9201/9202失败，9203成功，不能称高概率或自主可部署。v3完整输出丢弃板端联调step-20261129-033100通过；249组ARM速度计算最大误差2.67e-15，新增计算p95=.334ms。
+当前只离线测试新的native_stance_yaw.py：将支撑髋航向保持纳入逆动力学等式约束，未部署本次新约束、未再次使能电机；本地session16874正在四组冻结源码仿真。v3活动程序已结束，板端v2未改。SSH socket /home/user/.ssh/bruce-review-20261129.sock。
+数据output/bruce_response_identification_20261129/dataset/corrected_contacts_with_v3_hjepa.h5含5条仿真3成功2失败、1580帧，含RGB/500Hz电机块/观测proprio；均非真机自主成功。
+
+2026-11-29 本轮结束时状态：十电机已确认关闭，所有本地仿真已结束，尚未有真机成功（优先于历史）
+本次v2已按用户确认“足底承重、仅防倒、稳定站立”实际执行 balance 与 cross。首脚没有抬起，用户也确认；step-20261129-022239 首抬脚DCM超时。后续只做离线修正，未重新使能电机、未更新板端v2。
+最新详见 output/bruce_repair_20261129/本轮实测与修正结论.txt、candidate_comparison.json、hardware/step-20261129-022239/grounded-com-review.json 与 first_lift_response.png。多组候选失败，不可称可部署或高概率成功。
+本地新实验：native_lift_wait.py（抬脚等待DCM调节）、NativeCrossingTasks measured_support_launch/launch_capture_footprints（实测状态预览与落脚计算）、CrossingPlan initial_velocity、native_swing_velocity.py（5DOF一致速度导数）。所有实验默认关闭，v2冻结副本不包含这些后续变更。consistent_swing_velocity仅接入离线NativeWBCPrivate，板端hook未实现；measured_support_launch在仿真可1秒起步，但板端仍要求静稳窗口，不能直接把这些配置上传就声称sim-to-real一致。
+新的运动学导数修正数学验证通过，但物理整段失败；当前速度/位姿/质量噪声覆盖仍不合格。不要重复同一版让用户站着等；不要再询问日志已能判定的“是否抬脚”。新一轮实机如必要，现场支架承重状态需要重新确认，不能沿用本轮较早答复。
+SSH /home/user/.ssh/bruce-review-20261129.sock 当前可用，真实目录 /home/user/桌面/H-JEPA/H-JEPA-main，解释器 /home/user/miniconda3/envs/nudt/bin/python。原来的带点cwd无效。当前没有后台电机控制或仿真任务。
+
+2026-11-29 02:25 新版v2本次失败，十电机已确认关闭
+PID6431已退出，归档 step-20261129-022239，完整复制到 output/bruce_repair_20261129/hardware。用户确认真正双脚承重、保护仅防倒，现场稳定后已发 balance 和 cross，约38.8秒的高层时钟/1秒的计划时钟处首抬脚DCM门槛仍超时。末次横向误差+25.1mm、前向-14.3mm、倾角约2deg；脚始终未抬起，用户已确认。physical-off十个[0,128]；last-result all_motors_off:true。不能继续归因于用户托重，更不能说已跨步成功。当前无运行电机控制程序。
+下面PID6431的 balanced_ready 是本次较早状态，现已结束。正在离线复核重心转移控制/相位冻结机制，不重复同一版本上电。
+
+2026-11-29 本次较早现场状态
+活动 supervisor PID6431，/dev/shm/bruce-step-6431；SSH socket /home/user/.ssh/bruce-review-20261129.sock；板端 /home/khadas/BRUCE/integrated_native_v2。
+用户本轮明确：以前 ground 后手/支架持续承担明显重量。已解释承重保护改变自由机身模型，接触开关不能证明足底承重；不能认定这是唯一原因。
+新版将 balance --feet-loaded（只站立）与 cross --feet-loaded（独立跨步）分开。用户刚确认“已落地，双脚承重，保护仅防倒”；已执行 balance，当前 balanced_ready、倾角约0.35deg、双脚接触，电机通电。已询问现场是否真正稳定，答复稳定后才 cross 一次；尚未发 cross，优先处理该答复，避免通电等待。
+物理试验9次均无完整成功：6次首抬脚DCM门槛超时、2次目标角跳变、1次传感器陈旧。分析 output/bruce_repair_20261129/physical_trial_review.json。
+新版名义自由机身仿真成功且3秒站稳，视频 validated_free_body_video/execution.mp4；3620帧rawdrive与此前成功案例完全一致。质量+6%与噪声叠加仍落地失稳，因此不具备高概率实机成功证据。实验 acceleration/measured_start 控制未通过，未在真机配置启用。
+新版板端全管线输出丢弃联调通过，归档 /home/khadas/BRUCE/diagnostics/step-20261129-022015；随后本次PID6431才实际使能。不要把影子联调或仿真视频说成真机成功。
+本轮输出目录 /home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_repair_20261129。
+
+-------- 以下为历史 --------
+补记：measured_transfer_quasistatic_reachable已结束，结果 actuator_guard，success=False；没有部署这个候选，当前电机关闭。
+
+2026-11-28 最新真机两次试验与独立命令
+1. step-20261128-222852：估计器加速后实际接入平衡并启动跨步，左脚接触后右脚摆动，plan_clock1.712s时目标速度超10rad/s，实测最大约6.78rad/s；保护退出十电机全关，未完成完整跨步。
+2. 用户要求再试一次，确认支架承重、双脚悬空后，修正地面世界航向（第一次有+18.15deg，第二次实际移除-11.28deg）。step-20261128-223259：实际平衡已接入，第一脚抬起前DCM侧向误差16–27mm（门槛4mm）超时，未抬脚跨步；十电机全关。last-result记录sense0是之后全局停机的竞态，主要原因在planner-fault。
+最新管线 /home/khadas/BRUCE/integrated_native_v1，SSH socket /home/user/.ssh/bruce-integrated-20261128.sock。已清理启动时旧phase/mode残留，增强故障原始数值记录；所有速度/扭矩/倾角/新鲜度/接触/DCM限制保持原值。
+用户已得到命令：cd上述目录；python3 native_crossing_trial.py start 初始化；放脚落地扶正后 ground 进入平衡再尝试；status 查看状态；支架承重后 support-stop 关闭。同内容见 output/bruce_observable_crossing_20261128/Khadas执行与停止说明.txt。该入口为受现场保护空地调试，gate允许此范围；尚未验证自主完整跨越。
+当前没有通电控制程序。用户最后一次“确认”是上一轮初始化前，若重新实机初始化仍需当前放置确认；可以继续离线修正重心轨迹。
+正在本地无硬件仿真 measured_transfer_quasistatic_reachable（PTY session66152），前一quasistatic_candidate在第一脚末段触发actuator_guard，新增候选降低COM增加腿部前伸空间，尚未部署到真机。
+
+2026-11-28 22:27 估计器计算加速已通过，电机全部关闭，等待现场放置确认
+原/new算法500帧随机滚动/接触/复位等价测试通过；Khadas实测数据回放max state diff0，新p95=1.035ms。整套实际通信/传感器/WBC输出丢弃联调PASS（step-20261128-222552，2707估计帧p95=1.594ms、1761输出、十个电机全关）。此联调触点均0，不能称已验证真实落地平衡切换。
+有保护空地重试gate已按相同runtime_manifest哈希重新打开；之前4cm高×5cm厚真实起点名义物理仿真和3620桥接检查仍成立。
+已向用户询问重新初始化前“支架完全承重、双脚悬空、旁边可急停”；尚未收到回答。上一答只说没有失稳、但平衡转换失败，不能替代本次重新放置确认。收到确认后可直接 native_crossing_trial.py start，初始化结束再询问一次落地；不要提前发送ground。
+SSH socket /home/user/.ssh/bruce-integrated-20261128.sock，板端 /home/khadas/BRUCE/integrated_native_v1，当前无活动电机控制。
+
+2026-11-28 22:20 落地后切入平衡失败，已全部关电
+用户确认“已落地，开始”后已发送 ground。ground-reset 成功；启动 WBC 前，双脚接触计算使估计器每周期约2.0–2.4ms，累计超过15ms，估计器退出；WBC尚未输出任何电机指令，跨步没有启动。
+归档 step-20261128-221807。首次关电7号返回 enable3/status136，重新关闭后十个均 enable0/status128；已通知用户全部关闭。用户反馈没有失稳，但模式转换失败；未明确再次确认支架完全承重，重新初始化前仍需现场放置确认。
+当前受保护启动gate已关闭。正在编译滚动足底同一算法以减少CPU耗时，保留全部3306/3282顶点及接触/复位语义；桌面500帧随机接触/滚动/复位数值等价测试通过，Khadas正在无电机输出回放实测编码器/IMU/触点验证性能。
+当前benchmark SSH PTY session16923，电机保持关闭；不要启动另一套占用core6的管线直到benchmark完成。
+
+2026-11-28 22:19 修正后的初始化已实机完成
+活动 supervisor PID 11844，/dev/shm/bruce-step-11844；SSH socket /home/user/.ssh/bruce-integrated-20261128.sock。
+当前电机通电位置模式2，处于 await_ground，尚未发送 ground、未启动平衡/跨步。已向用户询问落地确认：回复“已落地，开始”后才发送 ground。
+原 legIK 初始化已恢复；实测最大目标误差 0.01379 rad（约0.79度）。平滑重心前移1.7cm、降低1cm、最后一步前向捕获偏置2.5cm的名义仿真，4cm高×5cm厚障碍完整通过并连续站稳3秒；3620条电机桥接检查通过。当前可进行现场防护空地短试，未验证真机自主越障。
+成功仿真 output/bruce_observable_crossing_20261128/saved_real_initial_pose_capture_bias，视频复现 output/bruce_observable_crossing_20261128/saved_real_initial_pose_capture_video/execution.mp4。失败案例保留在 saved_real_initial_pose* 其他目录。
+新版已部署 /home/khadas/BRUCE/integrated_native_v1，终端平衡仍用 polynomial，没有启用实验 DCMStandingReference。
+请优先处理用户落地答复，不能在没有落地确认时触发动作，也不要让机器人通电等待长时间改代码。
+
+2026-11-28 初始化修正进行中
+用户已确认支架完全承重、双脚悬空；已发送 support-stop，十个电机物理寄存器均确认关闭。
+本次启动了完整原生管线的新试验，但仅在支架上初始化到错误的仿真保存角度，尚未落地、未进入平衡/跨步。用户指出姿态不稳后停止；归档 output/bruce_observable_crossing_20261128/hardware_full_pipeline/step-20261128-220347。
+恢复原先真机 legIK_foot([.074,±.07,-.44]) 初始化 q，保存 initialization.json。真实起点初次跨步规划不可行；加前移过渡后能迈出但落地失稳，继续离线修正。未再次启动电机，不能称已部署成功或自主越障成功。
+详情 output/bruce_observable_crossing_20261128/initialization_correction_audit.json。
+
+最新接续 2026-11-28T21:33:08+08:00：优先阅读本段；下方保留旧历史，旧8cm/5cm高目标和禁止连接状态已过时。
+当前目标：50cm宽(Y) × 5cm前后厚(X) × 4cm高(Z)，无臂BRUCE，原装电机/传动/电池。
+本轮用户授权继续并在有把握时接入Khadas，已确认支架承重/双脚悬空/电机关闭/人在旁急停。仅做真实传感器、参数和WBC影子计算，未使能电机。末次读十电机全0；没有后台控制工人。
+本次统一目录：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128
+请先读 本次改进与部署缺口.txt、readiness.json、delivery_index.json。
+传感器反馈仿真已有完整越障站稳3秒；联合噪声及+1cm摆放仍失败，不能称实机可靠。6ms延迟+6ms预测/16.27V通过，叠加联合噪声4.18秒失稳。
+Khadas最终5秒影子测试2500估计帧、2499WBC输出成功，平均约500Hz，漏1帧；采样到输出p95约5.01ms、最大12.51ms，不含真实电机写出/在线规划/平衡。新闭环还未接上真实驱动，禁止把影子命令说成已部署越障。
+原生NumPy1/OSQP0.6与候选Pin/NumPy2不兼容，已用原生FK接触估计替代Pin，规划器去除非必要Pin导入并适配OSQP旧版。新增落地坐标重置接口已测试，尚未接入真实状态机。
+H-JEPA核心8回合5成功3失败；扩展去重14回合7成功7失败，核心是其子集。都是仿真，不是真机成功数据；两集项目三层读取已验证。
+本机解释器 /home/user/miniconda3/envs/nudt/bin/python；真实工作目录 /home/user/桌面/H-JEPA/H-JEPA-main，环境给出的带点目录无效。
+Khadas私有测试目录 /home/khadas/BRUCE/private-sensor-audit-20261128；未改原生低层/Settings，不要启动旧角度播放假装新闭环。继续动作前需完整驱动状态机准备并确认当前物理状态，不能沿用本段历史确认。
+
+-------- 以下为历史记录 --------
+
 保存与接续记录  2026-11-26T02:58:20.258230+08:00
 
 当前任务是本机 Genesis 仿真训练，不连接 Khadas，不驱动实机电机。
@@ -54,3 +294,51 @@ COM与Pinocchio位置核对差约5.85e-8m。自由基座只有reset时写位姿�
 本轮控制器PID/LQR/电机本地反馈近似、缩步、换脚时序和阻尼消融均未形成可靠方案，均为实验选项默认关闭。最新时序阻尼20配置0通过。本轮所有启动的仿真已结束，未留后台训练。
 交付目录：/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/delivery_5cm_success_20261126
 下一步应解决换脚横向状态、在线落点/步时协调；不要重复PPO或把成功样本挑选后的数据集当成功率。
+
+
+2026-11-27 4cm实机请求检查点
+用户明确授权连接Khadas执行一次4cm障碍动作，已确认支架承重、电机关闭、人在旁可急停。SSH使用本机ControlPath /home/user/.ssh/bruce-20261127.sock。
+已连接并做只读健康检查/IMU被动检查/原生被动栈检查，未执行初始化站姿、行走或越障。4cm新仿真成功3.36秒168帧，原先确认成功其实是5cm高(4cm是厚度)，两者勿混淆。
+4cm CPU候选复制到 /home/khadas/BRUCE/stepover-4cm-20261127/cpu_candidate_v3；独立venv安装Pin4.0/scipy1.15.3/osqp1.0.5，原生numpy1.23.5/numba0.56.4和IMU校验仍通过。
+实机DH与URDF髋关节是非线性Euler转换，不能只交换pitch/roll列。新bruce_hardware_frames.py通过原生IK68姿态/微分/虚功检查；CPU候选更新匹配contact-aware/capture等5cm算法，包含接触记录回放。
+Khadas CPU空载完整周期优化到0/672超5ms；并发传感器/估计器/驱动与真实共享内存读下23/672超5ms，max5.66ms。实时状态接入与驱动写出、动作后保持平衡尚未形成可执行器，硬件运动未执行，不能称任务完成。
+被动栈退出原驱动进入3/136阻尼状态，关断清理经逐个重试后十电机均确认0/128，证据final_motor_off_retry.json。没有自动恢复使能。
+输出统一位于项目工作目录 /home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_real_stepover_4cm_20261127。该目录含视频、候选源码、全部日志与当前状态.json。下次任何使能前需重新核对实时现场和硬件状态。
+
+2026-11-27：基于真机被动读数再次仿真（本轮没有使能/驱动真机）。
+交付目录：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127
+4cm高×4cm厚×50cm宽：选定 seed903 原始视频3.84s，双脚整脚越过、无碰障、站稳1s、根控制力0，峰值电机速度9.036906rad/s、实际扭矩5.791654Nm。冻结代码/模型/原始扰动在新进程独立复现成功，所比位姿/动作/电机扭矩差0。复现入口 frozen_replay/replay.py，仅桌面仿真。
+严格实测连续扰动回放固定姿态20次5成功；随机初始姿态/摩擦8次1成功。没有达到高成功率真机部署条件，不能以其他高斯代理组7/8替代。电机2/5/10ms响应均是假设/敏感度分析，未在真机动态辨识。不要把支架上18度倾斜作为IMU噪声。
+173次尝试、40成功133失败含参数消融/不同版本及一次重复，不能合并作成功率。HJEPA视觉 attempts_visual_v1.h5：29段6成功23失败3504帧；action40/proprio32，无臂模型；原始3997帧IMU另存。HDF5Dataset首尾58片段动作对齐通过，训练白名单pixels/action/proprio。重复独立复现未加入训练集。
+本次结论与方案.txt / 当前结论.json / all_attempts.json / 交付文件清单.json 为索引。当前源码保留默认关闭的电机阻尼、惯导原型、原地准备等实验分支，未获得稳定改善。后续先解决落地横向状态、滑动/接触估计及实际电机响应证据；不宜继续盲目PPO或宣称已可直接真机执行。
+
+
+2026-11-28 定时电机轨迹真机实测与前后平衡衔接修复
+工作目录：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_timed_motor_20261128。
+真机 attempt1 在轨迹起点后因启动周期超限退出；启动期文件校验与冷计算已移到循环外，十电机OFF已验证。
+attempt2 真正执行完整9.095秒电机轨迹，11851条指令记录延续至28.322秒；不是原生小步行走。最大目标速度8.878rad/s、测量速度8.206rad/s，最大电机跟踪误差0.185635rad。用户报告动作有效果，但起步/收尾未保持平衡而倒下、电机抖动厉害，必须标失败，不可标自主越障成功；无实体障碍。
+终点之后继续保持时累计电流代理预算触发，程序退出并验证十电机均OFF(0/128)。没有自动重启或后台训练。
+已编写 onboard_v2：原生平衡稳定窗->测量姿态等效总力矩接入->定时电机动作->双脚落地等待->1秒总力矩连续交接->原生平衡。新增 timed_balance_planner 同步支撑阶段到原估计器，并在新的落脚位置重建站立COM目标；旧版一直给估计器phase0双支撑，是明确集成缺陷。不能断言它是所有抖动和失稳的唯一原因。
+本地4项及Khadas4项纯内存测试通过，Khadas原生SmoothStopReference的重定位/位置连续性测试通过，均不操作电机。
+基于本次实测初始化姿态和16V的模型WBC前后平衡近似仿真，基线失败；4组刚度/阻尼对比0/4成功（3组倾角>20度，1组电机角/速度保护）。这不是精确原生SDK状态估计器仿真。不得宣称v2已稳定或可部署。
+旧版和v2启动入口均因已观察到的失衡/未通过物理验证而保持不可启动；已保存版本和源文件hash，未修改原来验证过的imu_walk.py/原生站立源代码。
+Khadas新版候选目录：/home/khadas/BRUCE/timed_motor_balance_v2_20261128；旧试验目录：/home/khadas/BRUCE/timed_motor_20261128。
+真机原始RGB/状态/电机请求和失败标签在hardware_attempt1、hardware_attempt2。第2次有23300条共享状态、1994帧RGB，动作9.095秒区间1745条状态各块新鲜度标志均通过；H-JEPA训练导出尚未完成，不得称已生成合格成功数据集。
+本次实测与修复结果.json 为索引。下一步需从实测稳定站姿重新规划支撑重心转移与落脚，再验证中段单脚支撑；不能仅增加两端等待或继续盲调PID就宣称解决。现场状态需在下一次电机使能前重新确认，但不要重复询问已确认且仍有效的信息。
+
+2026-11-28 后续：用户要求仅重复电机动作、无需自主平衡。repeat_once 独立入口约9秒完成自动OFF。第一次重复2.03秒超20度中止，第二次用户全程扶正后完整通过0/1/2/3/4阶段9.13秒并自动确认十OFF；原始数据在hardware_repeat1、hardware_repeat2，不可算自主越障成功。用户又要求再一次并询问自己执行。已启动PID7934，最后状态await_ground，电机开启保持初始化姿态，操作权交给用户自己在Khadas运行 /home/khadas/BRUCE/timed_motor_repeat_once_20261128/motion ground；尚未触发这次动作，之后需核对状态，不要误以为当前仍OFF或自动重启。自己执行同一动作.txt包含start/status/ground/stop完整说明，motion包装器已安装且可执行。recording_repeat3只读录像90秒已启动。
+
+
+2026-11-28 本轮：用户纠正50cm(Y宽)×5cm(X厚)×4cm(Z高)，已授权开始新方案；本轮仅本地仿真，无SSH/电机动作。
+结果 output/bruce_native_crossing_4h5d_20261128：13组控制候选对照，无完整成功（另有站立检查通过、软件错误和重复GPU中断，分别标记）。
+复用保存原生WBC源码的私有数组仿真，加入重心预览补偿、DCM落点反馈、起脚/接触条件、前移延迟、末端动量捕获；并对比准静态。连续换脚、middle=0的两组可双脚无碰撞跨过，末端侧向漂移触发基座Y边界，不能称自主成功或部署就绪。
+stand_01高频倾角峰值0.7567deg。continuous_support_01、terminal_balance_01两个最接近方案：两脚后缘均>.135m，零障碍碰撞，根控制外力0，仍侧漂失败。末端平滑参考未解决。
+入口 scripts/data/bruce/run_native_reference_sim.py，新增 native_crossing_feedback.py；run_sim_only.sh纯仿真可调，summary.json/本次进展与操作说明.txt说明局限。未做本轮噪声/真实状态估计器/通信延迟鲁棒性，不是完整H-JEPA多模态数据集；未改变真机部署资格。默认脚本新尺寸4cm高5cm厚；旧5cm结果不作当前成功证据。
+现有其他修改保留。后续优先解决基于实际接触的换支撑与落地稳定，尤其原生WBC DS虚拟接触分配、DCM落点/时长与末端重心参考一致性。此轮无后台仿真遗留。
+
+
+2026-11-28 续做：已解决先前无成功的问题，获得完整仿真成功。目标仍50(Y宽)×5(X厚)×4(Z高)cm。
+新增native_dcm_landing.py：直接根据实测COM/速度/支撑足预测落点，间距约束相对支撑足；first-offset=width*exp(-omega*T2)，最终足捕获DCM，修复旧CaptureLanding固定global-Y最小值导致的错位。普通--dcm-landing --stand-forward .02，无adaptive-x；dcm_direct_03/dcm_video_01/dcm_video_02均success，7.24秒含稳定3秒、零碰障、零根力、峰值5.3523rad/s。
+合成传感器+电机噪声seed9102、adaptive-x启用并保留抬脚前移延迟，adaptive_x_noise_02/noise_video_01均success，7.22秒、峰值5.3863rad/s。不同控制配置同种子重现，不是统计成功率。
+质量增加5%+摩擦.7仍失败，不能宣布部署/质量鲁棒性通过。估计器仍truth/synthetic，尚无真机RT/通信/并联回差资格。本轮全程本地仿真，没有连接Khadas。
+已保存视频、3回合941帧H-JEPA集（2成功1失败，pixels/proprio32/action300=10x30@500Hz）及真实三级loader检查。export_native_crossing_hjepa.py新增，verify_five_cm_hjepa.py动作维度改为从数据集推断，原120维兼容。成功普通/含噪声和失败视频都在output/bruce_native_crossing_4h5d_20261128；run_sim_only.sh、run_sim_noise.sh纯仿真复现。每轮启动源码快照/哈希已修正，所有失败保留。

@@ -182,6 +182,19 @@ class ProjectedPredictor(nn.Module):
 
 
 # ---- 段落标题：JEPA 单层模型（一个层级的基本单元）----
+class ResidualPredictor(nn.Module):
+    """Optional residual dynamics head, initialized to state persistence."""
+    def __init__(self,predictor,embed_dim):
+        super().__init__()
+        self.predictor=predictor
+        self.delta_projection=nn.Linear(embed_dim,embed_dim)
+        nn.init.zeros_(self.delta_projection.weight)
+        nn.init.zeros_(self.delta_projection.bias)
+
+    def forward(self,emb,act_emb):
+        return emb+self.delta_projection(self.predictor(emb,act_emb))
+
+
 class JEPA(nn.Module):
     def __init__(
         self,
