@@ -27,6 +27,33 @@
 
 ## 这是什么
 
+**2026-12-04：BRUCE 数据已实际接入 H-JEPA 并完成首轮训练。** 新入口为
+[scripts/bruce_hjepa.py](scripts/bruce_hjepa.py)，复现实验用
+[scripts/run_bruce_hjepa.sh](scripts/run_bruce_hjepa.sh)，说明见
+[docs/BRUCE_HJEPA接入说明.txt](docs/BRUCE_HJEPA接入说明.txt)。
+本轮共 13 条独立自由基座仿真轨迹（9 成功、4 失败，4,640 帧）；三层 H-JEPA 与单层 JEPA
+均完成 40 个 epoch，按整回合划分，并将 5 cm 高障碍留作尺寸测试。
+首轮候选规划器因足端预测精度不足而拒选。
+
+**同日第二轮：配对数据与动作条件预测已完成。** 新增 16 条物理仿真分支，累计
+29 条轨迹（14 成功、15 失败，8,980 帧）；新增分支来自 4 个共同初始条件，按整组划分数据。
+在相同数据、观测和解码条件下，三层残差预测器的 0.24 秒验证足端水平最大 RMSE
+从直接预测器的 15.9 mm 降至 6.6 mm。保留的 5 cm 高测试场景中，两条抬脚轨迹的
+0.48 秒左脚底高度 RMSE 为 1.9 mm，左脚后缘水平 RMSE 为 22.4 mm，较长预测仍会漂移。
+0.24 秒候选接口已能给出离线选择；尚未验证世界模型选动作后的完整闭环越障或真机成功。
+入口见 [配对改进说明](docs/BRUCE_HJEPA配对改进说明.txt)、
+[本轮结果](output/bruce_hjepa_paired_20261204/summary.json) 和
+[对比图](output/bruce_hjepa_paired_20261204/results.png)。
+
+**同日第三轮：未见尺寸的在线选参数已实际执行。** 使用冻结 H-JEPA，从当前观测在线生成
+并选择抬脚净空候选，然后由同一个接触反馈/WBC 控制器执行。4.5 cm 高、6 cm 厚的新障碍
+上，模型选择 4 cm 净空，完成双脚越障及 3 秒稳定保持；5.5 cm 高、6 cm 厚时选 2 cm 净空，
+落地后触发电机保护，计为失败。固定 2 cm 净空对照同样一成功一失败，尚未证明成功率提升。
+本轮只有两个独立条件；障碍尺寸由实验提供，未验证视觉测量与连续滚动规划。
+见 [未见障碍首轮说明](docs/BRUCE_HJEPA未见障碍首轮实测说明.txt)、
+[完整结果](output/bruce_hjepa_unseen_20261204/report.json) 和
+[H-JEPA 选参数后的成功视频](output/bruce_hjepa_unseen_20261204/h45_d60_s9501_hjepa/execution.mp4)。
+
 本仓库把四条工作线合并到一个可复现的代码库里：
 
 1. **世界模型** —— 基于 [H-JEPA](https://github.com/kevinghst/H-JEPA) 的分层潜空间世界模型，提供 `stable_worldmodel` 的数据集契约、训练与规划链路。
@@ -583,3 +610,292 @@ bruce&H-JEPA in World Model/
 - 越障控制器架构参考：*Implementation of a Robust Dynamic Walking Controller on a Miniature Bipedal Robot with Proprioceptive Actuation*（DCM/质心预览 + 全身控制）
 
 本仓库新增的 BRUCE 人形机器人采集与诊断代码，遵循 MIT 协议（见 [LICENSE](LICENSE)）。
+
+---
+
+# 2026-12 新进展（追加章节）
+
+> 本节是 2026-12-04 / 12-05 两轮工作的结果，追加在原有章节之后，前面内容未作改动。
+> 全程**未连接真机、未使能电机**，所有结论都来自 Genesis 物理仿真。
+
+## 1. 越障算法修复：4 cm 障碍完整越障并自主回稳
+
+障碍几何：**宽 50 cm (y) × 厚 5 cm (x) × 高 4 cm (z)**，近侧面 x = 0.08 m，远侧面 x = 0.13 m。
+
+严格判据（`strict_success_definition`）：双脚**整个足底碰撞几何**越过 x > 0.135 m、基座越过、全程无障碍接触、无侧向绕行、双脚触地且姿态直立速度低并**连续保持 3 s**、复位后不再写根位姿或支撑。
+
+| 阶段 | 严格成功 / 候选 | 记录 |
+|---|---|---|
+| 修复前 | **0 / 13** | [`summary_first13.json`](output/bruce_native_crossing_4h5d_20261128/summary_first13.json) |
+| 修复后 | **5 / 28** | [`summary.json`](output/bruce_native_crossing_4h5d_20261128/summary.json) |
+
+修复后的两次独立复现（**同一 seed 下确定性重放，不是新的独立样本**）：
+
+| 条件 | seed | 复现回合 | 结果 |
+|---|---|---|---|
+| 标称 | 9101 | `dcm_direct_03` / `dcm_video_01` / `dcm_video_02` | 3/3 严格成功 |
+| 合成传感器 + 电机噪声 + 自适应前后落脚 | 9102 | `adaptive_x_noise_02` / `noise_video_01` | 2/2 严格成功 |
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="output/bruce_native_crossing_4h5d_20261128/dcm_video_01/execution.mp4">
+          <img src="output/bruce_hjepa_thesis_20261204/figures/successful_4cm_sequence.png" width="330" alt="4 cm 障碍完整越障序列"/>
+        </a>
+        <br/>
+        <b>4 cm 完整越障（标称）</b><br/>
+        <sub>seed 9101 · 严格判据 3/3</sub>
+      </td>
+      <td align="center">
+        <a href="output/bruce_native_crossing_4h5d_20261128/noise_video_01/execution.mp4">
+          <img src="output/bruce_hjepa_thesis_20261204/figures/successful_4cm_physics.png" width="330" alt="4 cm 障碍含噪声完整越障物理量"/>
+        </a>
+        <br/>
+        <b>4 cm 完整越障（含噪声）</b><br/>
+        <sub>seed 9102 · 严格判据 2/2</sub>
+      </td>
+      <td align="center">
+        <a href="output/bruce_sim_hw_conditions_4cm_20261127/success_reference/success.mp4">
+          <img src="output/bruce_hjepa_thesis_20261204/figures/factorial_shape_success.png" width="330" alt="4 cm 障碍独立复现成功录像"/>
+        </a>
+        <br/>
+        <b>4 cm 独立复现</b><br/>
+        <sub>冻结代码逐帧一致复现</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+> **口径**：上表是**调过的配置在固定 seed 下的确定性复现**，不是随机成功率估计（记录原文：`tuned configurations and deterministic reproductions, not a random success-rate estimate`）。本轮 `hardware_actuated: false`、`deployment_qualified: false`。
+
+### 关键改动：落脚点从"全局横向范围"改为"相对支撑脚的间距约束"
+
+修复前，落脚横向目标按固定全局范围给定；修复后，第一脚保留足以转移到第二脚的 DCM 偏置，第二脚再捕获剩余动量。对照实验在**同一进程环境、同一初始条件**下比较 `baseline` 与 `support_relative`（[记录](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/summary.json)）：
+
+| 障碍族 | baseline | support_relative |
+|---|---|---|
+| low_arch（4 seed） | 3 / 4 | **4 / 4** |
+| opposed_wedges（4 seed） | 1 / 4 | **2 / 4** |
+| **合计** | **4 / 8** | **6 / 8** |
+
+对照录像（低拱与对顶楔形各留了 baseline / support_relative 成对样本）：
+
+| 条件 | 录像 |
+|---|---|
+| low_arch seed 45001 | [baseline](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_baseline/execution.mp4) / [support_relative](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_support_relative/execution.mp4) |
+| low_arch seed 45003 | [baseline](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_baseline/execution.mp4) / [support_relative](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_support_relative/execution.mp4) |
+| opposed_wedges seed 45003 | [baseline](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_baseline/execution.mp4) / [support_relative](output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_support_relative/execution.mp4) |
+
+对照条件：障碍 4 cm 高 / 5 cm 厚 / 50 cm 宽，`mass_scale` 1.06，摩擦 0.8，传感器与电机噪声缩放各 0.25。
+
+### 第二批新噪声对照：支撑脚反馈 + 竖直收尾（2026-12-05 最新）
+
+在第一批 45001..4 之后又跑了一批**全新噪声种子 46001..4**，仍是 low_arch / opposed_wedges 两种已研究过的窄形状，三种控制器各 8 次，共 24 次（[statistics.json](output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/statistics.json)、[summary.json](output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/summary.json)）：
+
+| 控制器 | 严格成功 | 对原方案配对结果 |
+|---|---|---|
+| baseline（原方案） | 7 / 8 | — |
+| 仅支撑脚相对反馈 | 7 / 8 | 赢 1 输 1 |
+| **支撑脚相对反馈 + 规划高度竖直收尾（组合）** | **8 / 8** | **赢 1 输 0** |
+
+21 / 24 成功；low_arch 11/12、opposed_wedges 11/12；4 个独立噪声簇。改动只涉及第二次单支撑时前向 COM 反馈参考的坐标，以及落地后竖直参考改为已有的 `planned_hold`（期望竖直速度置零）——**不改变物理状态、不施加外部支撑**，全部根控制力仍为 0。
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/media/wedges_s46001_three_controller_comparison.mp4">
+          <img src="output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/media/control_comparison.png" width="330" alt="三控制器对照录像"/>
+        </a>
+        <br/>
+        <b>楔形 seed 46001 · 三控制器对照</b><br/>
+        <sub>原方案成功 / 仅支撑修正失败 / 组合成功</sub>
+      </td>
+      <td align="center">
+        <a href="output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/media/low_arch_s45002_control_comparison.mp4">
+          <img src="output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/media/control_comparison.png" width="330" alt="低拱 seed 45002 支撑脚对照"/>
+        </a>
+        <br/>
+        <b>低拱 seed 45002 · 支撑脚对照</b><br/>
+        <sub>选定改善案例，失败回合保留原样</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+**必须说清的边界**：
+
+- 样本极小（每方法 8 次、4 个独立噪声簇），`statistically_established_superiority` 字段明确为 **false**；**没有**推广为默认控制器，旧默认源码哈希未变。
+- 形状是**已研究过的** low_arch / opposed_wedges（物理宽 10 cm、侧偏 13.5 cm、厚 5 cm、高 4 cm），**不是未见形状测试，也不是 50 cm 宽梁的侧向绕行验证**。
+- 同种子下不同形状的结果相关，不能按 24 次当 24 个独立场景。
+- RGB 存档中有极少数像素 1 个灰度级的差异，严格的"全模态逐像素相等"检查**没有通过**；实际控制输入（深度、传感器、状态、指令）的前缀逐项一致。该规则控制器 `observe` 为 no-op、不读 RGB，**不得**用它声称视觉 JEPA 对照等价。
+- 这是**底层控制器的解析改进，不是 H-JEPA 的学习收益**。
+
+完整记录：[支撑参考修正与落地回稳_20261205.txt](output/bruce_hjepa_thesis_20261204/支撑参考修正与落地回稳_20261205.txt)、[当前工作总览](output/bruce_hjepa_thesis_20261204/当前工作总览_20261205.txt)。
+
+## 2. H-JEPA 世界模型：三层残差预测头
+
+代码改动：[h_jepa/models/jepa.py](h_jepa/models/jepa.py) 新增 `ResidualPredictor`（零初始化，初始等价于 persistence）；训练配置 [`bruce_hjepa_l3.yaml`](h_jepa/config/train/bruce_hjepa_l3.yaml)。
+
+两轮实验的规模（[第一轮](output/bruce_hjepa_20261204/current_status.json) / [第二轮](output/bruce_hjepa_paired_20261204/current_status.json)）：
+
+| 轮次 | 新增 episode | 合并后 | 划分 |
+|---|---|---|---|
+| 第一轮 | 8（6 成功 / 2 失败） | 13 episode / 4640 帧 | train 7 / val 4 / test 2，按整条独立 episode 划分 |
+| 第二轮（配对） | 16 条分支（5 成功 / 11 失败），来自 **4 个共同初始条件** | **29 轨迹 / 8980 帧 / 14 成功 / 15 失败** | train 15（7/8，4719 帧）/ val 8（4/4，2393 帧）/ test 6（3/3，1868 帧） |
+
+> 配对分支的 16 条只对应 **4 个独立起始条件**（每条件 4 个分支：正常净空 / 低净空 / 短落点 / 更高更远落点），不能按 16 个独立环境计成功率。前 2 秒观测、估计位置与电机指令逐元素相同（[`paired_prefix_audit.json`](output/bruce_hjepa_paired_20261204/paired_prefix_audit.json)）。
+
+两个模型各训练 40 epoch，4419 训练 clip / 2233 验证 clip，span 21 帧，三层时间尺度 0.02 / 0.04 / 0.08 s：
+
+| 指标（最终验证集） | absolute（1,479,907 参数） | residual（1,509,607 参数） |
+|---|---|---|
+| level1 真动作 MSE ÷ persistence | 3.146 → **0.656** | 1.000 → **0.134** |
+| level1 真动作 MSE ÷ **打乱动作** | 1.000 → **3.52** | 1.000 → **4.81** |
+| level2 真动作 MSE ÷ persistence | 106.00 → **0.248** | 1.000 → **0.054** |
+| level2 真动作 MSE ÷ **打乱动作** | 1.000 → **6.91** | 1.000 → **11.28** |
+| level3 真动作 MSE ÷ persistence | 66.10 → **0.184** | 1.000 → **0.063** |
+| level3 真动作 MSE ÷ **打乱动作** | 1.000 → **5.72** | 1.000 → **8.98** |
+
+**怎么读这张表**：`真动作 MSE ÷ 打乱动作` 初始为 **1.0**，意味着模型输出与"拿乱序动作去预测"完全等价——也就是完全没有学到动作条件；训练后 residual 达到 **4.8 / 11.3 / 9.0**，说明预测明显依赖真实动作序列。`÷ persistence` 从 >1 降到 <1，表示预测比"原样保持上一帧"更好。验证集选择（只用验证集预测，不用测试集观测或分数）选中 **residual**，其 rollout RMSE 为基座 x 8.4 mm、倾角 0.575°、足端 X 6.0–6.6 mm。
+
+完整记录：[`absolute_experiment/l3_seed42/training_summary.json`](output/bruce_hjepa_paired_20261204/absolute_experiment/l3_seed42/training_summary.json)、[`residual_experiment/l3_seed42/training_summary.json`](output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/training_summary.json)、[选型结果](output/bruce_hjepa_paired_20261204/model_selection.json)。
+
+![配对实验结果](output/bruce_hjepa_paired_20261204/results.png)
+
+## 3. 首次让世界模型在线选参数，并真正跑完物理闭环
+
+实验：[`output/bruce_hjepa_unseen_20261204/`](output/bruce_hjepa_unseen_20261204/)，冻结 checkpoint `residual_experiment/l3_seed42/last.pt`（sha256 `598f97be…`），**不训练**。
+
+流程：仿真时钟 2.98 s 读取当前 + 过去 9 帧 RGB 与因果状态估计 → 在线生成 3 个抬脚净空候选（1 mm / 2 cm / 4 cm）→ H-JEPA 对候选打分 → **选中候选实际下发执行**。障碍尺寸由外部给定，训练时只见过 4 cm 高的几何。
+
+| 条件 | 方法 | 结果 | 用时 | 峰值转速 |
+|---|---|---|---|---|
+| 4.5 cm × 6 cm，seed 9501 | fixed | ✅ 成功 | 8.80 s | 7.52 rad/s |
+| 4.5 cm × 6 cm，seed 9501 | **hjepa** | ✅ 成功 | 8.80 s | 8.94 rad/s |
+| 5.5 cm × 6 cm，seed 9502 | fixed | ❌ `actuator_guard` | 4.80 s | 10.803 rad/s |
+| 5.5 cm × 6 cm，seed 9502 | **hjepa** | ❌ `actuator_guard` | 4.80 s | 10.803 rad/s |
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="output/bruce_hjepa_unseen_20261204/h45_d60_s9501_hjepa/execution.mp4">
+          <img src="output/bruce_hjepa_unseen_20261204/comparison.png" width="330" alt="未见障碍 H-JEPA 在线选参数闭环"/>
+        </a>
+        <br/>
+        <b>4.5 cm 未见障碍 · H-JEPA 闭环</b><br/>
+        <sub>模型选参数 → 实际执行 → 越障成功</sub>
+      </td>
+      <td align="center">
+        <a href="output/bruce_hjepa_unseen_20261204/h45_d60_s9501_fixed/execution.mp4">
+          <img src="output/bruce_hjepa_unseen_20261204/online_forecast.png" width="330" alt="未见障碍 fixed 对照"/>
+        </a>
+        <br/>
+        <b>4.5 cm 未见障碍 · fixed 对照</b><br/>
+        <sub>固定 2 cm 净空 · 越障成功</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+**必须说清的两点**：
+
+1. 4.5 cm 上 fixed 与 hjepa **都成功**，两条轨迹哈希不同，说明模型选出的动作确实被执行了；但这**不能**证明 H-JEPA 比固定方案更好——每个条件只有一次尝试。
+2. 5.5 cm 上两者**都失败**，失败发生在双支撑回稳阶段，峰值转速 10.803 rad/s 触发 10 rad/s 保护；两条轨迹哈希**完全相同**，所以这只是**一个**独立失败样本，不能算成两次。
+
+完整记录：[`report.json`](output/bruce_hjepa_unseen_20261204/report.json)、[`本轮说明.txt`](output/bruce_hjepa_unseen_20261204/本轮说明.txt)、[接入说明](docs/BRUCE_HJEPA接入说明.txt)。
+
+## 4. 本轮数据集
+
+| 数据集 | 规模 | 说明 |
+|---|---|---|
+| [`unseen_physics_4.h5`](output/bruce_hjepa_unseen_20261204/dataset/unseen_physics_4.h5) | 57.7 MB | 未见障碍闭环回合，**已入库** |
+| `native_crossing_29.h5` | 379 MB | H-JEPA 训练主数据集，**超过 GitHub 单文件 100 MB 硬限制，未入库** |
+| `current_controller_box_60.h5` | 564 MB | 60 条 / 25 成功 35 失败 / 20546 帧，未入库 |
+| `evaluation_fresh_shapes_225.h5` | 2038 MB | 未入库 |
+| `evaluation_support_relative_handoff_confirmation_v1.h5` | 228 MB | 支撑脚/收尾三控制器对照 24 回合 / 8471 帧，未入库（[数据卡片](output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_handoff_confirmation_v1.json)） |
+| `attempts_visual_v1.h5` | — | 29 个 RGB episode / 6 成功 23 失败 / 3504 帧，未入库 |
+
+入库的 HDF5 已用本仓库 `HDF5Dataset` 实际读取验证（`pixels` / `action` / `proprio` 三键，action 300 维、proprio 32 维），见 [`hjepa_reader_check.json`](output/bruce_native_crossing_4h5d_20261128/hjepa_reader_check_full.json)。
+
+未入库的大文件可以由 `scripts/data/bruce/` 下的采集脚本重新生成；`.gitignore` 中列出了全部排除规则与原因。
+
+## 5. 诚实记录：负面结果与边界
+
+这一节和上面的成果同等重要。
+
+### 学习读出目前没有胜过基线
+
+最新一轮对照（8 个父条件，2026-12-05）：
+
+| 方法 | 成功 |
+|---|---|
+| 高度规则 | 2 / 8 |
+| H 短时 MPC | 2 / 8 |
+| H 长时 MPC | 2 / 8 |
+| flat 长时 MPC | 1 / 8 |
+| **深度几何自动选绕行（强基线，不用学习模型）** | **5 / 8**（低拱 3/4，楔形 2/4） |
+
+H 长时 76 次与 flat 长时 73 次全部实际使用了 0.96 s 预测，**没有**短时或无模型退回。**所有模型仍然一律选择绕行**，没有证明依场景切换策略的收益；H 长时相对高度规则、相对 H 短时都是各赢 1 输 1，**没有总体分层优势**。强几何基线的 5/8 明确**不计为 H-JEPA 收益**。
+
+诊断：8 条零偏置选中绕行轨迹的 0.96 s 右足前/后缘 X 平均逐轨迹 RMSE 约 **4 cm**，基座 X 约 **3.4 cm**，接触二值准确率约 **93.75%**。足端预测误差量级已接近 5 cm 厚障碍，不足以支撑可靠的落地风险排序——**短时抬脚可预测，不等于能预判完整回稳**。
+
+### 其他未解决问题
+
+- 整机质量 +5%、摩擦 0.7 的工况仍失败；不能声称质量鲁棒性。
+- 50 cm 宽**居中**梁的侧向绕行、8 cm 障碍仍未解决。
+- 长时读出曾产生**虚假误差**：原 0.96 s 线性探针外推出不可能的倾角，制造了"分层反而更差"的假象；已如实标注并保留原报告。
+- 累计 **957** 条去重源执行、475 成功 / 482 失败（截至 2026-12-05 20:53 的最新清单，[research_inventory.json](output/bruce_hjepa_thesis_20261204/research_inventory.json)）。失败样本全部保留；配对分支与重复执行**不是**同数量的独立场景。
+
+### 真机状态：完整越障仍是 0 次
+
+所有真机目录都写明 `hardware_crossing_completed: false` / `deployment_qualified: false`。已完成的是：
+
+- 11-28 三次**原生控制器小步前进**（抬脚 0.03 m、前向 0.08 m/s、2.5 s），双脚支撑返回被检出，10 个电机 OFF 核实为 `[0,128]`；
+- 11-27 板端 CPU 复算与仿真**逐项一致**（最大力矩误差 5.79e-5 N·m）、被动传感器链路 2000 周期通过。
+
+11-27 的 4 cm 真机尝试**未完成**：低姿态初始化在真机上站不住被中止。量化差异：机身高度差 **41.0 mm**、膝关节弯曲差 **26.97°**；并查出实机 0.0.5 与官方 0.0.7 运动学不一致（足端目标 z = −0.40 vs −0.44），官方明确 ≤ 0.0.5 需重标定（尤其电机 1 与 6）。详见 [`bruce_deploy_4cm_20261127/官方资料核对与本轮结论.txt`](output/bruce_deploy_4cm_20261127/官方资料核对与本轮结论.txt)。
+
+环境侧：GPU 驱动 580.178.04 与用户态库 580.196.07 不匹配，本轮通过工作目录下的私有计算库绕过，**系统驱动未改动**。
+
+## 6. 本轮新增内容与复现
+
+### 代码
+
+- **314 个新脚本**：`scripts/bruce_*.py`（研究管线、消融、评估、报告）与 `scripts/data/bruce/*.py`（原生越障全链路、DCM 落脚点、在线净空候选、IMU/惯性估计、深度障碍图、可观测性检查等）。
+- **模型改动**：[`h_jepa/models/jepa.py`](h_jepa/models/jepa.py) 新增残差预测头；[`h_jepa/hjepa_utils.py`](h_jepa/hjepa_utils.py) 配套改动；新增训练配置 [`h_jepa/config/train/bruce_hjepa_l3.yaml`](h_jepa/config/train/bruce_hjepa_l3.yaml)。
+- **3 篇说明文档**：[接入说明](docs/BRUCE_HJEPA接入说明.txt)、[配对改进说明](docs/BRUCE_HJEPA配对改进说明.txt)、[未见障碍首轮实测说明](docs/BRUCE_HJEPA未见障碍首轮实测说明.txt)。
+
+### 复现入口
+
+```bash
+# 越障控制与采集
+python3 scripts/data/bruce/run_model_crossing.py --help
+python3 scripts/data/bruce/crossing_cli.py --help
+
+# H-JEPA 训练 / 评估 / 在线闭环
+python3 scripts/bruce_hjepa.py --help
+python3 scripts/bruce_hjepa_unseen.py --help
+python3 scripts/bruce_hjepa_unseen_report.py --help
+python3 scripts/bruce_hjepa_paired_eval.py --help
+
+# 消融与诊断
+python3 scripts/bruce_effort_ablation.py --help
+python3 scripts/bruce_landing_choice_ablation.py --help
+python3 scripts/bruce_canonical_skill_ablation.py --help
+
+# 研究总状态
+python3 scripts/bruce_research_cli.py status
+
+# 支撑脚参考 / 落地回稳对照（第二批新噪声 46001..4）
+python3 scripts/bruce_support_handoff_confirmation.py --help
+python3 scripts/bruce_support_relative_report.py --stage handoff_confirmation
+python3 scripts/bruce_support_followup_delivery.py
+```
+
+### 仓库中未收录的内容
+
+本轮原始仿真产出共 108,014 个文件 / 24.1 GB，仓库只收录了代码、结论性 JSON、报告、图、关键录像与可读数据集。以下按类别排除（规则见 [`.gitignore`](.gitignore)）：每次运行保存的源码快照（74,769 份重复 `.py`，636 MB）、静态足底几何的重复副本（1,563 份完全相同的文件，约 1.2 GB）、超过 100 MB 的 HDF5 数据集（17.7 GB）、逐帧轨迹转储、编译/驱动二进制产物、日志与中间求解器 XML。上述内容均可由 `scripts/data/bruce/` 下的脚本重新生成。
+
