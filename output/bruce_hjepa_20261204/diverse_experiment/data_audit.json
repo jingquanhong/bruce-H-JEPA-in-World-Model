@@ -1,0 +1,75 @@
+{
+  "source": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_dataset/native_crossing_13.h5",
+  "source_sha256": "29ff84d1cd3ced93297e319c32687d9c33e09424b22416df7e95ae8493fb0d61",
+  "split_unit": "whole independent episode",
+  "physical_robot_data": false,
+  "hardware_qualified": false,
+  "test_set": "test",
+  "obstacle": {
+    "varies_by_episode": true
+  },
+  "distinct_obstacle_geometries": 6,
+  "ood_evidence": false,
+  "action_space": "task",
+  "splits": {
+    "train": {
+      "episodes": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": 2396,
+      "successes": 4,
+      "failures": 3,
+      "trajectory_hashes": [
+        "29c7c280eb4eb5a1d1f059dc1545b838a3f050313253b62535a11057aefe9232",
+        "5da8f06c56d71b1b5294ee99be881079e9c90c9fa9c6c5f0aa438969afd40a5a",
+        "17b4f7f3a2360f926dba5b3ac1cf138c1276319a82a8376cde740ca36914c2e4",
+        "40887d299150576a7e3a408df1c9607884cf6fc2509cc60e8e5e0b33fc06d5b1",
+        "b45bcab2f636687c3046d5a040bf7949b4d4b1785be60c4cb9499f71804b139c",
+        "9806df034391892f187b16062e38a4bd35fba5851de6207b755d2afc447aa565",
+        "3b0b33e6309df8bade57155a5c7fd12a28f0a32243b8f9ed6b7bfb5a4a259d96"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_train.h5",
+      "sha256": "749a23f421e3f5142b79f7833614558198ac89dccc944db055db201978ccf734"
+    },
+    "val": {
+      "episodes": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "frames": 1354,
+      "successes": 3,
+      "failures": 1,
+      "trajectory_hashes": [
+        "d35ac07a894fca869e0925a6eb68df7f6698da07e14999a997de7abd77d3e7b0",
+        "c660f9dbd36ea2b98f223955883af9160b0bc07b979cfe41454638c9290ff448",
+        "e14f19f2f5b10e667338264df10b4272b2396211fc7d62e51e280816910e52dc",
+        "b756ae99e1c3d6a8b139cc7a2d8e67a666c5d7b7257ce3cd2689ccdc0b76a9d5"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_val.h5",
+      "sha256": "00c2521726c62e84e7a37cd90be3860f81f42408c2d6ce78686a1e672bd16830"
+    },
+    "test": {
+      "episodes": [
+        11,
+        12
+      ],
+      "frames": 890,
+      "successes": 2,
+      "failures": 0,
+      "trajectory_hashes": [
+        "1e0c3744771d86a189753b9a5d421fd03ca8795d653755e1b0aa4f6e151771f6",
+        "3846ec7fcf44a71f5475c02e97596d44b584734445d8c29b9fb84345559c2e9b"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_test.h5",
+      "sha256": "55824b38bd51601791e438f4518ac02810b7f20bb96e3af20281e194680535aa"
+    }
+  }
+}

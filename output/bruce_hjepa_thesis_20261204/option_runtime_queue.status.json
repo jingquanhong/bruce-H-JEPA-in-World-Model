@@ -1,0 +1,59 @@
+{
+  "status": "finished",
+  "completed": [
+    {
+      "index": 0,
+      "name": "adaptive_monitor",
+      "started_unix": 1796380429.2669137,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor_protocol.json"
+      ],
+      "finished_unix": 1796380549.400388,
+      "returncode": 0
+    },
+    {
+      "index": 1,
+      "name": "adaptive_monitor_statistics",
+      "started_unix": 1796380549.4003947,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor"
+      ],
+      "finished_unix": 1796380549.9166932,
+      "returncode": 0
+    },
+    {
+      "index": 2,
+      "name": "fast_proposal",
+      "started_unix": 1796380549.9166987,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal_protocol.json"
+      ],
+      "finished_unix": 1796380674.4564724,
+      "returncode": 0
+    },
+    {
+      "index": 3,
+      "name": "fast_proposal_statistics",
+      "started_unix": 1796380674.456477,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal"
+      ],
+      "finished_unix": 1796380674.877355,
+      "returncode": 0
+    }
+  ]
+}

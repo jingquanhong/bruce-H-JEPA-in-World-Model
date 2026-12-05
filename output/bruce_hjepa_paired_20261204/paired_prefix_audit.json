@@ -1,0 +1,126 @@
+[
+  {
+    "group": "group0_h3_seed9401",
+    "common_prefix_s": 2.0,
+    "max_absolute_differences": {
+      "proprio": 0.0,
+      "observed_base_position": 0.0,
+      "motor_command": 0.0
+    },
+    "cases": [
+      {
+        "variant": "reference",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "low_clearance",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "short_landing",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "higher_longer",
+        "success": true,
+        "outcome": "crossing_success"
+      }
+    ]
+  },
+  {
+    "group": "group1_h4_seed9402",
+    "common_prefix_s": 2.0,
+    "max_absolute_differences": {
+      "proprio": 0.0,
+      "observed_base_position": 0.0,
+      "motor_command": 0.0
+    },
+    "cases": [
+      {
+        "variant": "reference",
+        "success": true,
+        "outcome": "crossing_success"
+      },
+      {
+        "variant": "low_clearance",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "short_landing",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "higher_longer",
+        "success": true,
+        "outcome": "crossing_success"
+      }
+    ]
+  },
+  {
+    "group": "group2_h4_seed9403",
+    "common_prefix_s": 2.0,
+    "max_absolute_differences": {
+      "proprio": 0.0,
+      "observed_base_position": 0.0,
+      "motor_command": 0.0
+    },
+    "cases": [
+      {
+        "variant": "reference",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "low_clearance",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "short_landing",
+        "success": false,
+        "outcome": "physical_termination"
+      },
+      {
+        "variant": "higher_longer",
+        "success": true,
+        "outcome": "crossing_success"
+      }
+    ]
+  },
+  {
+    "group": "group3_h5_seed9404",
+    "common_prefix_s": 2.0,
+    "max_absolute_differences": {
+      "proprio": 0.0,
+      "observed_base_position": 0.0,
+      "motor_command": 0.0
+    },
+    "cases": [
+      {
+        "variant": "reference",
+        "success": true,
+        "outcome": "crossing_success"
+      },
+      {
+        "variant": "low_clearance",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "short_landing",
+        "success": false,
+        "outcome": "actuator_guard"
+      },
+      {
+        "variant": "higher_longer",
+        "success": false,
+        "outcome": "actuator_guard"
+      }
+    ]
+  }
+]

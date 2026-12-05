@@ -1,0 +1,9 @@
+# HDF5Dataset 构造参数；模型 action_dim=300，proprio_dim=32。
+# 这是仿真数据，图像为外部仿真相机视角。
+name: 传感器闭环越障_成功失败_500Hz
+cache_dir: /home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128
+keys_to_load: [pixels, action, proprio]
+keys_to_cache: [action]
+level1: {frameskip: 1, num_steps: 4}
+level2: {frameskip: 2, num_steps: 4, window_size: 1}
+level3: {frameskip: 2, num_steps: 4, window_size: 1}

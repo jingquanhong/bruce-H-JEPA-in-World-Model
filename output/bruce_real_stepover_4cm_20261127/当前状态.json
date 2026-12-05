@@ -1,0 +1,43 @@
+{
+  "更新时间": "2026-11-27T02:19:16.506081+08:00",
+  "请求": "实机执行一次4cm高障碍对应动作，无需前方有实体障碍，结束后保持平衡",
+  "远程SSH已连接": true,
+  "4cm仿真完整越障并站稳1秒": true,
+  "真机越障动作已执行": false,
+  "任务全部完成": false,
+  "实机动作执行器接入已实现": false,
+  "当前硬件状态": "十个电机已逐个确认关闭0，状态128；没有运行中的控制程序",
+  "最终关断证据": "final_motor_off_retry.json",
+  "原IMU直行版本": "文件校验通过；原Python numpy1.23.5/numba0.56.4保持不变；新依赖安装于独立venv",
+  "坐标转换": "URDF与实机DH髋关节为非线性Euler转换；不能仅按列交换。68姿态原生IK对比最大误差5.35124e-6 rad，虚功与Jacobian测试通过",
+  "Khadas并发负载下周期测试": {
+    "hardware_io": false,
+    "hostname": "Khadas",
+    "samples": 672,
+    "includes": "native encoder conversion + state assembly + WBC + nonlinear motor limits + live shared-memory reads (timing only)",
+    "feedback_used_for_controller": "recorded simulation inputs; no live torque commands",
+    "concurrent_stack_verified_externally": false,
+    "excludes": "actuator command write and motor closed-loop behavior",
+    "target_cycle_ms": 5.0,
+    "median_ms": 3.9674879999438417,
+    "p95_ms": 4.827440700000806,
+    "p99_ms": 5.33193017055964,
+    "maximum_ms": 5.660588999489846,
+    "missed_5ms": 23,
+    "missed_10ms": 0,
+    "hardware_qualified": false
+  },
+  "未完成原因": [
+    "实时状态估计接入、关节/力矩转换、驱动写出及故障停止尚未连成并验证为一个实机运动程序",
+    "并发传感器/估计器/驱动负载及真实共享内存读取时672周期中23次超过5ms，最长5.66ms；尚不含电机闭环与命令写出",
+    "当前没有经过实机验证的单次执行及动作后保持平衡入口"
+  ],
+  "不允许混淆": [
+    "候选包回放使用的是仿真记录输入，不是实时控制真实机器人",
+    "并发读测试只用于测时，没有向电机播放仿真力矩",
+    "本轮仅做传感器被动检查、原被动控制栈检查及关断清理；没有执行初始化站姿或越障"
+  ],
+  "独立复核命令": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 7 /home/khadas/BRUCE/stepover-4cm-20261127/venv/bin/python /home/khadas/BRUCE/stepover-4cm-20261127/cpu_candidate_v3/check_crossing_cpu_bundle.py",
+  "独立复核命令作用": "无电机I/O，只回放已录制仿真输入，不能当作实机动作命令",
+  "待完成": "实时控制与安全监督接入、被动输出对照、支架下分阶段执行及保持平衡验证"
+}

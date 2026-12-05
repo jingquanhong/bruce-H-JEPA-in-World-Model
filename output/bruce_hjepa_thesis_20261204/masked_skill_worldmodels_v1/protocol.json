@@ -1,0 +1,30 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_masked_skill_training.py": "7557895cee3a71251c4a0b96957ea22439100eb2c73065f60fb103f48c105721",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/masked_decision_windows.py": "39ce17ed7c0011705043fecea09922c262d83a85dc6d0d47c6e3c2857d79d096",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/skill_block_predictor.py": "3b3ef3ee8c60593375a5c4f6da0d7ff873e5b47f60efed9e55b4100950fb73fb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/skill_macro_actions.py": "aa81465277d11a36b398773f6c840afc6595893951b83c980b000a3a28e4d6ea",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/hierarchy/l3_seed42/last.pt": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/flat/l1_seed42/last.pt": "a62b837c185aecbb31a7aca717bba7c9345900a31e45a6d2445fc4a2f554ef63"
+  },
+  "epochs": 40,
+  "seed": 42,
+  "batch_size": 64,
+  "sampling": "20decision-centered histories per original episode; no use of outcomes; exact operationaldecision included",
+  "censoring": "No raw/prepared sequence padding; absent future target slots have explicit zero loss,never encoder inputs",
+  "loss_weighting": "Each history equal,available future normalized per history",
+  "parent_encoders_frozen": true,
+  "block_heads_reinitialized": true,
+  "JEPA_latent_future_targets": true,
+  "known_future_macro_only": true,
+  "train156_val58_unchanged": true,
+  "validation_gate": {
+    "max_foot_RMSE_first096_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "no_physical_trials_unless_gate_passes": true,
+  "default_promoted": false,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false
+}

@@ -1,0 +1,94 @@
+{
+  "models": {
+    "hierarchical": {
+      "0.24": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.022982550785984664,
+          "tilt_deg": 0.947751255486544,
+          "right_rear_x_m": 0.021645800779974442,
+          "left_rear_x_m": 0.01826540429674417,
+          "right_front_x_m": 0.021495308216812975,
+          "left_front_x_m": 0.018212674216799334,
+          "right_bottom_z_m": 0.004737001563800216,
+          "left_bottom_z_m": 0.010716129863945269
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      },
+      "0.48": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.02301174749666192,
+          "tilt_deg": 0.9767988830668851,
+          "right_rear_x_m": 0.023162455184087938,
+          "left_rear_x_m": 0.017608489833604357,
+          "right_front_x_m": 0.023053134299322712,
+          "left_front_x_m": 0.017513169359314178,
+          "right_bottom_z_m": 0.0052378751714934006,
+          "left_bottom_z_m": 0.010800337914148837
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      },
+      "0.96": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.0234105273442768,
+          "tilt_deg": 1.0071188490838794,
+          "right_rear_x_m": 0.02486829524057628,
+          "left_rear_x_m": 0.02020586992816056,
+          "right_front_x_m": 0.024773209320955263,
+          "left_front_x_m": 0.019991556730465057,
+          "right_bottom_z_m": 0.006317313071638866,
+          "left_bottom_z_m": 0.011409607416208525
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      }
+    },
+    "flat": {
+      "0.24": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.0040329371340665715,
+          "tilt_deg": 0.48457930083582046,
+          "right_rear_x_m": 0.00430485067755473,
+          "left_rear_x_m": 0.0062033204967899555,
+          "right_front_x_m": 0.0043936490488593535,
+          "left_front_x_m": 0.006009855018391363,
+          "right_bottom_z_m": 0.00252112883792738,
+          "left_bottom_z_m": 0.004081736475272536
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      },
+      "0.48": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.005023405121240049,
+          "tilt_deg": 0.5287039354471889,
+          "right_rear_x_m": 0.004979210748457723,
+          "left_rear_x_m": 0.007287834918047036,
+          "right_front_x_m": 0.0050936604248934415,
+          "left_front_x_m": 0.0071386255357867535,
+          "right_bottom_z_m": 0.0025660167457409984,
+          "left_bottom_z_m": 0.005069392469619634
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      },
+      "0.96": {
+        "equal_episode_rmse": {
+          "base_x_m": 0.006436984149121939,
+          "tilt_deg": 1.2397706826864894,
+          "right_rear_x_m": 0.006561636646334931,
+          "left_rear_x_m": 0.012364267926605912,
+          "right_front_x_m": 0.00687060089564629,
+          "left_front_x_m": 0.011681679937868434,
+          "right_bottom_z_m": 0.004391741406571083,
+          "left_bottom_z_m": 0.008193996510161998
+        },
+        "evaluated_episodes": 7,
+        "windows": 110
+      }
+    }
+  },
+  "matched_training": "same original 29 episode data, 40 epochs, seed42, same 0.96s maximum physical training horizon",
+  "caution": "One training seed for the long-horizon comparison; short-horizon multi-seed result is reported separately"
+}

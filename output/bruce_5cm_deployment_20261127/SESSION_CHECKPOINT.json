@@ -1,0 +1,66 @@
+{
+  "scope": "Authorized protected real trial",
+  "best_policy": "RPC Khadas CPU, adaptive_static_load=false, predictive_speed_limit9, first_capture_bias.015, second_swing.4, settle_forward_bias.03, COMheight.33, native initial pose +4s preparation; candidate release tightens preparation tolerance to.006",
+  "nominal_CPU_results": "khadas_closed_loop_nominal:8/8 success",
+  "conditions_results": "khadas_closed_loop_conditions:8/14; mass0.9,1.06 and response1-10ms pass incl14.8V; mass1.15 or20msfail",
+  "experimental_load": "Unqualified; adaptive_load_search_v2. Do not enable in deployment.",
+  "remaining": [
+    "Protected 3cm native in-place height test",
+    "Native full5cm trajectory dynamic qualification and deployment"
+  ],
+  "physical_board": "Operator confirmed support fully bearing weight and no collision/damage. No active controller; physical torque-enable0/128 all10.",
+  "remote_rpc_argv": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/khadas_controller_rpc_argv.json",
+  "prototype": "portable_5cm_candidate_v2 is stale: profile predictive_speed_limit0; DO NOT enable it. Rebuild release.",
+  "ssh_socket": "/home/user/.ssh/bruce-deploy-20261127.sock",
+  "selected_candidate": "fixed controller_mass_scale4.53031/4.264916; no adaptive load; mass+6.22% assumption, not measured",
+  "mass_matched_validation": "native_mass_validation3/3: plant mass scales1,1.062227,1.10",
+  "new_validation": "final_visual_validation in progress; six fresh nominal seeds then noise1/heavy1.15/response20, actual CPU closed-loop physics RGB",
+  "release_bundle": "onboard_release_5cm locally and same-name board root; gatefalse; exact board full replay1820samples errors0; CPU6 p952.91ms not a live I/O timing qualification",
+  "final_visual_suite": "11 episodes9success2failure4690RGBframes; nominal6/6; .65friction and14.8V pass, heavy1.15/response20fail",
+  "hjepa": "Real3levelencode oncore9passed; final11loader4558clips/22boundaryclips pass",
+  "standalone_local_replay": "strict_success, no robot connection, local_standalone_replay/result.json",
+  "blocking_implementation_issue": "Grounded posture sag and unexplained122.8ms motor exchange gap; no crossing attempted",
+  "status": "Native balance successful; protected new-core handover actually actuated7s but caused shaking, never entered swing. All10 motorsOFF128 verified. Entry disabled.",
+  "live_pipeline": "Revised scheduling PASS30sec p954.178ms; camera-ready full saved crossing replay; ten motorsOFF on completion",
+  "release_gate": "5cm gatefalse; do notstart prototype",
+  "outputs": [
+    "final_report.json",
+    "交付说明.txt",
+    "crossing_attempts_5cm.h5",
+    "frozen_replay_5cm",
+    "onboard_release_5cm"
+  ],
+  "current_supervisor_pid": null,
+  "current_session": null,
+  "next_action": "Offline diagnosis using actual7s logs; export saved simulation motor request table. Do not re-enable hardware entry or present experiment as crossing success.",
+  "saved_standing_runtime": "/dev/shm/bruce-step-7737",
+  "file_copy_sessions": [
+    52992,
+    52998
+  ],
+  "real_single_foot_lift": {
+    "operator_confirmed": true,
+    "seconds": 1.2,
+    "height_reference_m": 0.015,
+    "forward_velocity_m_s": 0,
+    "both_legs_tested": false,
+    "five_cm_crossing": false
+  },
+  "latest_real_test": "output/bruce_5cm_deployment_20261127/native_highstep_trial/test_result.json",
+  "native_dynamic_sim": "Native backend crosses incorrectly and exceeds actuator speed in private sim. Portable core actual-pose empty-floor runs also lose landing balance; this is user-authorized protected experiment, not certified deployment.",
+  "latest_forward_attempts": [
+    {
+      "pid": 8132,
+      "result": "initialization tracking >.25rad left knee/ankle; physicalOFF verified",
+      "crossing_requested": false
+    },
+    {
+      "pid": 8425,
+      "result": "native standing succeeded, handover4.87ms >4.5ms withheld; old failure path closed motors; physicalOFF verified",
+      "crossing_requested": false
+    }
+  ],
+  "latest_forward_result": "output/bruce_5cm_deployment_20261127/forward_no_obstacle_trial/real_trial_review.json",
+  "latest_real_crossing_success": false,
+  "trial_entry_allowed": false
+}

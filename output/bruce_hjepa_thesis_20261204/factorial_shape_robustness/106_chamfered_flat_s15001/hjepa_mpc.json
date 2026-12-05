@@ -1,0 +1,3514 @@
+{
+  "decisions": [
+    {
+      "clock_s": 2.899999999999902,
+      "plan_clock_s": 0.9000000000000007,
+      "phase": "crossing",
+      "selected_index": 3,
+      "parameters": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "clearance": 0.001,
+          "bias": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "clearance": 0.04,
+          "bias": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        27.690142674456663,
+        27.71711372457805,
+        27.404463436838412,
+        26.483875204688207
+      ],
+      "permitted": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 2.800396203994751,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        },
+        {
+          "predicted_peak_motor_speed_rad_s": 1.8967907428741455,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        },
+        {
+          "predicted_peak_motor_speed_rad_s": 3.6431472301483154,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        },
+        {
+          "predicted_peak_motor_speed_rad_s": 3.0998477935791016,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": false,
+      "selected_option_success_score": [
+        0.37549106241524116,
+        0.31206069093161765,
+        0.4551640076194955,
+        0.5604241766516151
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.21119687901227735
+    },
+    {
+      "clock_s": 2.9799999999998934,
+      "plan_clock_s": 0.9800000000000008,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        18.022500728841997
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.224793200679027,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9018968220718363
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03473258300800808
+    },
+    {
+      "clock_s": 3.0599999999998846,
+      "plan_clock_s": 1.05800001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        12.484858958767434
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.243564847365785,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9594243169091218
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03347504499834031
+    },
+    {
+      "clock_s": 3.139999999999876,
+      "plan_clock_s": 1.13800001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        12.014247237394889
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.304438748445473,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9892913604502953
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03362802497576922
+    },
+    {
+      "clock_s": 3.219999999999867,
+      "plan_clock_s": 1.2180000100000001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        12.414341402074141
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.293496351140266,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9995659288920432
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03354179800953716
+    },
+    {
+      "clock_s": 3.299999999999858,
+      "plan_clock_s": 1.2980000100000002,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        11.269630687178926
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.05262565612793,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9999668130123294
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03379571801633574
+    },
+    {
+      "clock_s": 3.3799999999998493,
+      "plan_clock_s": 1.3780000100000003,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        11.38368889156394
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 3.997106194496155,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9999718175460524
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032998855982441455
+    },
+    {
+      "clock_s": 3.4599999999998405,
+      "plan_clock_s": 1.4580000100000003,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        10.17971855552435
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 5.43566370010376,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9996292686891339
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032891298993490636
+    },
+    {
+      "clock_s": 3.5399999999998317,
+      "plan_clock_s": 1.54000001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.354581085964323
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 5.4893493042432535,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9996243198847242
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033352730999467894
+    },
+    {
+      "clock_s": 3.619999999999823,
+      "plan_clock_s": 1.62000001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        3.14568704430108
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 5.691824436187744,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.996463930479994
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03405399699113332
+    },
+    {
+      "clock_s": 3.699999999999814,
+      "plan_clock_s": 1.7000000100000001,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        2.2384084825434165
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 5.695142008299328,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9323866056458577
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03397505101747811
+    },
+    {
+      "clock_s": 3.7799999999998053,
+      "plan_clock_s": 1.7800000100000002,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        1.7059965900730203
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 4.394232835488946,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.9382839526305375
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03405445002135821
+    },
+    {
+      "clock_s": 3.8599999999997965,
+      "plan_clock_s": 1.8600000100000003,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.111150252207692
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 3.3414828777313232,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.09807921898671465
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033412761986255646
+    },
+    {
+      "clock_s": 3.9399999999997877,
+      "plan_clock_s": 1.9400000100000003,
+      "phase": "crossing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        2.8234877608231734
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 3.197135115064021,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.5223646159567032
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03326635400298983
+    },
+    {
+      "clock_s": 4.019999999999779,
+      "plan_clock_s": 2.0220000099999975,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.502530554041317
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 1.4691849946975708,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.08362760362922135
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033008001977577806
+    },
+    {
+      "clock_s": 4.0999999999997705,
+      "plan_clock_s": 2.1020000099999887,
+      "phase": "landing",
+      "selected_index": null,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        1000000.3176248074
+      ],
+      "permitted": [
+        false
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.7760796546936035,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.06228680018219245
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03199225798016414
+    },
+    {
+      "clock_s": 4.179999999999762,
+      "plan_clock_s": 2.18200000999998,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.039561763971657
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.5307219998442502,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.14074030730732082
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032288100017467514
+    },
+    {
+      "clock_s": 4.259999999999753,
+      "plan_clock_s": 2.262000009999971,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.024739114587497
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.588245474886135,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.1374081987847901
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032028960005845875
+    },
+    {
+      "clock_s": 4.339999999999744,
+      "plan_clock_s": 2.3420000099999623,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.76864780821339
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.7613190985485969,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.17613287482324105
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031913975020870566
+    },
+    {
+      "clock_s": 4.419999999999735,
+      "plan_clock_s": 2.4220000099999535,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.061351755337859
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.3813892602920532,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.09394710535517439
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031631263991585
+    },
+    {
+      "clock_s": 4.499999999999726,
+      "plan_clock_s": 2.5020000099999447,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.019312123229813
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.3132060170173645,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.09603621020501622
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031675820995587856
+    },
+    {
+      "clock_s": 4.579999999999718,
+      "plan_clock_s": 2.582000009999936,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.06584071239245
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.24909986555576324,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0878784527782858
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03151161500136368
+    },
+    {
+      "clock_s": 4.659999999999709,
+      "plan_clock_s": 2.662000009999927,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.110532219132195
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.21599451452493668,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0789235717930327
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031964098976459354
+    },
+    {
+      "clock_s": 4.7399999999997,
+      "plan_clock_s": 2.742000009999918,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.1645148203074465
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.18189236894249916,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0676199298851286
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03189699799986556
+    },
+    {
+      "clock_s": 4.819999999999691,
+      "plan_clock_s": 2.8220000099999094,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.208433363192916
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.166044183075428,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.05823133991524273
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032105752994539216
+    },
+    {
+      "clock_s": 4.899999999999682,
+      "plan_clock_s": 2.9020000099999006,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.2448079526488804
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14956462383270264,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.04935041261242439
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03196638298686594
+    },
+    {
+      "clock_s": 4.979999999999674,
+      "plan_clock_s": 2.982000009999892,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.269468981819835
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.13823329284787178,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.04251954331050575
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03157737001311034
+    },
+    {
+      "clock_s": 5.059999999999665,
+      "plan_clock_s": 3.062000009999883,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.2788443221648285
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.15443014726042747,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.03882856665303815
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03234933799831197
+    },
+    {
+      "clock_s": 5.139999999999656,
+      "plan_clock_s": 3.142000009999874,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.268300337558255
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.1818431317806244,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.038663483815339
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031992604985134676
+    },
+    {
+      "clock_s": 5.219999999999647,
+      "plan_clock_s": 3.2220000099998654,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.2120493667907715
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.20996607467532158,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.04740893302932985
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03312229801667854
+    },
+    {
+      "clock_s": 5.299999999999638,
+      "plan_clock_s": 3.3020000099998565,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.098136827612401
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.22146791778504848,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0673685296844481
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03217940701870248
+    },
+    {
+      "clock_s": 5.3799999999996295,
+      "plan_clock_s": 3.3820000099998477,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.941568653293678
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.23029324784874916,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0948448834551913
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031966645998181775
+    },
+    {
+      "clock_s": 5.459999999999621,
+      "plan_clock_s": 3.462000009999839,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.743461586039863
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.23489615693688393,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.13008142123587885
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032877168006962165
+    },
+    {
+      "clock_s": 5.539999999999612,
+      "plan_clock_s": 3.54200000999983,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.56320315350108
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.2557677017144784,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.1621729900459197
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03440493799280375
+    },
+    {
+      "clock_s": 5.619999999999603,
+      "plan_clock_s": 3.6220000099998213,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.396354863531712
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.272441486293441,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.1919292118177169
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032767368014901876
+    },
+    {
+      "clock_s": 5.699999999999594,
+      "plan_clock_s": 3.7020000099998125,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.269078273727816
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.26806605090261126,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.21326555191887975
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03324669200810604
+    },
+    {
+      "clock_s": 5.7799999999995855,
+      "plan_clock_s": 3.7820000099998037,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.2316133463776735
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.26315281016946956,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.2170758193354482
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03191297399462201
+    },
+    {
+      "clock_s": 5.859999999999577,
+      "plan_clock_s": 3.862000009999795,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.2870589334428795
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.24469098585866106,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.2036522681283854
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03209236898692325
+    },
+    {
+      "clock_s": 5.939999999999568,
+      "plan_clock_s": 3.942000009999786,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.355261817058874
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.2141257972270459,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.18954241323352794
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03193451600964181
+    },
+    {
+      "clock_s": 6.019999999999559,
+      "plan_clock_s": 4.022000009999777,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.511112759180262
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.18578206435312222,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.15800254758225973
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031739014986669645
+    },
+    {
+      "clock_s": 6.09999999999955,
+      "plan_clock_s": 4.102000009999768,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.653477975085104
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.15188859107757627,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.12972114441698307
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032082535995868966
+    },
+    {
+      "clock_s": 6.179999999999541,
+      "plan_clock_s": 4.18200000999976,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.755960760288426
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14706013544004648,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.10888649558191721
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03257209400180727
+    },
+    {
+      "clock_s": 6.259999999999533,
+      "plan_clock_s": 4.262000009999751,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.846207129229331
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14778659123942509,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.090883765850122
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03206815599696711
+    },
+    {
+      "clock_s": 6.339999999999524,
+      "plan_clock_s": 4.342000009999742,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.906864310680529
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.1499982895739366,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0786161085459191
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031456513999728486
+    },
+    {
+      "clock_s": 6.419999999999515,
+      "plan_clock_s": 4.422000009999733,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.958669567046233
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14669795570697738,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.0684870402266249
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031796433991985396
+    },
+    {
+      "clock_s": 6.499999999999506,
+      "plan_clock_s": 4.502000009999724,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        4.993320225384241
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14656288212600654,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.06160024709623942
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032340448000468314
+    },
+    {
+      "clock_s": 6.579999999999497,
+      "plan_clock_s": 4.582000009999716,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.0216981413470805
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14252237259408423,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.05601942150529022
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.032182641007239
+    },
+    {
+      "clock_s": 6.6599999999994886,
+      "plan_clock_s": 4.662000009999707,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.047106305714706
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.13684894843229845,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.05110535172372867
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.031958653999026865
+    },
+    {
+      "clock_s": 6.73999999999948,
+      "plan_clock_s": 4.742000009999698,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.063249544964373
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14112502859195988,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.048237141542655286
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03198070600046776
+    },
+    {
+      "clock_s": 6.819999999999471,
+      "plan_clock_s": 4.822000009999689,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.078826754936882
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14016347751021385,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.045152835338203474
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033631664991844445
+    },
+    {
+      "clock_s": 6.899999999999462,
+      "plan_clock_s": 4.90200000999968,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.089126545046147
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.14697572961449623,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.04313023769396015
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033251816988922656
+    },
+    {
+      "clock_s": 6.979999999999453,
+      "plan_clock_s": 4.9820000099996715,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.096205525326089
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.1523357704281807,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.041589720502027756
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033887061988934875
+    },
+    {
+      "clock_s": 7.0599999999994445,
+      "plan_clock_s": 5.062000009999663,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.102076536541265
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.15791209042072296,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.040683681045953046
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.033146022993605584
+    },
+    {
+      "clock_s": 7.139999999999436,
+      "plan_clock_s": 5.142000009999654,
+      "phase": "landing",
+      "selected_index": 0,
+      "parameters": [
+        {
+          "clearance": null,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "scores": [
+        5.1024522268773405
+      ],
+      "permitted": [
+        true
+      ],
+      "motor_risk": [
+        {
+          "predicted_peak_motor_speed_rad_s": 0.15749305486679077,
+          "predicted_angle_violation_rad": 0.0,
+          "torque_verified": false,
+          "thermal_load_verified": false
+        }
+      ],
+      "hierarchy": {
+        "levels_used": [
+          1
+        ],
+        "subgoals": []
+      },
+      "inverse_dynamics_screen": {},
+      "geometry_penetration_m": [
+        0.0
+      ],
+      "horizon_s": 0.24,
+      "requested_horizon_s": 0.24,
+      "coarse_rejection": null,
+      "fine_risk_horizon_s": 0.24,
+      "execute_s": 0.08,
+      "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7",
+      "proposal": null,
+      "state_feedback_levels": [
+        1
+      ],
+      "predicted_horizons_s": {
+        "1": 0.24
+      },
+      "repeated_fine_rollout_removed": true,
+      "execution_mode": "option",
+      "monitoring_only": true,
+      "selected_option_success_score": [
+        0.040580642975841234
+      ],
+      "future_observations_used": false,
+      "recorded_future_commands_used": false,
+      "task_generation": "predicted-state feedback with predicted contact/DCM gating",
+      "obstacle_geometry_source": "depth",
+      "hardware_actuated": false,
+      "inference_wall_s": 0.03244103898759931
+    }
+  ],
+  "predictive_feedback": true,
+  "post_landing_planning": true,
+  "checkpoint_sha256": "2dfe75c96d5114570bc525a5f5cabc931b019f56465e6dd820e88a86bb82beb7"
+}

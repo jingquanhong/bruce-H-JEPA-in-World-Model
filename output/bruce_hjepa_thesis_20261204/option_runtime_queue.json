@@ -1,0 +1,53 @@
+{
+  "cwd": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main",
+  "steps": [
+    {
+      "name": "adaptive_monitor",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor_protocol.json"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor.log",
+      "environment": {
+        "BRUCE_MUJOCO_CONTACT_TIME": ".01"
+      }
+    },
+    {
+      "name": "adaptive_monitor_statistics",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor_statistics.log"
+    },
+    {
+      "name": "fast_proposal",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal_protocol.json"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal.log",
+      "environment": {
+        "BRUCE_MUJOCO_CONTACT_TIME": ".01"
+      }
+    },
+    {
+      "name": "fast_proposal_statistics",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal_statistics.log"
+    }
+  ]
+}

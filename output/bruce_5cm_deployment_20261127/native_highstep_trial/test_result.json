@@ -1,0 +1,140 @@
+{
+  "test": "native_in_place_lift_3cm",
+  "operator_confirmed_left_right_lift_and_landing_normal": true,
+  "reference_height_m": 0.03,
+  "forward_velocity_m_s": 0.0,
+  "duration_s": 2.5,
+  "contact_checkpoint": {
+    "result": "PASS_SHORT_SUPPORTED_STEP_TEST",
+    "step_contact_patterns": {
+      "0": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "1": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "returned_to_balance": true,
+  "physical_off": {
+    "registers": [
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ]
+    ],
+    "all_off": true
+  },
+  "real_5cm_obstacle_crossing": false,
+  "hjepa_note": "This is diagnostic proprioception/contact telemetry, no synchronized RGB. Do not label it as a successful crossing episode or a complete H-JEPA multimodal episode.",
+  "motion_samples": 88,
+  "peak_recorded_fused_tilt_deg": 8.57690716873051
+}

@@ -1,0 +1,313 @@
+{
+  "stage": "paired_development",
+  "role": "paired rerun development on already-inspected shapes/seeds; old archived depth estimates not identical in first followup",
+  "trials": 8,
+  "successes": 5,
+  "pairs": 4,
+  "paired_wins": 1,
+  "paired_losses": 0,
+  "baseline_successes": 2,
+  "candidate_successes": 3,
+  "families": {
+    "low_arch": {
+      "trials": 4,
+      "successes": 2
+    },
+    "opposed_wedges": {
+      "trials": 4,
+      "successes": 3
+    }
+  },
+  "source_integrity": true,
+  "root_actuation": false,
+  "learned_model_used": false,
+  "whole_project_complete": false,
+  "default_promoted": false,
+  "results": [
+    {
+      "id": "low_arch_narrow_s43001_baseline",
+      "condition": "low_arch_s43001",
+      "family": "low_arch",
+      "seed": 43001,
+      "method": "baseline",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline_arguments.json",
+      "baseline": null,
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.399999999999407,
+      "tilt": 7.542343988305382,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.255842685699463,
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline/execution.mp4",
+      "collision": false
+    },
+    {
+      "id": "low_arch_narrow_s43001_support_relative",
+      "condition": "low_arch_s43001",
+      "family": "low_arch",
+      "seed": 43001,
+      "method": "support_relative",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_support_relative",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_support_relative_arguments.json",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline",
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.119999999999438,
+      "tilt": 7.775424812400398,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.206670761108398,
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_support_relative/execution.mp4",
+      "collision": false,
+      "baseline_success": true,
+      "baseline_outcome": "crossing_success",
+      "prefix": {
+        "until_s": 3.5,
+        "checks": {
+          "state": true,
+          "sensor_packets": true,
+          "controller_proprio": true,
+          "truth_robot_state": true,
+          "tasks": true,
+          "motor_request": true,
+          "pre_action_RGB": false,
+          "decision_depth": true,
+          "decision_intrinsics": true,
+          "decision_world_from_cv": true
+        },
+        "all_equal": false,
+        "causal_control_prefix_equal": true,
+        "RGB_used_by_controller": false,
+        "unused_RGB_absolute_error": {
+          "maximum": 1,
+          "mean": 1.024963556851312e-06
+        },
+        "first_motor_command_difference_s": 3.5079999999998353
+      }
+    },
+    {
+      "id": "low_arch_narrow_s43002_baseline",
+      "condition": "low_arch_s43002",
+      "family": "low_arch",
+      "seed": 43002,
+      "method": "baseline",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_baseline",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_baseline_arguments.json",
+      "baseline": null,
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 5.019999999999669,
+      "tilt": 15.78010018309085,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.495321273803711,
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_baseline/execution.mp4",
+      "collision": false
+    },
+    {
+      "id": "low_arch_narrow_s43002_support_relative",
+      "condition": "low_arch_s43002",
+      "family": "low_arch",
+      "seed": 43002,
+      "method": "support_relative",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_support_relative",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_support_relative_arguments.json",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_baseline",
+      "success": false,
+      "outcome": "physical_termination",
+      "time_s": 5.139999999999656,
+      "tilt": 12.462316597992755,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 5.975484848022461,
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43002_support_relative/execution.mp4",
+      "collision": false,
+      "baseline_success": false,
+      "baseline_outcome": "tilt_over15",
+      "prefix": {
+        "until_s": 3.5,
+        "checks": {
+          "state": true,
+          "sensor_packets": true,
+          "controller_proprio": true,
+          "truth_robot_state": true,
+          "tasks": true,
+          "motor_request": true,
+          "pre_action_RGB": false,
+          "decision_depth": true,
+          "decision_intrinsics": true,
+          "decision_world_from_cv": true
+        },
+        "all_equal": false,
+        "causal_control_prefix_equal": true,
+        "RGB_used_by_controller": false,
+        "unused_RGB_absolute_error": {
+          "maximum": 1,
+          "mean": 1.1388483965014577e-06
+        },
+        "first_motor_command_difference_s": 3.5079999999998353
+      }
+    },
+    {
+      "id": "opposed_wedges_narrow_s43001_baseline",
+      "condition": "opposed_wedges_s43001",
+      "family": "opposed_wedges",
+      "seed": 43001,
+      "method": "baseline",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline_arguments.json",
+      "baseline": null,
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.179999999999431,
+      "tilt": 7.141802262156829,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.037581443786621,
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline/execution.mp4",
+      "collision": false
+    },
+    {
+      "id": "opposed_wedges_narrow_s43001_support_relative",
+      "condition": "opposed_wedges_s43001",
+      "family": "opposed_wedges",
+      "seed": 43001,
+      "method": "support_relative",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_support_relative",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_support_relative_arguments.json",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline",
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.139999999999436,
+      "tilt": 7.335459456500027,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.008388519287109,
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_support_relative/execution.mp4",
+      "collision": false,
+      "baseline_success": true,
+      "baseline_outcome": "crossing_success",
+      "prefix": {
+        "until_s": 3.5,
+        "checks": {
+          "state": true,
+          "sensor_packets": true,
+          "controller_proprio": true,
+          "truth_robot_state": true,
+          "tasks": true,
+          "motor_request": true,
+          "pre_action_RGB": false,
+          "decision_depth": true,
+          "decision_intrinsics": true,
+          "decision_world_from_cv": true
+        },
+        "all_equal": false,
+        "causal_control_prefix_equal": true,
+        "RGB_used_by_controller": false,
+        "unused_RGB_absolute_error": {
+          "maximum": 1,
+          "mean": 4.099854227405248e-06
+        },
+        "first_motor_command_difference_s": 3.5079999999998353
+      }
+    },
+    {
+      "id": "opposed_wedges_narrow_s43002_baseline",
+      "condition": "opposed_wedges_s43002",
+      "family": "opposed_wedges",
+      "seed": 43002,
+      "method": "baseline",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_baseline",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_baseline_arguments.json",
+      "baseline": null,
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 5.039999999999667,
+      "tilt": 15.956018469569194,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.549442768096924,
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_baseline/execution.mp4",
+      "collision": false
+    },
+    {
+      "id": "opposed_wedges_narrow_s43002_support_relative",
+      "condition": "opposed_wedges_s43002",
+      "family": "opposed_wedges",
+      "seed": 43002,
+      "method": "support_relative",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_support_relative",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_support_relative_arguments.json",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_baseline",
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.339999999999414,
+      "tilt": 6.9690635069489835,
+      "root_force_peak": 0.0,
+      "peak_motor_speed": 6.177587032318115,
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_support_relative/execution.mp4",
+      "collision": false,
+      "baseline_success": false,
+      "baseline_outcome": "tilt_over15",
+      "prefix": {
+        "until_s": 3.5,
+        "checks": {
+          "state": true,
+          "sensor_packets": true,
+          "controller_proprio": true,
+          "truth_robot_state": true,
+          "tasks": true,
+          "motor_request": true,
+          "pre_action_RGB": false,
+          "decision_depth": true,
+          "decision_intrinsics": true,
+          "decision_world_from_cv": true
+        },
+        "all_equal": false,
+        "causal_control_prefix_equal": true,
+        "RGB_used_by_controller": false,
+        "unused_RGB_absolute_error": {
+          "maximum": 1,
+          "mean": 7.933977162293489e-06
+        },
+        "first_motor_command_difference_s": 3.5079999999998353
+      }
+    }
+  ],
+  "methods": {
+    "baseline": {
+      "trials": 4,
+      "successes": 2,
+      "paired_wins": 0,
+      "paired_losses": 0
+    },
+    "support_relative": {
+      "trials": 4,
+      "successes": 3,
+      "paired_wins": 1,
+      "paired_losses": 0
+    }
+  },
+  "all_pair_prefixes_equal": false,
+  "all_causal_control_prefixes_equal": true,
+  "noise_cluster_effects": {
+    "43001": {
+      "conditions": 2,
+      "wins": 0,
+      "losses": 0
+    },
+    "43002": {
+      "conditions": 2,
+      "wins": 1,
+      "losses": 0
+    }
+  },
+  "independent_noise_clusters": 2,
+  "statistically_established_superiority": false,
+  "development_acceptance_met": true,
+  "dataset": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_paired_development_v1.h5",
+  "dataset_frames": 2569
+}

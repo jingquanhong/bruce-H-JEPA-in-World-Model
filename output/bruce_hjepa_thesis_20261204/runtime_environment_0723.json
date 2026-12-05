@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-05T07:39:49.862588+08:00",
+  "gpu_available": false,
+  "cuda_error": "804: forward compatibility was attempted on non supported HW",
+  "nvml_error": "Driver/library version mismatch",
+  "loaded_kernel_driver": "580.178.04",
+  "installed_userspace_library": "580.196.07",
+  "evidence": [
+    "/proc/driver/nvidia/version",
+    "nvidia-smi NVML error",
+    "nudt and hjepa torch.cuda.is_available bothFalse",
+    "/var/log/apt/history.log lists userspace driver update178.04->196.07"
+  ],
+  "current_evaluations": "CPU execution continued; no new GPU training claimed",
+  "system_reboot_performed": false,
+  "system_driver_changed_by_this_run": false,
+  "historical_GPU_training_not_invalidated": true,
+  "interpretation": "Current driver/library mismatch; not evidence H-JEPA cannot run on this Linux kernel"
+}

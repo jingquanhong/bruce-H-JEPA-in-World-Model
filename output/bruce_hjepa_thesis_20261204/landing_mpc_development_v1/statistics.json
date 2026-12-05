@@ -1,0 +1,134 @@
+{
+  "role": "development",
+  "methods": {
+    "hierarchy_long": {
+      "trials": 2,
+      "successes": 1,
+      "outcomes": {
+        "crossing_success": 1,
+        "time_limit": 1
+      },
+      "strategies": {
+        "bypass": 2
+      },
+      "model_calls": 22,
+      "full_requested_calls": 22,
+      "full_selected_calls": 22,
+      "fallback_calls": 0,
+      "nonzero_bias_choices": 17,
+      "coarse_rejected_candidate_scores": 0,
+      "wall_median_s": 0.48123551800017594,
+      "wall_p95_s": 1.3307481710544373,
+      "by_height": {
+        "0.04": {
+          "trials": 1,
+          "successes": 1
+        },
+        "0.06": {
+          "trials": 1,
+          "successes": 0
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "box_h04_s27004_hierarchy_long",
+      "parent": "box_h04_s27004",
+      "family": "box",
+      "height": 0.04,
+      "seed": 27004,
+      "method": "hierarchy_long",
+      "worker_method": "hjepa",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h04_s27004_hierarchy_long_arguments.json",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h04_s27004_hierarchy_long",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "root_force_peak": 0.0,
+      "peak_motor_speed_rad_s": 6.21216344833374,
+      "max_tilt_deg": 7.453885821591034,
+      "selected_by_model": true,
+      "model_calls": 11,
+      "full_requested_calls": 11,
+      "full_selected_calls": 11,
+      "fallback_calls": 0,
+      "coarse_rejected_candidate_scores": 0,
+      "nonzero_bias_choices": 6,
+      "model_wall_s": [
+        1.4087981560005574,
+        0.5009866510008578,
+        0.4837925739993807,
+        0.45916949700040277,
+        0.4416377510060556,
+        0.4394246700030635,
+        0.4457009329998982,
+        0.46246923400030937,
+        0.48835859499376966,
+        0.4871448500052793,
+        0.4893020020026597
+      ],
+      "absent_contacts_over1N": 0,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h04_s27004_hierarchy_long/execution.mp4"
+    },
+    {
+      "id": "box_h06_s27004_hierarchy_long",
+      "parent": "box_h06_s27004",
+      "family": "box",
+      "height": 0.06,
+      "seed": 27004,
+      "method": "hierarchy_long",
+      "worker_method": "hjepa",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h06_s27004_hierarchy_long_arguments.json",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h06_s27004_hierarchy_long",
+      "returncode": 0,
+      "success": false,
+      "outcome": "time_limit",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "root_force_peak": 0.0,
+      "peak_motor_speed_rad_s": 6.213563442230225,
+      "max_tilt_deg": 7.307279025492274,
+      "selected_by_model": true,
+      "model_calls": 11,
+      "full_requested_calls": 11,
+      "full_selected_calls": 11,
+      "fallback_calls": 0,
+      "coarse_rejected_candidate_scores": 0,
+      "nonzero_bias_choices": 11,
+      "model_wall_s": [
+        1.3744198300046264,
+        0.5008287810051115,
+        0.4786784620009712,
+        0.45967667999502737,
+        0.4364452650042949,
+        0.42922362499666633,
+        0.42579355699854204,
+        0.47284512699843617,
+        0.4885920469969278,
+        0.49003690199606353,
+        0.4905444020041614
+      ],
+      "absent_contacts_over1N": 0,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h06_s27004_hierarchy_long/execution.mp4"
+    }
+  ],
+  "prefix": [],
+  "prefix_all_passed": true,
+  "source_integrity": true,
+  "zero_root_force": true,
+  "contact_force_checks_pass": true,
+  "independent_noise_seed_clusters": 1,
+  "interpretation": "New controller full-horizon physical risk +bounded task velocity changes; no whole-option outcome head",
+  "desktop_synchronous_physics": true,
+  "Khadas_realtime_qualification": false,
+  "overall_project_complete": false,
+  "limits": [
+    "Only two new test noise-seed clusters; no population significance claim",
+    "All physical actuator/tilt/contact guards retained",
+    "Model risk costs are approximate, not stability certificates",
+    "Original v4 success records and negative studies are not replaced by these trials"
+  ]
+}

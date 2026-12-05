@@ -1,0 +1,38 @@
+{
+  "selection_inputs": "validation forecasts only; no test observations or scores",
+  "score": "max foot-X RMSE / 15mm + max foot-Z RMSE / 10mm + tilt RMSE / 3deg",
+  "selected_model": "residual",
+  "candidates": {
+    "residual": {
+      "validation_score": 1.0317974581391103,
+      "validation_rollout_rmse": {
+        "base_x_m": 0.008392533483528655,
+        "tilt_deg": 0.5753992489857328,
+        "right_rear_x_m": 0.006003522422026407,
+        "left_rear_x_m": 0.006198719373179485,
+        "right_front_x_m": 0.006041336341274364,
+        "left_front_x_m": 0.006585855962088378,
+        "right_bottom_z_m": 0.0029363179476413546,
+        "left_bottom_z_m": 0.004009406443379743
+      },
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/last.pt",
+      "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5"
+    },
+    "absolute": {
+      "validation_score": 1.7764142275090988,
+      "validation_rollout_rmse": {
+        "base_x_m": 0.01705594518886877,
+        "tilt_deg": 0.9240787052470221,
+        "right_rear_x_m": 0.015887394413929543,
+        "left_rear_x_m": 0.014613934220192939,
+        "right_front_x_m": 0.01589692578484882,
+        "left_front_x_m": 0.014511239634030271,
+        "right_bottom_z_m": 0.0026970421304441045,
+        "left_bottom_z_m": 0.004085929401035036
+      },
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/absolute_experiment/l3_seed42/last.pt",
+      "checkpoint_sha256": "86f4ff8ca94035ecfd8b6f23390bff8a58a2ab371aa8f349f4c4b8ac26a6a7ce"
+    }
+  },
+  "hardware_execution_approved": false
+}

@@ -1,0 +1,98 @@
+{
+  "status": "finished",
+  "completed": [
+    {
+      "index": 0,
+      "name": "finish_frozen_v1",
+      "started_unix": 1796375801.0592031,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1",
+        "--runner",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/frozen_runtime/run_native_reference_sim.py"
+      ],
+      "finished_unix": 1796375801.0947983,
+      "returncode": 0
+    },
+    {
+      "index": 1,
+      "name": "report_frozen_v1",
+      "started_unix": 1796375801.0948038,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1"
+      ],
+      "finished_unix": 1796375801.713267,
+      "returncode": 0
+    },
+    {
+      "index": 2,
+      "name": "finish_mujoco_v1",
+      "started_unix": 1796375801.7132726,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor",
+        "--runner",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/frozen_runtime/run_native_reference_sim.py",
+        "--contact-time",
+        ".01"
+      ],
+      "finished_unix": 1796375801.7446852,
+      "returncode": 0
+    },
+    {
+      "index": 3,
+      "name": "report_mujoco_v1",
+      "started_unix": 1796375801.7446895,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor"
+      ],
+      "finished_unix": 1796375802.1744454,
+      "returncode": 0
+    },
+    {
+      "index": 4,
+      "name": "finish_bypass_dcm",
+      "started_unix": 1796375802.174451,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/bypass_dcm_retry"
+      ],
+      "finished_unix": 1796375802.202641,
+      "returncode": 0
+    },
+    {
+      "index": 5,
+      "name": "held_out_v2",
+      "started_unix": 1796375802.2026446,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2_protocol.json"
+      ],
+      "finished_unix": 1796376356.3346734,
+      "returncode": 0
+    },
+    {
+      "index": 6,
+      "name": "report_held_out_v2",
+      "started_unix": 1796376356.3352835,
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2"
+      ],
+      "finished_unix": 1796376356.9227831,
+      "returncode": 0
+    }
+  ]
+}

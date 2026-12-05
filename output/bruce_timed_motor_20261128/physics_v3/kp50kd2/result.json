@@ -1,0 +1,47 @@
+{
+  "method": "timed_motor_reference_with_encoder_IMU_feedback",
+  "uses_walking_velocity_command": false,
+  "hardware_io": false,
+  "hardware_actuated": false,
+  "success": false,
+  "reason": "terminal",
+  "time_s": 5.159999999999912,
+  "max_tilt_deg": 1.643423709351665,
+  "root_support_force_zero": true,
+  "parameters": {
+    "trajectory": "output/bruce_timed_motor_20261128/trajectory_v2/trajectory.npz",
+    "out": "output/bruce_timed_motor_20261128/physics_v3/kp50kd2",
+    "imu_kp": 8.0,
+    "imu_kd": 1.0,
+    "motor_kp": 50,
+    "motor_kd": 2,
+    "response_ms": 10.0,
+    "mass_scale": 1.0622272513690774,
+    "motor_noise": 1.0,
+    "imu_noise": 0.3,
+    "seed": 8002,
+    "initial_native_pose": null,
+    "empty_floor": false,
+    "video": false,
+    "cases": "output/bruce_timed_motor_20261128/cases_v3.json"
+  },
+  "cpu_ms": {
+    "p50": 0.14662999999999998,
+    "p95": 0.16785339999999999,
+    "max": 0.19378299999999998
+  },
+  "wall_s": 14.355359362999934,
+  "last_state": {
+    "tilt": 1.4413134937574523,
+    "contacts": [
+      true,
+      false
+    ],
+    "position": [
+      -0.006338142789900303,
+      -0.05237605795264244,
+      0.38452595472335815
+    ]
+  },
+  "scope": "Free-base physical rollout with motor envelopes/response; no hardware qualification"
+}

@@ -1,0 +1,49 @@
+{
+  "state": [
+    "time_s",
+    "native_phase",
+    "tilt_deg",
+    "base_x",
+    "base_y",
+    "base_z",
+    "native_com_x",
+    "native_com_y",
+    "native_com_z",
+    "right_contact",
+    "left_contact"
+  ],
+  "tasks": [
+    "com_goal_xyz(3)",
+    "com_velocity_goal_xyz(3)",
+    "right_ankle_goal_xyz(3)",
+    "left_ankle_goal_xyz(3)",
+    "right_ankle_measured_xyz(3)",
+    "left_ankle_measured_xyz(3)"
+  ],
+  "motor_request": [
+    "feedforward_motor_torques_Nm(10)",
+    "motor_position_goals_rad(10)",
+    "motor_velocity_goals_rad_s(10)"
+  ],
+  "physics": [
+    "time_s",
+    "max_measured_motor_speed_rad_s",
+    "max_current_A",
+    "root_control_force_max",
+    "actuator_guard",
+    "ever_obstacle_contact",
+    "stable_hold_ticks",
+    "right_foot_rear_x",
+    "left_foot_rear_x",
+    "right_foot_bottom_z",
+    "left_foot_bottom_z"
+  ],
+  "support_gates": [
+    "time_s",
+    "boundary",
+    "ready",
+    "dcm_error_x",
+    "dcm_error_y",
+    "wait_s"
+  ]
+}

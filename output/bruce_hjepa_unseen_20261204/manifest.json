@@ -1,0 +1,119 @@
+{
+  "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/last.pt",
+  "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+  "model_training_performed": false,
+  "hardware_access": false,
+  "obstacle_geometry_source": "provided dimensions",
+  "cases": [
+    {
+      "id": "h45_d60_s9501_fixed",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "fixed"
+    },
+    {
+      "id": "h45_d60_s9501_hjepa",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "hjepa"
+    },
+    {
+      "id": "h55_d60_s9502_fixed",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "fixed"
+    },
+    {
+      "id": "h55_d60_s9502_hjepa",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "hjepa"
+    }
+  ],
+  "baseline": "same estimator, WBC, landing feedback, noise, fixed 2cm clearance",
+  "hjepa": "one current-observation choice of 1mm/2cm/4cm clearance before first swing",
+  "task_proposal": "online controller clone, held measured state, nominal phase progression",
+  "policy": "frozen checkpoint and costs; do not tune from these outcomes",
+  "trial_unit": "one obstacle/seed pair; methods share initial conditions",
+  "training_obstacle_geometries": [
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.02
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.07,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.03
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    },
+    {
+      "width_y_m": 0.5,
+      "depth_x_m": 0.05,
+      "height_z_m": 0.04
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "train_samples": 18,
+  "validation_samples": 6,
+  "train_successes": 7,
+  "validation_successes": 2,
+  "methods": {
+    "causal_only": {
+      "validation_brier": 0.1812034326096199,
+      "validation_scores": [
+        0.384842899946303,
+        0.577942888521338,
+        0.286166157689885,
+        0.48421574546162033,
+        0.21645456395130586,
+        0.40922071837364077
+      ],
+      "feature_dim": 44,
+      "validation_calibration_established": false
+    },
+    "hierarchy": {
+      "validation_brier": 0.1852546883570936,
+      "validation_scores": [
+        0.35094369582665147,
+        0.5969067105343171,
+        0.2400356186076036,
+        0.5059045468117208,
+        0.1669352893699175,
+        0.4316780566822976
+      ],
+      "feature_dim": 84,
+      "validation_calibration_established": false
+    },
+    "flat": {
+      "validation_brier": 0.1269556932813926,
+      "validation_scores": [
+        0.5148824367750792,
+        0.727732082700421,
+        0.24789983448802225,
+        0.515915784169985,
+        0.1281009871798835,
+        0.3289863272797828
+      ],
+      "feature_dim": 84,
+      "validation_calibration_established": false
+    }
+  },
+  "test_used": false,
+  "hyperparameters_fixed": true,
+  "validation_used_to_tune": false,
+  "training_groups": [
+    "box_h04_s27001",
+    "box_h04_s27002",
+    "box_h04_s27003",
+    "box_h05_s27001",
+    "box_h05_s27002",
+    "box_h05_s27003",
+    "box_h06_s27001",
+    "box_h06_s27002",
+    "box_h06_s27003"
+  ]
+}

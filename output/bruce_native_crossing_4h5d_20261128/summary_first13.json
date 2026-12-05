@@ -1,0 +1,280 @@
+{
+  "obstacle": {
+    "width_y_m": 0.5,
+    "depth_x_m": 0.05,
+    "height_z_m": 0.04,
+    "near_face_x_m": 0.08,
+    "far_face_x_m": 0.13
+  },
+  "status": "simulation_development_incomplete",
+  "deployment_qualified": false,
+  "hardware_actuated": false,
+  "crossing_candidates": 13,
+  "strict_successes": 0,
+  "strict_success_definition": "Both complete foot collision geometries behind x=0.135m, base across, no obstacle contact, no lateral bypass, upright low velocities with both feet contacting for 3s; no root support or pose writes after reset.",
+  "limitations": [
+    "Nominal simulation state supplied to the saved native estimator equations; live estimator and communication latency not validated.",
+    "No IMU/encoder noise sweep or backlash identification in this batch.",
+    "No arms URDF; actual robot mass including camera remains unknown.",
+    "Debug traces only, not a completed multimodal H-JEPA dataset.",
+    "Early iterations predate per-run source hashes; final iterations retain arguments and hashes."
+  ],
+  "trials": [
+    {
+      "trial": "capture_01",
+      "kind": "crossing_candidate",
+      "outcome": "actuator_guard",
+      "crossing_success": false,
+      "sim_time_s": 3.9799999999997833,
+      "max_tilt_deg": 10.130459785461426,
+      "max_motor_speed_rad_s": 12.898072242736816,
+      "max_motor_current_A": 12.723808288574219,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": true,
+      "final_foot_rear_x_m": [
+        0.13113853335380554,
+        0.18158113956451416
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "capture_delayed_01",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 3.8799999999997943,
+      "max_tilt_deg": 10.104545593261719,
+      "max_motor_speed_rad_s": 7.284684181213379,
+      "max_motor_current_A": 14.116368293762207,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": true,
+      "final_foot_rear_x_m": [
+        -0.10324602574110031,
+        0.15646208822727203
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "capture_delayed_02",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 3.7599999999998075,
+      "max_tilt_deg": 8.61274242401123,
+      "max_motor_speed_rad_s": 5.064963340759277,
+      "max_motor_current_A": 11.90400505065918,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.01863962411880493,
+        0.15483033657073975
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "continuous_support_01",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 4.359999999999742,
+      "max_tilt_deg": 5.782689571380615,
+      "max_motor_speed_rad_s": 7.484322547912598,
+      "max_motor_current_A": 12.965743064880371,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "obstacle_collision_links": [],
+      "final_foot_rear_x_m": [
+        0.18052035570144653,
+        0.15480788052082062
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "cross_01",
+      "kind": "infrastructure_only",
+      "outcome": "software_error",
+      "crossing_success": false,
+      "sim_time_s": null,
+      "max_tilt_deg": null
+    },
+    {
+      "trial": "cross_02",
+      "kind": "infrastructure_only",
+      "outcome": "interrupted",
+      "crossing_success": false,
+      "sim_time_s": 2.9599999999998956,
+      "max_tilt_deg": 2.105056047439575,
+      "max_motor_speed_rad_s": 4.656984329223633,
+      "max_motor_current_A": 6.7272186279296875,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.01959134079515934,
+        -0.04776766151189804
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "cross_cpu_01",
+      "kind": "crossing_candidate",
+      "outcome": "actuator_guard",
+      "crossing_success": false,
+      "sim_time_s": 3.5399999999998317,
+      "max_tilt_deg": 4.1988525390625,
+      "max_motor_speed_rad_s": 10.366034507751465,
+      "max_motor_current_A": 15.696137428283691,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.019572660326957703,
+        0.1846575140953064
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "feedback_01",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 3.7799999999998053,
+      "max_tilt_deg": 11.496254920959473,
+      "max_motor_speed_rad_s": 9.417445182800293,
+      "max_motor_current_A": 15.599570274353027,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.021141476929187775,
+        0.1756293773651123
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "feedback_fast_01",
+      "kind": "crossing_candidate",
+      "outcome": "actuator_guard",
+      "crossing_success": false,
+      "sim_time_s": 3.039999999999887,
+      "max_tilt_deg": 2.8241758346557617,
+      "max_motor_speed_rad_s": 16.599544525146484,
+      "max_motor_current_A": 9.555237770080566,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.019581064581871033,
+        -0.05259888619184494
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "gated_01",
+      "kind": "crossing_candidate",
+      "outcome": "support_gate_timeout",
+      "crossing_success": false,
+      "sim_time_s": 4.119999999999768,
+      "max_tilt_deg": 5.296832084655762,
+      "max_motor_speed_rad_s": 4.657197952270508,
+      "max_motor_current_A": 12.557389259338379,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": true,
+      "final_foot_rear_x_m": [
+        -0.015106111764907837,
+        0.154623880982399
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "quasistatic_01",
+      "kind": "crossing_candidate",
+      "outcome": "support_gate_timeout",
+      "crossing_success": false,
+      "sim_time_s": 3.8599999999997965,
+      "max_tilt_deg": 0.9333510398864746,
+      "max_motor_speed_rad_s": 4.657197952270508,
+      "max_motor_current_A": 11.140425682067871,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.01901969313621521,
+        -0.04777604341506958
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "quasistatic_02",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 4.279999999999751,
+      "max_tilt_deg": 11.512521743774414,
+      "max_motor_speed_rad_s": 8.274439811706543,
+      "max_motor_current_A": 15.188996315002441,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": true,
+      "final_foot_rear_x_m": [
+        -0.013216845691204071,
+        0.11562107503414154
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "stand_01",
+      "kind": "standing_check",
+      "outcome": "stand_complete",
+      "crossing_success": false,
+      "sim_time_s": 4.999999999999671,
+      "max_tilt_deg": 0.7566638588905334
+    },
+    {
+      "trial": "support_center_01",
+      "kind": "crossing_candidate",
+      "outcome": "support_gate_timeout",
+      "crossing_success": false,
+      "sim_time_s": 3.9799999999997833,
+      "max_tilt_deg": 4.529866695404053,
+      "max_motor_speed_rad_s": 4.74256706237793,
+      "max_motor_current_A": 12.478758811950684,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": true,
+      "final_foot_rear_x_m": [
+        -0.015514709055423737,
+        0.16121125221252441
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "support_center_02",
+      "kind": "crossing_candidate",
+      "outcome": "support_gate_timeout",
+      "crossing_success": false,
+      "sim_time_s": 3.9799999999997833,
+      "max_tilt_deg": 5.348812580108643,
+      "max_motor_speed_rad_s": 4.665833473205566,
+      "max_motor_current_A": 11.93100357055664,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "final_foot_rear_x_m": [
+        -0.016645655035972595,
+        0.16493111848831177
+      ],
+      "required_foot_rear_x_m": 0.135
+    },
+    {
+      "trial": "terminal_balance_01",
+      "kind": "crossing_candidate",
+      "outcome": "physical_termination",
+      "crossing_success": false,
+      "sim_time_s": 4.359999999999742,
+      "max_tilt_deg": 5.795657157897949,
+      "max_motor_speed_rad_s": 6.180181980133057,
+      "max_motor_current_A": 12.955765724182129,
+      "max_root_control_force": 0.0,
+      "obstacle_contact": false,
+      "obstacle_collision_links": [],
+      "final_foot_rear_x_m": [
+        0.17943038046360016,
+        0.24760374426841736
+      ],
+      "required_foot_rear_x_m": 0.135
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "role": "Causal schema audit,not proof of a unique failure cause",
+  "known_macro_dimensions": 15,
+  "missing_known_controller_fields": [
+    "terminal_controller",
+    "motion_aware_imu",
+    "final_capture_lateral_margin",
+    "diagonal_release_after_far",
+    "restore_unloaded_foot",
+    "wide_crossing_clearance"
+  ],
+  "groups": {
+    "legacy": {
+      "episodes": 190,
+      "splits": {
+        "train": 138,
+        "val": 52
+      },
+      "field_values": {
+        "terminal_controller": {
+          "polynomial": 190
+        },
+        "motion_aware_imu": {
+          "False": 190
+        },
+        "final_capture_lateral_margin": {
+          "None": 190
+        },
+        "diagonal_release_after_far": {
+          "None": 168,
+          "True": 22
+        },
+        "restore_unloaded_foot": {
+          "None": 168,
+          "True": 22
+        },
+        "wide_crossing_clearance": {
+          "None": 190
+        }
+      }
+    },
+    "current": {
+      "episodes": 24,
+      "splits": {
+        "train": 18,
+        "val": 6
+      },
+      "field_values": {
+        "terminal_controller": {
+          "exponential": 24
+        },
+        "motion_aware_imu": {
+          "True": 24
+        },
+        "final_capture_lateral_margin": {
+          "0.012": 24
+        },
+        "diagonal_release_after_far": {
+          "True": 24
+        },
+        "restore_unloaded_foot": {
+          "True": 24
+        },
+        "wide_crossing_clearance": {
+          "0.02": 24
+        }
+      }
+    }
+  }
+}

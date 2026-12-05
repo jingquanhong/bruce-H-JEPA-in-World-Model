@@ -1,0 +1,17 @@
+这是原生控制器的原地抬脚测试入口，不是已经验证成功的5cm越障程序。
+初始化、传感器、估计器、低层WBC、电机限制沿用已保存原版；只增加双支撑期修改摆腿高度的入口。当前仅允许1.5、3、3.5cm，7.5cm尚未放行。
+
+Khadas上执行（不需要此聊天持续在线）：
+1. 支架完全承重、电机关闭、现场可急停：
+nohup /usr/bin/python3 -u /home/khadas/BRUCE/native_highstep_trial/native_highstep.py supervise </dev/null >/home/khadas/BRUCE/native_highstep_trial/launch.log 2>&1 &
+2. 查看实时日志：
+tail -f /home/khadas/BRUCE/native_highstep_trial/launch.log
+3. 看到POSE_READY后，保留防倒保护，双脚平放、机身扶正，再执行：
+/usr/bin/python3 /home/khadas/BRUCE/native_highstep_trial/native_highstep.py ground
+4. 看到holding_balance后执行一次3cm原地抬脚测试（2.5秒、前向速度0）：
+/usr/bin/python3 /home/khadas/BRUCE/native_highstep_trial/native_highstep.py step --height .03 --seconds 2.5
+5. 测试会返回平衡。需停机时，先由支架完全承重，再执行：
+/usr/bin/python3 /home/khadas/BRUCE/native_highstep_trial/native_highstep.py stop
+6. 日志FINAL_PHYSICAL_OFF的all_off必须为true；结果保存在同目录physical-off.json。
+
+注意：脚的参考抬高量不等于实测脚底净空；原地抬脚不等于越过障碍。不要凭此入口直接向5cm障碍前进。机器人站立期间不要等待程序开发，完成短测试后及时支架承重停机。

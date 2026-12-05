@@ -1,0 +1,127 @@
+{
+  "episodes": 8,
+  "frames": 3101,
+  "sensor_packets": 31010,
+  "action_dim": 300,
+  "proprio_dim": 32,
+  "raw_sensor_dim": 31,
+  "no_base_support": true,
+  "torque_envelope_passed": true,
+  "action_and_raw_sensor_alignment_passed": true,
+  "all_episodes_sensor_only": true,
+  "physical_robot_data": false,
+  "episode_checks": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/final_validation/nominal",
+      "success": true,
+      "frames": 366,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": true
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/final_validation/delay2",
+      "success": true,
+      "frames": 442,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": true
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recordings/delay4",
+      "success": true,
+      "frames": 373,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": true
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recordings/mass105",
+      "success": true,
+      "frames": 380,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": true
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recordings/friction07",
+      "success": true,
+      "frames": 440,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": true
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/final_validation/noise9201",
+      "success": false,
+      "frames": 200,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": false,
+        "continuous_three_second_hold": false
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recordings/noise9202",
+      "success": false,
+      "frames": 200,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": true,
+        "no_obstacle_contact": true,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": false,
+        "no_actuator_guard": false,
+        "continuous_three_second_hold": false
+      }
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recordings/placement_plus1cm",
+      "success": false,
+      "frames": 700,
+      "sensor_only": true,
+      "physical_checks": {
+        "full_feet_beyond_far_face": false,
+        "no_obstacle_contact": false,
+        "no_root_control_force": true,
+        "motor_speed_within_guard": true,
+        "no_actuator_guard": true,
+        "continuous_three_second_hold": false
+      }
+    }
+  ]
+}

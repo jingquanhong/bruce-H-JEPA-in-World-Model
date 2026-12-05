@@ -1,0 +1,354 @@
+{
+  "updated_local": "2026-11-27 Asia/Shanghai",
+  "workspace": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127",
+  "task": "Armless original BRUCE 50cm wide x4cm thick x5cm high obstacle crossing",
+  "status": "Original saved native balance restored; operator confirms stable",
+  "hardware_crossing_completed": false,
+  "hardware_success_data_episodes": 0,
+  "motors_enabled_this_round": true,
+  "final_physical_motor_check": {
+    "registers": [
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ]
+    ],
+    "all_off": true
+  },
+  "controller": {
+    "method": "LIP preview + capture landing feedback + whole-body QP + native BEAR force3",
+    "learning": false,
+    "base_force": false,
+    "pose_writes_after_reset": false,
+    "controller_Hz_target": 200,
+    "local_motor_model_Hz": 1000,
+    "physics_Hz": 2000,
+    "initial_stance": "Original native high pose;4s preparation with smooth COM lowering",
+    "COM_target_m": 0.33,
+    "nominal_controller_mass_kg": 4.53031,
+    "mass_measured": false,
+    "clearance_over_5cm_m": 0.025,
+    "required_final_hold_s": 3
+  },
+  "validation": {
+    "nominal_fresh_seeds": 6,
+    "nominal_successes": 6,
+    "total_visual_cases": 11,
+    "visual_successes": 9,
+    "visual_failures": 2,
+    "mass_sweep_three_cases": "Fixed4.53031kg controller, plant4.265/4.530/4.691kg:3/3; not measured robot weights",
+    "results": [
+      {
+        "case": "nominal_8101",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8101/execution.mp4"
+      },
+      {
+        "case": "nominal_8102",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8102/execution.mp4"
+      },
+      {
+        "case": "nominal_8103",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8103/execution.mp4"
+      },
+      {
+        "case": "nominal_8104",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8104/execution.mp4"
+      },
+      {
+        "case": "nominal_8105",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8105/execution.mp4"
+      },
+      {
+        "case": "nominal_8106",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/nominal_8106/execution.mp4"
+      },
+      {
+        "case": "noise_stress",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/noise_stress/execution.mp4"
+      },
+      {
+        "case": "heavy_115",
+        "success": false,
+        "reason": "obstacle_contact",
+        "collision_links": [
+          "knee_pitch_link_r"
+        ],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/heavy_115/execution.mp4"
+      },
+      {
+        "case": "slow_response20",
+        "success": false,
+        "reason": "obstacle_contact",
+        "collision_links": [
+          "ankle_pitch_link_l"
+        ],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_visual_validation/slow_response20/execution.mp4"
+      },
+      {
+        "case": "friction_065",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_extra_validation/friction_065/execution.mp4"
+      },
+      {
+        "case": "voltage14_8",
+        "success": true,
+        "reason": "strict_success",
+        "collision_links": [],
+        "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/final_extra_validation/voltage14_8/execution.mp4"
+      }
+    ],
+    "probability_scope": "Empirical simulation outcomes only; not a hardware success probability"
+  },
+  "dataset": {
+    "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/crossing_attempts_5cm.h5",
+    "episodes": 11,
+    "successes": 9,
+    "failures": 2,
+    "frames": 4690,
+    "rgb": [
+      224,
+      224,
+      3
+    ],
+    "record_Hz": 50,
+    "action_dim": 120,
+    "proprio_dim": 32,
+    "keys_to_load": [
+      "pixels",
+      "action",
+      "proprio"
+    ],
+    "sha256": "c27a0d991ce1a2e3c11b7d89f77dd2089f97d6cc4fa4786769c995e41de186f4",
+    "HJEPA_final_loader_report": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/hjepa_final_loader_check.json",
+    "HJEPA_actual_three_level_RGB_encoding_report": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/hjepa_actual_model_check.json",
+    "world_model_trained": false,
+    "camera_view": "External simulator observer; body-mounted Orbbec viewpoint uncalibrated",
+    "tuning_logs_are_not_visual_episodes": true
+  },
+  "CPU_core_parity": {
+    "hostname": "Khadas",
+    "hardware_io": false,
+    "hardware_actuated": false,
+    "samples": 1820,
+    "simulation_source": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/native_mass_validation/plant_1.0622272513690774",
+    "motion_start_s": 4.2099999999999325,
+    "max_torque_error_Nm": 0.0,
+    "max_position_error_rad": 0.0,
+    "max_velocity_error_rad_s": 0.0,
+    "max_reference_error": 0.0,
+    "cpu_ms": {
+      "p50": 1.854828,
+      "p95": 2.9099318999999992,
+      "p99": 3.6583439399999977,
+      "max": 5.258093
+    },
+    "missed_5ms": 1,
+    "scope": "Full core planning/preparation/WBC/force request on saved conditioned feedback; no live I/O or estimator",
+    "accepted_delay_queue_excluded": true,
+    "hardware_qualified": false,
+    "parity_pass": true
+  },
+  "live_passive_pipeline": {
+    "work": {
+      "milliseconds": {
+        "median": 3.7058640009490773,
+        "p95": 4.45158719921892,
+        "p99": 5.2988022585486805,
+        "max": 18.451448002451798
+      },
+      "includes": "Live sensor reads, observer, controller, guards, memory publish and telemetry I/O",
+      "over_5ms": 96
+    },
+    "periods": {
+      "camera_ready_compute_ms": [
+        3.4958670003106818,
+        4.032176399050512,
+        5.005011439934599,
+        7.418144999974174
+      ],
+      "camera_ready_period_ms": [
+        4.999971002689563,
+        5.004055001336383,
+        5.427537240175287,
+        7.71884899950237
+      ],
+      "moving_period_ms": [
+        5.000262997782556,
+        5.822226600866997,
+        6.7467381371534305,
+        7.71884899950237
+      ],
+      "over15ms_after_ready": 0,
+      "startup_over15ms": 2,
+      "scope": "Soft200Hz loop; some cycles exceed5ms; active15ms stop threshold not reached after camera-ready; full-work distribution includes telemetry I/O separately",
+      "replay_complete": true
+    },
+    "session": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/passive_cached_session",
+    "recording": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/passive_cached_recording",
+    "feedback_for_controller": "Saved simulation replay with live sensor adapter workload; motors never enabled",
+    "limitation": "Active force publishing and loaded motion not verified here; soft200Hz, occasional cycles>5ms; no post-camera15ms guard crossing"
+  },
+  "standalone": {
+    "robot_command": "~/BRUCE/run_5cm.sh check|start|status|go|stop",
+    "onboard_root": "/home/khadas/BRUCE/stepover-4cm-20261127/onboard_release_5cm",
+    "gate": {
+      "allow_hardware_start": true,
+      "reason": "Prepared for onsite supported first trial only: nominal6/6 simulation, 3mass cases, CPU full trace parity, complete camera-ready passive pipeline; no physical crossing yet",
+      "hardware_qualified": false,
+      "supervised_trial_only": true,
+      "physical_crossing_success_verified": false,
+      "weight_measured": false,
+      "nominal_controller_mass_kg": 4.53031,
+      "passive_session": "step-20261127-192243",
+      "timing_scope": "soft200Hz; complete work p954.452ms, occasional>5ms; post-camera max period7.719ms below15ms stop threshold",
+      "no_motor_enable_this_round": true
+    },
+    "simulation_command": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/frozen_replay_5cm/replay.py --local-controller",
+    "local_simulation_verified": true,
+    "instructions": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/交付说明.txt"
+  },
+  "remaining_physical_uncertainties": [
+    "Robot weight not measured; uniform scaling is a model approximation",
+    "Loaded motor response10ms and transport1ms assumptions, response20ms case fails",
+    "IMU mounting accelerations/contact thresholds and visual camera extrinsics not identified",
+    "Hardware crossing and independent unassisted landing remain to be demonstrated"
+  ],
+  "real_trial_review": "real_trial_1933/attempt_review.json",
+  "passive_requalification": {
+    "archive": "startup_revision/passive_v4",
+    "passed": true,
+    "seconds": 30,
+    "full_work_p95_ms": 4.1781376,
+    "hardware_actuated": false
+  },
+  "physical_status_latest": "Saved native controller PID7737 holding_balance, motorsON mode3; onsite operator confirms stable; no motion requests",
+  "bounded_grounded_trim": "Software guards/static-sag checks6/6; hardware validation pending",
+  "real_startup_issue": {
+    "balance_activated": false,
+    "crossing_requested": false,
+    "mode": "native position2 only",
+    "waiting_gate": "live work p95 exceeded4.5ms",
+    "stop": "IMU feedback51.225ms stale; leg0.559ms fresh",
+    "operator_report": "Toppled; fully supported afterwards, no collision/damage",
+    "new_5cm_entry_enabled": false
+  },
+  "saved_native_balance": {
+    "entry": "/home/khadas/BRUCE/imu_walk.py",
+    "snapshot": "/home/khadas/BRUCE/session-save-20261116-imu-straight",
+    "source_check": "PASS",
+    "motion_seconds": 0,
+    "stationary_forward_bias_m": -0.002,
+    "stationary_lateral_bias_m": -0.006
+  },
+  "restored_native_balance": "restored_native_balance/recovery_result.json",
+  "latest_hardware_status": "All10 motorsOFF128; no hardware crossing success; failed trial entry disabled",
+  "latest_real_trial": {
+    "operator_observation": "Robot shook, no crossing movement",
+    "operator_confirmed_full_support_no_collision_or_damage": true,
+    "hardware_actuated": true,
+    "crossing_swing_executed": false,
+    "samples": 1251,
+    "duration_s": 6.9984931009998945,
+    "observed_planned_phases": [
+      0
+    ],
+    "motion_start_s": null,
+    "max_tilt_deg": 5.861112482494954,
+    "double_contact_fraction": 0.5651478816946442,
+    "left_contact_fraction": 0.6810551558752997,
+    "right_contact_fraction": 0.8625099920063949,
+    "contact_state_changes": 260,
+    "joint_position_peak_to_peak_rad": [
+      0.20102691650390625,
+      0.20491717755794525,
+      0.5430958271026611,
+      0.6996631622314453,
+      0.4807842969894409,
+      0.14535915851593018,
+      0.22952216863632202,
+      0.5627561807632446,
+      0.6358397006988525,
+      0.3779779076576233
+    ],
+    "peak_joint_speed_rad_s": [
+      4.623435996754461,
+      3.4983808689385,
+      2.8313785111810015,
+      2.5071711425923193,
+      3.350711875097713,
+      3.2037822610078934,
+      3.6671831102021932,
+      2.795981022275707,
+      2.196281241480497,
+      2.949280258014748
+    ],
+    "termination": "Preparation did not reach measured balanced stance; crossing withheld",
+    "root_cause": "Not yet established. Contact-state changes and stance-reference transition are investigation targets, not a proven final cause.",
+    "no_success_claim": true,
+    "entry_disabled": true,
+    "active_rgb_coverage_verified": false,
+    "hjepa_multimodal_ready": false,
+    "recording_limitation": "First recorder ended at monotonic2999.38s, active retry was3145.73..3152.73s. No synchronizedRGB for the7s active retry; do not label it a complete H-JEPA episode."
+  },
+  "simulation_motor_reference": "output/bruce_5cm_deployment_20261127/forward_no_obstacle_trial/exported_simulation_motor_reference/simulation_motor_requests.csv",
+  "standalone_forward_entry": "Disabled after observed shaking; not a usable successful deployment"
+}

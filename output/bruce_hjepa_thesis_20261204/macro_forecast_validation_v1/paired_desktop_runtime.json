@@ -1,0 +1,116 @@
+{
+  "protocol": {
+    "paired_rounds": 20,
+    "warmup_rounds": 3,
+    "alternating_order": true,
+    "horizon_s": 2.0,
+    "candidate_count": 2,
+    "input_dim": 15,
+    "includes": "history encoder,trained-range imagination,CPU observed-state readout and transfer",
+    "same_causal_history": true,
+    "same_macro_candidates": true,
+    "torch_threads": 2,
+    "hardware": "NVIDIA GeForce RTX 3060",
+    "future_observations_used": false,
+    "hardware_qualification": false,
+    "desktop_only": true
+  },
+  "checkpoint_sha256": {
+    "hierarchy": "b692e8a773eef31622d87e86b27ffc3318ed6d9a7a22b39b41aaa94bcf60be58",
+    "flat": "45712f83e17c0ddbc1b018b56d2c40f17eecef15b7305060ffd4b6d34dc5c890"
+  },
+  "metrics": {
+    "hierarchy": {
+      "median_s": 0.0228970104981272,
+      "p95_s": 0.023353074004262453
+    },
+    "flat": {
+      "median_s": 0.046837787002004916,
+      "p95_s": 0.047578045899717834
+    }
+  },
+  "rounds": [
+    {
+      "hierarchy": 0.022965187003137544,
+      "flat": 0.04757616099959705
+    },
+    {
+      "flat": 0.04687375700450502,
+      "hierarchy": 0.023096381999494042
+    },
+    {
+      "hierarchy": 0.023882166999101173,
+      "flat": 0.04658991799806245
+    },
+    {
+      "flat": 0.04657536200102186,
+      "hierarchy": 0.022798327001510188
+    },
+    {
+      "hierarchy": 0.022515197000757325,
+      "flat": 0.04642979700292926
+    },
+    {
+      "flat": 0.04653475499799242,
+      "hierarchy": 0.02278240499435924
+    },
+    {
+      "hierarchy": 0.022498628997709602,
+      "flat": 0.046812289001536556
+    },
+    {
+      "flat": 0.04689554600190604,
+      "hierarchy": 0.022796919001848437
+    },
+    {
+      "hierarchy": 0.022640807001153007,
+      "flat": 0.046755796000070404
+    },
+    {
+      "flat": 0.047466682000958826,
+      "hierarchy": 0.0233252270045341
+    },
+    {
+      "hierarchy": 0.022883486999489833,
+      "flat": 0.047060170996701345
+    },
+    {
+      "flat": 0.04683073100022739,
+      "hierarchy": 0.02291053399676457
+    },
+    {
+      "hierarchy": 0.02328127299551852,
+      "flat": 0.047416114997758996
+    },
+    {
+      "flat": 0.046844843003782444,
+      "hierarchy": 0.02302380499895662
+    },
+    {
+      "hierarchy": 0.023178682000434492,
+      "flat": 0.04761385900201276
+    },
+    {
+      "flat": 0.0467078970032162,
+      "hierarchy": 0.02320737999980338
+    },
+    {
+      "hierarchy": 0.02269086299929768,
+      "flat": 0.04718828400655184
+    },
+    {
+      "flat": 0.045776310995279346,
+      "hierarchy": 0.02237533799780067
+    },
+    {
+      "hierarchy": 0.022813657000369858,
+      "flat": 0.04590475300210528
+    },
+    {
+      "flat": 0.04709020500013139,
+      "hierarchy": 0.02310735100036254
+    }
+  ],
+  "median_flat_over_hierarchy": 2.0455852525304947,
+  "caveat": "One desktop observation and two candidates; runtime benefit does not establish planning success orKhadas realtime capability"
+}

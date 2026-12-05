@@ -1,0 +1,303 @@
+{
+  "clock_s": 2.899999999999902,
+  "plan_clock_s": 0.9000000000000007,
+  "models": {
+    "short_hierarchy": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_hierarchy/l3_seed42/last.pt",
+      "checkpoint_sha256": "c8dd94849cde4333f47fa94cf6f7f337184b090c1aa28e5857b4f927ffe1d076",
+      "training_summary": {
+        "epochs": 3,
+        "pretrained_epochs": 85,
+        "levels": 3,
+        "device": "cuda",
+        "parameters": 1509607,
+        "train_clips": 37183,
+        "validation_clips": 13830,
+        "span_frames": 21,
+        "level_dt_s": [
+          0.02,
+          0.04,
+          0.08
+        ],
+        "first_gradient_norms": {
+          "1": 0.9456737637519836,
+          "2": 1.120031714439392,
+          "3": 0.3895556628704071
+        },
+        "gradient_norm_measured_epoch": 2,
+        "initial_validation": {
+          "level1/persistence_mse": 0.3350883553719582,
+          "level1/target_variance": 0.1740488709589811,
+          "level1/true_action_mse": 0.015225715802366955,
+          "level1/shuffled_action_mse": 0.21587593185985413,
+          "level2/persistence_mse": 0.3904732064466886,
+          "level2/target_variance": 0.31324994033589737,
+          "level2/true_action_mse": 0.010987537692382457,
+          "level2/shuffled_action_mse": 0.20517036731884192,
+          "level3/persistence_mse": 0.7811312795480658,
+          "level3/target_variance": 0.3023412328014293,
+          "level3/true_action_mse": 0.012689266557517695,
+          "level3/shuffled_action_mse": 0.2637587911692473,
+          "level1/prediction_over_persistence": 0.04543791378684571,
+          "level1/shuffled_over_true": 14.178376548069718,
+          "level2/prediction_over_persistence": 0.028139031080696156,
+          "level2/shuffled_over_true": 18.673006915924788,
+          "level3/prediction_over_persistence": 0.016244729778148486,
+          "level3/shuffled_over_true": 20.78597608251713
+        },
+        "final_validation": {
+          "level1/persistence_mse": 0.33508835537116693,
+          "level1/target_variance": 0.17404887095757537,
+          "level1/true_action_mse": 0.012693143832690566,
+          "level1/shuffled_action_mse": 0.22747900923879028,
+          "level2/persistence_mse": 0.3286481049173092,
+          "level2/target_variance": 0.27171036437705504,
+          "level2/true_action_mse": 0.007515925188216873,
+          "level2/shuffled_action_mse": 0.16764514558614904,
+          "level3/persistence_mse": 0.7242680087733565,
+          "level3/target_variance": 0.2814581781159834,
+          "level3/true_action_mse": 0.009828517754210007,
+          "level3/shuffled_action_mse": 0.22423517961403192,
+          "level1/prediction_over_persistence": 0.03787999084191024,
+          "level1/shuffled_over_true": 17.921407985067443,
+          "level2/prediction_over_persistence": 0.02286921809607862,
+          "level2/shuffled_over_true": 22.30532388068145,
+          "level3/prediction_over_persistence": 0.013570277349203784,
+          "level3/shuffled_over_true": 22.814750425411976
+        },
+        "physical_robot_qualified": false,
+        "ood_test_performed": false,
+        "independent_test_set": true
+      },
+      "horizon_s": 0.24,
+      "levels": 3,
+      "strategies": {
+        "cross": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 3,
+          "coarse_dt_s": 0.08,
+          "swing_control_ticks": 60
+        },
+        "bypass": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 3,
+          "coarse_dt_s": 0.08,
+          "swing_control_ticks": 60
+        }
+      },
+      "wall_s": 0.618862512998021
+    },
+    "short_flat": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_flat/l1_seed42/last.pt",
+      "checkpoint_sha256": "2b73afccbb6b444c23e66c0adab83bc43d404075ae3177b4cb32a42b88ec0a24",
+      "training_summary": {
+        "epochs": 3,
+        "pretrained_epochs": 85,
+        "levels": 1,
+        "device": "cuda",
+        "parameters": 765951,
+        "train_clips": 37183,
+        "validation_clips": 13830,
+        "span_frames": 21,
+        "level_dt_s": [
+          0.02
+        ],
+        "first_gradient_norms": {
+          "1": 1.405701994895935
+        },
+        "gradient_norm_measured_epoch": 1,
+        "initial_validation": {
+          "level1/persistence_mse": 0.48999366868401045,
+          "level1/target_variance": 0.26489786673497157,
+          "level1/true_action_mse": 0.033510116813266655,
+          "level1/shuffled_action_mse": 0.3275731179070614,
+          "level1/prediction_over_persistence": 0.06838887715277159,
+          "level1/shuffled_over_true": 9.77534992588791
+        },
+        "final_validation": {
+          "level1/persistence_mse": 0.42907243866910477,
+          "level1/target_variance": 0.23292656476170936,
+          "level1/true_action_mse": 0.01819283909501746,
+          "level1/shuffled_action_mse": 0.2737372138801442,
+          "level1/prediction_over_persistence": 0.04240039083248493,
+          "level1/shuffled_over_true": 15.046426368664669
+        },
+        "physical_robot_qualified": false,
+        "ood_test_performed": false,
+        "independent_test_set": true
+      },
+      "horizon_s": 0.24,
+      "levels": 1,
+      "strategies": {
+        "cross": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 12,
+          "coarse_dt_s": 0.02,
+          "swing_control_ticks": 60
+        },
+        "bypass": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 12,
+          "coarse_dt_s": 0.02,
+          "swing_control_ticks": 60
+        }
+      },
+      "wall_s": 0.08128105800278718
+    },
+    "long_hierarchy": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy_long/l3_seed42/last.pt",
+      "checkpoint_sha256": "5be13989ac70393d70ada73a96a3d8f4d08559054c44e1d311fcc8f0dde3102a",
+      "training_summary": {
+        "epochs": 15,
+        "pretrained_epochs": 40,
+        "levels": 3,
+        "device": "cuda",
+        "parameters": 1509607,
+        "train_clips": 5524,
+        "validation_clips": 3010,
+        "span_frames": 57,
+        "level_dt_s": [
+          0.02,
+          0.04,
+          0.08
+        ],
+        "first_gradient_norms": {
+          "1": 45.73423385620117,
+          "2": 7.669300079345703,
+          "3": 7.3571858406066895
+        },
+        "gradient_norm_measured_epoch": 1,
+        "initial_validation": {
+          "level1/persistence_mse": 0.3021412014606775,
+          "level1/target_variance": 0.14567054117889766,
+          "level1/true_action_mse": 0.5754727925969121,
+          "level1/shuffled_action_mse": 0.6349631267924641,
+          "level2/persistence_mse": 0.24742944311854148,
+          "level2/target_variance": 0.09042741148974812,
+          "level2/true_action_mse": 0.2266493933244401,
+          "level2/shuffled_action_mse": 0.2403104421110248,
+          "level3/persistence_mse": 0.5068265141349169,
+          "level3/target_variance": 0.19153318714906045,
+          "level3/true_action_mse": 0.7869767827449051,
+          "level3/shuffled_action_mse": 0.8072114749604286,
+          "level1/prediction_over_persistence": 1.904648521336497,
+          "level1/shuffled_over_true": 1.1033764496964182,
+          "level2/prediction_over_persistence": 0.9160162609097987,
+          "level2/shuffled_over_true": 1.0602739261120786,
+          "level3/prediction_over_persistence": 1.5527537743130235,
+          "level3/shuffled_over_true": 1.0257119303379532
+        },
+        "final_validation": {
+          "level1/persistence_mse": 0.35479607237651833,
+          "level1/target_variance": 0.18400131505429612,
+          "level1/true_action_mse": 0.018968629086253998,
+          "level1/shuffled_action_mse": 0.20285070807900454,
+          "level2/persistence_mse": 0.7972641137879933,
+          "level2/target_variance": 0.30205650915578547,
+          "level2/true_action_mse": 0.02067430094797226,
+          "level2/shuffled_action_mse": 0.33376061732654905,
+          "level3/persistence_mse": 1.2639383014528223,
+          "level3/target_variance": 0.4803207665569291,
+          "level3/true_action_mse": 0.021974875561682587,
+          "level3/shuffled_action_mse": 0.403604652976116,
+          "level1/prediction_over_persistence": 0.05346346975939469,
+          "level1/shuffled_over_true": 10.694009944345657,
+          "level2/prediction_over_persistence": 0.025931558426408645,
+          "level2/shuffled_over_true": 16.14374377960694,
+          "level3/prediction_over_persistence": 0.017386035011696194,
+          "level3/shuffled_over_true": 18.366641114449727
+        },
+        "physical_robot_qualified": false,
+        "ood_test_performed": false,
+        "independent_test_set": false
+      },
+      "horizon_s": 0.96,
+      "levels": 3,
+      "strategies": {
+        "cross": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 12,
+          "coarse_dt_s": 0.08,
+          "swing_control_ticks": 430
+        },
+        "bypass": {
+          "valid": true,
+          "fine_steps": 12,
+          "coarse_steps": 12,
+          "coarse_dt_s": 0.08,
+          "swing_control_ticks": 430
+        }
+      },
+      "wall_s": 0.2618194120004773
+    },
+    "long_flat": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_flat_long/l1_seed42/last.pt",
+      "checkpoint_sha256": "6e6b44d67c21f70245be8ea50a2b61fe92bcc606b5c7ecf47566cf2c317559b9",
+      "training_summary": {
+        "epochs": 15,
+        "pretrained_epochs": 40,
+        "levels": 1,
+        "device": "cuda",
+        "parameters": 765951,
+        "train_clips": 5524,
+        "validation_clips": 3010,
+        "span_frames": 57,
+        "level_dt_s": [
+          0.02
+        ],
+        "first_gradient_norms": {
+          "1": 156.9436798095703
+        },
+        "gradient_norm_measured_epoch": 1,
+        "initial_validation": {
+          "level1/persistence_mse": 0.4396714854251015,
+          "level1/target_variance": 0.21617150989361494,
+          "level1/true_action_mse": 1.2979113952662065,
+          "level1/shuffled_action_mse": 1.3820427926275818,
+          "level1/prediction_over_persistence": 2.9520026617402895,
+          "level1/shuffled_over_true": 1.0648206015204293
+        },
+        "final_validation": {
+          "level1/persistence_mse": 0.4394302680139334,
+          "level1/target_variance": 0.21607878887784154,
+          "level1/true_action_mse": 0.026931981110258456,
+          "level1/shuffled_action_mse": 0.327290180589125,
+          "level1/prediction_over_persistence": 0.06128840699112811,
+          "level1/shuffled_over_true": 12.15247327143191
+        },
+        "physical_robot_qualified": false,
+        "ood_test_performed": false,
+        "independent_test_set": false
+      },
+      "horizon_s": 0.96,
+      "levels": 1,
+      "strategies": {
+        "cross": {
+          "valid": true,
+          "fine_steps": 48,
+          "coarse_steps": 48,
+          "coarse_dt_s": 0.02,
+          "swing_control_ticks": 420
+        },
+        "bypass": {
+          "valid": true,
+          "fine_steps": 48,
+          "coarse_steps": 48,
+          "coarse_dt_s": 0.02,
+          "swing_control_ticks": 420
+        }
+      },
+      "wall_s": 0.2501521869999124
+    }
+  },
+  "future_physics_used": false,
+  "recorded_future_commands_used": false,
+  "outcome_labels_used": false,
+  "selection": "forced physical bank; forecasts do not select execution",
+  "different_long_short_training_lineages": true
+}

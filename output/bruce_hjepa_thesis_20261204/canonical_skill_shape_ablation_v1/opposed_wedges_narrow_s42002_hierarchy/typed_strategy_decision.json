@@ -1,0 +1,89 @@
+{
+  "selected": "cross",
+  "selected_by_model": true,
+  "clock": 2.899999999999902,
+  "strategies": [
+    "cross",
+    "bypass"
+  ],
+  "scores": [
+    1.0871651062139167,
+    29.99622361931173
+  ],
+  "risk": [
+    {
+      "terms": {
+        "tilt": 0.043399231722578396,
+        "capture": 1.0129109773839384,
+        "collision": 0.0,
+        "motor_speed": 0.0,
+        "angle": 0.0,
+        "unsupported": 0.0,
+        "penetration_floor": 0.030854897107399915,
+        "progress": 0.0
+      },
+      "peak_tilt_deg": 2.5470659732818604,
+      "peak_capture_distance_m": 0.07844806570350553,
+      "peak_penetration_m": 0.0,
+      "peak_motor_speed_rad_s": 3.663275718688965,
+      "angle_violation_rad": 0.0,
+      "unsupported_time_fraction": 0.0,
+      "residual_com_speed_m_s": 0.03938060592993463,
+      "horizon_s": 2.0,
+      "samples": 37,
+      "support_geometry": "Outer axis-aligned rectangles, approximate risk only",
+      "torque_and_temperature_predicted": false,
+      "physical_safety_certificate": false,
+      "whole_body_cost": 0.0,
+      "both_sole_progress_cost": 0.0,
+      "conservative_body_risk_links": []
+    },
+    {
+      "terms": {
+        "tilt": 0.030537625360302623,
+        "capture": 1.8504246269076547,
+        "collision": 24.710506151851696,
+        "motor_speed": 0.0,
+        "angle": 0.0,
+        "unsupported": 0.0,
+        "penetration_floor": 0.004755215192081231,
+        "progress": 0.0
+      },
+      "peak_tilt_deg": 3.1254963874816895,
+      "peak_capture_distance_m": 0.08779866024965575,
+      "peak_penetration_m": 0.03354828733862635,
+      "peak_motor_speed_rad_s": 2.4573419927931965,
+      "angle_violation_rad": 0.0,
+      "unsupported_time_fraction": 0.0,
+      "residual_com_speed_m_s": 0.05356833223531075,
+      "horizon_s": 2.0,
+      "samples": 37,
+      "support_geometry": "Outer axis-aligned rectangles, approximate risk only",
+      "torque_and_temperature_predicted": false,
+      "physical_safety_certificate": false,
+      "whole_body_cost": 3.4,
+      "both_sole_progress_cost": 0.0,
+      "conservative_body_risk_links": [
+        "ankle_pitch_link_r"
+      ]
+    }
+  ],
+  "rejected": [],
+  "existing_reference_retained": false,
+  "reference_retained_strategy": null,
+  "method": "exploratory_direct_latent_skill_selection",
+  "checkpoint_sha256": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+  "block_sha256": "a95256ab3b2aec5800dfac01174a58840855f6f03f0424281a01b292b46d3496",
+  "forecast_horizon_s": 2.0,
+  "high_level_decisions": 1,
+  "low_level_feedback_active": true,
+  "precision_gate_passed": false,
+  "precision_gate_waived_for_this_simulation_diagnostic": true,
+  "supervised_outcome_readout": false,
+  "future_physics_used": false,
+  "recorded_future_actions_used": false,
+  "future_observations_used": false,
+  "actual_guards_changed": false,
+  "hardware_qualification": false,
+  "wall_s": 0.07277343200257747
+}

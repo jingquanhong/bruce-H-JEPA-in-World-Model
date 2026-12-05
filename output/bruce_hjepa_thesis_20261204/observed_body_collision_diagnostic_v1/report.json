@@ -1,0 +1,61 @@
+{
+  "role": "Post-hoc mechanism diagnostic on two already inspected development cases",
+  "records": [
+    {
+      "height_cm": 4,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/crossing_clearance_development_v1/box_h04_s27004",
+      "actual_success": true,
+      "actual_obstacle_contact": false,
+      "actual_contact_links": [],
+      "actual_first_contact_s": null,
+      "observed_body_risk_links": {
+        "knee_pitch_link_r": {
+          "first_s": 0.0,
+          "flagged_samples": 185,
+          "max_penetration_bound_m": 0.06825594013960681
+        }
+      },
+      "foot_only_flagged_samples": 0,
+      "samples": 360,
+      "body_risk_wall_s": 0.039832679998653475,
+      "body_risk_ms_per_state": 0.11064633332959299,
+      "input": "Stored causal joint/IMU/rolling estimate and recorded pre-motion depth map only",
+      "diagnostic_time": "Contemporaneous observed state, NOT prediction before the motion",
+      "conservative_box_flags_are_contacts": false
+    },
+    {
+      "height_cm": 6,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/crossing_clearance_development_v1/box_h06_s27004",
+      "actual_success": false,
+      "actual_obstacle_contact": true,
+      "actual_contact_links": [
+        "knee_pitch_link_r"
+      ],
+      "actual_first_contact_s": 3.419999999999845,
+      "observed_body_risk_links": {
+        "knee_pitch_link_r": {
+          "first_s": 0.0,
+          "flagged_samples": 185,
+          "max_penetration_bound_m": 0.08849653036289144
+        }
+      },
+      "foot_only_flagged_samples": 0,
+      "samples": 700,
+      "body_risk_wall_s": 0.07064569999783998,
+      "body_risk_ms_per_state": 0.10092242856834284,
+      "input": "Stored causal joint/IMU/rolling estimate and recorded pre-motion depth map only",
+      "diagnostic_time": "Contemporaneous observed state, NOT prediction before the motion",
+      "conservative_box_flags_are_contacts": false
+    }
+  ],
+  "source_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_body_collision_audit.py": "6a237fb0ae6ea219a5f676aac3c915c2e7110c7dd61ea5217b4396beb02a119c",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/observed_body_geometry.py": "0e2148da27ad6bdbba3036f6275d90446a8e280ae26d1ac91029ed108d2dc7f1"
+  },
+  "whole_project_complete": false,
+  "model_fitted": false,
+  "physical_trials": 0,
+  "hardware": false,
+  "PPO": false,
+  "uncertainty": "CAD bounding boxes, depth dilation and estimator error can produce false positives; no contact or safety certificate"
+}

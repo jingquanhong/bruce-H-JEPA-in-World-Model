@@ -1,0 +1,34 @@
+{
+  "scope": "Recorded-sensor compute replay with frozen foot position/COM tasks in private arrays; neither physics simulation nor live control qualification",
+  "hardware_actuated": false,
+  "shared_memory_attached": false,
+  "serial_opened": false,
+  "live_io_timing_qualified": false,
+  "samples": 4420,
+  "compiled_native_models": false,
+  "all_motor_outputs_finite": true,
+  "estimator_ms": {
+    "median": 0.4280160001144395,
+    "p95": 0.43816799966407416,
+    "p99": 0.44729554997502424,
+    "max": 0.4738340003314079
+  },
+  "estimator_and_wbc_ms": {
+    "median": 1.2811970000257134,
+    "p95": 1.3862112499737123,
+    "p99": 1.4187419706468063,
+    "max": 1.48909499966976
+  },
+  "compute_cycles_over_2ms": 0,
+  "wall_s": 8.510927614000138,
+  "qp_status_counts": {
+    "solved": 4420
+  },
+  "exclusions": [
+    "Actual sensor/motor communication",
+    "OS periodic scheduling",
+    "Online footstep/COM replanning",
+    "Physical tracking and balance"
+  ],
+  "native_model_binary": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/native_reference_test/Library/ROBOT_MODEL/BRUCE_KINEMATICS_AOT.py"
+}

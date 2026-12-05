@@ -1,0 +1,63 @@
+{
+  "selected": "cross",
+  "selected_by_model": true,
+  "clock": 2.899999999999902,
+  "strategies": [
+    "cross"
+  ],
+  "scores": [
+    6.344336540002941
+  ],
+  "risk": [
+    {
+      "terms": {
+        "tilt": 0.18914778498641682,
+        "capture": 6.151027410683668,
+        "collision": 0.0,
+        "motor_speed": 0.0,
+        "angle": 0.0,
+        "unsupported": 0.0,
+        "penetration_floor": 0.0041613443328561315,
+        "progress": 0.0
+      },
+      "peak_tilt_deg": 6.91693115234375,
+      "peak_capture_distance_m": 0.17024627916252785,
+      "peak_penetration_m": 0.0,
+      "peak_motor_speed_rad_s": 4.0781677821625335,
+      "angle_violation_rad": 0.0,
+      "unsupported_time_fraction": 0.0,
+      "residual_com_speed_m_s": 0.03521317803580553,
+      "horizon_s": 2.0,
+      "samples": 37,
+      "support_geometry": "Outer axis-aligned rectangles, approximate risk only",
+      "torque_and_temperature_predicted": false,
+      "physical_safety_certificate": false,
+      "whole_body_cost": 0.0,
+      "both_sole_progress_cost": 0.0,
+      "conservative_body_risk_links": []
+    }
+  ],
+  "rejected": [
+    {
+      "strategy": "bypass",
+      "reason": "Observed width requires a separate lateral gait"
+    }
+  ],
+  "existing_reference_retained": false,
+  "reference_retained_strategy": null,
+  "method": "exploratory_direct_latent_skill_selection",
+  "checkpoint_sha256": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+  "block_sha256": "333cbce94d3ab1800897e3dc03a0fc570102d473a6a6edc2942280777e7aa6b2",
+  "forecast_horizon_s": 2.0,
+  "high_level_decisions": 1,
+  "low_level_feedback_active": true,
+  "precision_gate_passed": false,
+  "precision_gate_waived_for_this_simulation_diagnostic": true,
+  "supervised_outcome_readout": false,
+  "future_physics_used": false,
+  "recorded_future_actions_used": false,
+  "future_observations_used": false,
+  "actual_guards_changed": false,
+  "hardware_qualification": false,
+  "wall_s": 0.09312784500070848
+}

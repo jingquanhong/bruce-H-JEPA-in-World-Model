@@ -1,0 +1,462 @@
+{
+  "suite": "mujoco_long_options",
+  "reserved_final_test": false,
+  "independent_physical_conditions": 9,
+  "episode_count": 18,
+  "methods": {
+    "flat": {
+      "successes": 1,
+      "trials": 9,
+      "success_rate": 0.1111111111111111,
+      "wilson95": [
+        0.019890887638545657,
+        0.43499970557664625
+      ],
+      "by_shape": {
+        "chamfered": {
+          "successes": 1,
+          "trials": 3
+        },
+        "roof_offset": {
+          "successes": 0,
+          "trials": 3
+        },
+        "triple": {
+          "successes": 0,
+          "trials": 3
+        }
+      },
+      "collisions": 8,
+      "failures": {
+        "actuator_guard": 8
+      }
+    },
+    "hjepa": {
+      "successes": 6,
+      "trials": 9,
+      "success_rate": 0.6666666666666666,
+      "wilson95": [
+        0.3542021355804034,
+        0.8794161816130857
+      ],
+      "by_shape": {
+        "chamfered": {
+          "successes": 2,
+          "trials": 3
+        },
+        "roof_offset": {
+          "successes": 1,
+          "trials": 3
+        },
+        "triple": {
+          "successes": 3,
+          "trials": 3
+        }
+      },
+      "collisions": 0,
+      "failures": {
+        "actuator_guard": 3
+      }
+    }
+  },
+  "paired_comparison": {
+    "flat": {
+      "conditions": 9,
+      "hjepa_wins": 5,
+      "hjepa_losses": 0,
+      "paired_rate_difference": 0.5555555555555556,
+      "paired_bootstrap95": [
+        0.2222222222222222,
+        0.8888888888888888
+      ],
+      "exact_mcnemar_p": 0.0625,
+      "limitation": "Small predeclared set; same seed shared across fixed shape families; not broad population inference"
+    }
+  },
+  "prefix_audit": [
+    {
+      "family": "roof_offset",
+      "seed": 11001,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "roof_offset",
+      "seed": 11002,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "roof_offset",
+      "seed": 11003,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "triple",
+      "seed": 11001,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "triple",
+      "seed": 11002,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "triple",
+      "seed": 11003,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "chamfered",
+      "seed": 11001,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "chamfered",
+      "seed": 11002,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "chamfered",
+      "seed": 11003,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "prefix_all_passed": true,
+  "rows": [
+    {
+      "id": "000_roof_offset_flat_s11001",
+      "family": "roof_offset",
+      "seed": 11001,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.159999999999764,
+      "collision": true,
+      "max_tilt_deg": 5.61409312906976,
+      "motor_speed_rad_s": 15.186689376831055,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12181810649053659,
+      "planning_p95_s": 0.21148733374866424,
+      "rejected_all_candidates": 2,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/000_roof_offset_flat_s11001"
+    },
+    {
+      "id": "001_roof_offset_hjepa_s11001",
+      "family": "roof_offset",
+      "seed": 11001,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.579999999999718,
+      "collision": false,
+      "max_tilt_deg": 6.526008399269141,
+      "motor_speed_rad_s": 9.88686466217041,
+      "root_force": 0.0,
+      "planning_decisions": 21,
+      "planning_median_s": 0.11783937001018785,
+      "planning_p95_s": 0.12689959100680426,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/001_roof_offset_hjepa_s11001"
+    },
+    {
+      "id": "002_roof_offset_flat_s11002",
+      "family": "roof_offset",
+      "seed": 11002,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.139999999999766,
+      "collision": true,
+      "max_tilt_deg": 5.8797058192847915,
+      "motor_speed_rad_s": 11.008235931396484,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12249755150696728,
+      "planning_p95_s": 0.216558726002404,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/002_roof_offset_flat_s11002"
+    },
+    {
+      "id": "003_roof_offset_hjepa_s11002",
+      "family": "roof_offset",
+      "seed": 11002,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.959999999999676,
+      "collision": false,
+      "max_tilt_deg": 12.629542121126303,
+      "motor_speed_rad_s": 13.440629959106445,
+      "root_force": 0.0,
+      "planning_decisions": 26,
+      "planning_median_s": 0.11479842700646259,
+      "planning_p95_s": 0.12476565525139449,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/003_roof_offset_hjepa_s11002"
+    },
+    {
+      "id": "004_roof_offset_flat_s11003",
+      "family": "roof_offset",
+      "seed": 11003,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.219999999999757,
+      "collision": true,
+      "max_tilt_deg": 6.17436130108277,
+      "motor_speed_rad_s": 10.173762321472168,
+      "root_force": 0.0,
+      "planning_decisions": 17,
+      "planning_median_s": 0.1201456009875983,
+      "planning_p95_s": 0.19734241400728908,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/004_roof_offset_flat_s11003"
+    },
+    {
+      "id": "005_roof_offset_hjepa_s11003",
+      "family": "roof_offset",
+      "seed": 11003,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.719999999999581,
+      "collision": false,
+      "max_tilt_deg": 7.165424662997808,
+      "motor_speed_rad_s": 6.199090003967285,
+      "root_force": 0.0,
+      "planning_decisions": 73,
+      "planning_median_s": 0.1155147579847835,
+      "planning_p95_s": 0.12100165680167266,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/005_roof_offset_hjepa_s11003"
+    },
+    {
+      "id": "006_triple_flat_s11001",
+      "family": "triple",
+      "seed": 11001,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.159999999999764,
+      "collision": true,
+      "max_tilt_deg": 6.346735225724369,
+      "motor_speed_rad_s": 10.295201301574707,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12332194899499882,
+      "planning_p95_s": 0.22082887375290738,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/006_triple_flat_s11001"
+    },
+    {
+      "id": "007_triple_hjepa_s11001",
+      "family": "triple",
+      "seed": 11001,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.239999999999425,
+      "collision": false,
+      "max_tilt_deg": 7.16871479584942,
+      "motor_speed_rad_s": 6.006991386413574,
+      "root_force": 0.0,
+      "planning_decisions": 55,
+      "planning_median_s": 0.11390521901194006,
+      "planning_p95_s": 0.12077663330710493,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/007_triple_hjepa_s11001"
+    },
+    {
+      "id": "008_triple_flat_s11002",
+      "family": "triple",
+      "seed": 11002,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.159999999999764,
+      "collision": true,
+      "max_tilt_deg": 7.197748357927902,
+      "motor_speed_rad_s": 10.339408874511719,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12101374000485521,
+      "planning_p95_s": 0.20986062725569354,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/008_triple_flat_s11002"
+    },
+    {
+      "id": "009_triple_hjepa_s11002",
+      "family": "triple",
+      "seed": 11002,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.339999999999414,
+      "collision": false,
+      "max_tilt_deg": 7.42753336673879,
+      "motor_speed_rad_s": 6.466426372528076,
+      "root_force": 0.0,
+      "planning_decisions": 56,
+      "planning_median_s": 0.11392924649408087,
+      "planning_p95_s": 0.12195122124103364,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/009_triple_hjepa_s11002"
+    },
+    {
+      "id": "010_triple_flat_s11003",
+      "family": "triple",
+      "seed": 11003,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.119999999999768,
+      "collision": true,
+      "max_tilt_deg": 7.201012162901713,
+      "motor_speed_rad_s": 10.781416893005371,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12319860450224951,
+      "planning_p95_s": 0.21737678300996777,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/010_triple_flat_s11003"
+    },
+    {
+      "id": "011_triple_hjepa_s11003",
+      "family": "triple",
+      "seed": 11003,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.4599999999994,
+      "collision": false,
+      "max_tilt_deg": 7.57318776718862,
+      "motor_speed_rad_s": 6.613632678985596,
+      "root_force": 0.0,
+      "planning_decisions": 57,
+      "planning_median_s": 0.11386336199939251,
+      "planning_p95_s": 0.1241076586069539,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/011_triple_hjepa_s11003"
+    },
+    {
+      "id": "012_chamfered_flat_s11001",
+      "family": "chamfered",
+      "seed": 11001,
+      "method": "flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.819999999999615,
+      "collision": false,
+      "max_tilt_deg": 6.473343269630492,
+      "motor_speed_rad_s": 6.115288734436035,
+      "root_force": 0.0,
+      "planning_decisions": 74,
+      "planning_median_s": 0.11589202999311965,
+      "planning_p95_s": 0.12964819879707648,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/012_chamfered_flat_s11001"
+    },
+    {
+      "id": "013_chamfered_hjepa_s11001",
+      "family": "chamfered",
+      "seed": 11001,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.439999999999403,
+      "collision": false,
+      "max_tilt_deg": 7.6057879660628815,
+      "motor_speed_rad_s": 6.51623010635376,
+      "root_force": 0.0,
+      "planning_decisions": 57,
+      "planning_median_s": 0.1141298349830322,
+      "planning_p95_s": 0.12206002702005206,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/013_chamfered_hjepa_s11001"
+    },
+    {
+      "id": "014_chamfered_flat_s11002",
+      "family": "chamfered",
+      "seed": 11002,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.139999999999766,
+      "collision": true,
+      "max_tilt_deg": 6.431163152930446,
+      "motor_speed_rad_s": 10.835813522338867,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.12393050199898425,
+      "planning_p95_s": 0.21801181699265726,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/014_chamfered_flat_s11002"
+    },
+    {
+      "id": "015_chamfered_hjepa_s11002",
+      "family": "chamfered",
+      "seed": 11002,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.039999999999777,
+      "collision": false,
+      "max_tilt_deg": 8.486618744986533,
+      "motor_speed_rad_s": 11.82422924041748,
+      "root_force": 0.0,
+      "planning_decisions": 15,
+      "planning_median_s": 0.12431008901330642,
+      "planning_p95_s": 0.23338450479495768,
+      "rejected_all_candidates": 4,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/015_chamfered_hjepa_s11002"
+    },
+    {
+      "id": "016_chamfered_flat_s11003",
+      "family": "chamfered",
+      "seed": 11003,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.239999999999755,
+      "collision": true,
+      "max_tilt_deg": 6.704971803804126,
+      "motor_speed_rad_s": 10.53569221496582,
+      "root_force": 0.0,
+      "planning_decisions": 17,
+      "planning_median_s": 0.11819301801733673,
+      "planning_p95_s": 0.19526081162039166,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/016_chamfered_flat_s11003"
+    },
+    {
+      "id": "017_chamfered_hjepa_s11003",
+      "family": "chamfered",
+      "seed": 11003,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.4599999999994,
+      "collision": false,
+      "max_tilt_deg": 7.5729197615900645,
+      "motor_speed_rad_s": 6.613582134246826,
+      "root_force": 0.0,
+      "planning_decisions": 57,
+      "planning_median_s": 0.11484222899889573,
+      "planning_p95_s": 0.12183765379013493,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/017_chamfered_hjepa_s11003"
+    }
+  ],
+  "all_base_forces_zero": true,
+  "hardware_qualified": false,
+  "timed_simulation": "Synchronous physics pauses during planning. Wall time must not be read as hardware real-time qualification."
+}

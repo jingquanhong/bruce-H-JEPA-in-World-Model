@@ -1,0 +1,41 @@
+{
+  "battery_voltage_V": 16.2,
+  "gyro_mean_rad_s": [
+    -0.0009800281,
+    0.0007994971,
+    9.36036e-05
+  ],
+  "gyro_std_rad_s": [
+    0.00476606865,
+    0.00187521795,
+    0.00135756383
+  ],
+  "native_velocity_filter": true,
+  "compute_delay": true,
+  "measured_sources": {
+    "voltage": "../bruce_real_stepover_4cm_20261127/khadas_readonly_health.json",
+    "gyro": "3997 passive samples, ~800Hz, 4.997114s; summary in BRUCE越障_接续记录.txt; robot supported, motors disabled",
+    "compute": "../bruce_real_stepover_4cm_20261127/full_cycle_concurrent.json",
+    "native_coordinates": "../bruce_real_stepover_4cm_20261127/nonlinear_frame_validation.json"
+  },
+  "measured_scope": "Passive motor/IMU reads and CPU benchmark; no hardware crossing or powered motor response identification",
+  "assumptions": {
+    "gyro": "Replay 3839 original passive frames after200ms warmup, preserving correlation; seed chooses cyclic starting phase; interpolation at200Hz. Supported vibration included; not an electrical-noise-only identification.",
+    "compute_delay": "Synthetic quantile reconstruction; benchmark excluded actuator write. Round UP to next 5ms simulation tick; command latest-sequence hold, stale arrivals discarded. Not measured end-to-end latency.",
+    "encoder_velocity": "Native code .90 previous weight at 1kHz, approximated by .90**5 every5ms in native motor coordinates",
+    "actuator": "10ms nominal response, optional engineering motor jitter, spec torque-speed envelope; not motor identification",
+    "rotor_inertia": "Fixed diagonal at initial actual native Jacobian; cross terms/angle-varying rotor inertia omitted",
+    "translation_attitude": "Simulator fused pose/velocity plus engineering noise; onboard state estimator remains unqualified",
+    "initial_state": "Level settled standing; 18.296deg passive support inclination is not injected as IMU bias"
+  },
+  "hardware_qualified": false,
+  "gyro_replay_file": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/frozen_5cm_candidate/project/inputs/passive_imu.json",
+  "compute_replay_file": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/frozen_5cm_candidate/project/inputs/compute_durations_ms.npy",
+  "actuation_transport_assumption_ms": 1.0,
+  "provenance": {
+    "compute": "46376 measured full shadow pipeline CPU durations from actual Khadas, 2026-11-27",
+    "transport": "1 ms added engineering assumption; not identified from end-to-end measurements",
+    "motor_response": "10 ms assumed, must sweep 5-20 ms; not identified",
+    "pose": "unchanged native 0.0.5 IK standing target; not low simulation stance"
+  }
+}

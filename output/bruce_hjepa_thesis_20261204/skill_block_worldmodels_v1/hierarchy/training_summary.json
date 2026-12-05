@@ -1,0 +1,23 @@
+{
+  "device": "cuda",
+  "epochs": 40,
+  "levels": [
+    2,
+    3
+  ],
+  "model_frozen": true,
+  "JEPA_latent_future_targets": true,
+  "identity_physical_targets": true,
+  "success_labels_used": false,
+  "parent_checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/hierarchy/l3_seed42/last.pt",
+  "parent_sha256": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+  "block_sha256": "b6c4a8d910a97699ac2b79c2df917f9448cb7b77b2fa7309d457aac667ca8a43",
+  "parameters": 398022,
+  "first_gradient_norms": {
+    "2": 0.8471187949180603,
+    "3": 1.5107996463775635
+  },
+  "train_windows": 1248,
+  "val_windows": 464,
+  "checkpoint_selection": "Fixed40th epoch only,not best validation"
+}

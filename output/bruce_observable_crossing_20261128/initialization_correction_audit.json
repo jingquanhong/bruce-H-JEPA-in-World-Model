@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-11-28T22:19:27.812370+08:00",
+  "physical_state": "trial stopped before first WBC command; all 10 motors OFF after retry",
+  "trial": "output/bruce_observable_crossing_20261128/hardware_full_pipeline/step-20261128-220347",
+  "actuation": "initialization and position hold on rig only; no grounded balance or crossing activated",
+  "initialization_error_degrees_sim_minus_saved_native": [
+    -0.3688600404155359,
+    -0.5624017413533977,
+    6.4327995291724624,
+    -13.323191564483912,
+    11.937521048904644,
+    -0.9224468726450693,
+    -1.5936760453561054,
+    2.265780517496785,
+    -11.881410347680506,
+    6.422691416800241
+  ],
+  "corrected_init": "output/bruce_observable_crossing_20261128/integrated_native_v1/initialization.json",
+  "new_initialization_deployed": true,
+  "new_initialization_executed": true,
+  "real_autonomous_success": false,
+  "simulation_results": {
+    "saved_real_initial_pose_dcm": {
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 4.459999999999731,
+      "max_tilt_deg": 16.50258785793452
+    },
+    "saved_real_initial_pose_nominal": {
+      "success": false,
+      "outcome": "software_error",
+      "time_s": 2.0000000000000013,
+      "max_tilt_deg": 0.4937858949905664
+    },
+    "saved_real_initial_pose_recenter": {
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 4.439999999999733,
+      "max_tilt_deg": 16.13670148967184
+    },
+    "saved_real_initial_pose_capture_bias": {
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.239999999999425,
+      "max_tilt_deg": 7.409471261908251
+    },
+    "saved_real_initial_pose_prepared_dcm": {
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 5.079999999999663,
+      "max_tilt_deg": 16.635378343401268
+    },
+    "saved_real_initial_pose_double_support": {
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 4.1999999999997595,
+      "max_tilt_deg": 18.6693783305025
+    },
+    "saved_real_initial_pose_prepared": {
+      "success": false,
+      "outcome": "tilt_over15",
+      "time_s": 5.199999999999649,
+      "max_tilt_deg": 15.142999412968255
+    }
+  },
+  "active_supervisor_pid": 11844,
+  "qualified_nominal_run": "saved_real_initial_pose_capture_bias",
+  "motor_bridge_audit": "restored_pose_drive_audit.json",
+  "measured_initialization_error_max_rad": 0.013787569877335093,
+  "measured_initialization_error_max_deg": 0.7899,
+  "latest_hardware_failure": "balance_handoff_failure.json"
+}

@@ -1,0 +1,17 @@
+{
+  "hardware_io": false,
+  "hostname": "Khadas",
+  "samples": 672,
+  "includes": "native encoder conversion + state assembly + WBC + nonlinear motor limits + live shared-memory reads (timing only)",
+  "feedback_used_for_controller": "recorded simulation inputs; no live torque commands",
+  "concurrent_stack_verified_externally": false,
+  "excludes": "actuator command write and motor closed-loop behavior",
+  "target_cycle_ms": 5.0,
+  "median_ms": 3.9674879999438417,
+  "p95_ms": 4.827440700000806,
+  "p99_ms": 5.33193017055964,
+  "maximum_ms": 5.660588999489846,
+  "missed_5ms": 23,
+  "missed_10ms": 0,
+  "hardware_qualified": false
+}

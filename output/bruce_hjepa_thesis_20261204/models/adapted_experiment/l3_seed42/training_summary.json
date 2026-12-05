@@ -1,0 +1,63 @@
+{
+  "epochs": 10,
+  "pretrained_epochs": 40,
+  "levels": 3,
+  "device": "cuda",
+  "parameters": 1509607,
+  "train_clips": 6540,
+  "validation_clips": 3679,
+  "span_frames": 21,
+  "level_dt_s": [
+    0.02,
+    0.04,
+    0.08
+  ],
+  "first_gradient_norms": {
+    "1": 1.4869681596755981,
+    "2": 1.0326968431472778,
+    "3": 0.8470419049263
+  },
+  "initial_validation": {
+    "level1/persistence_mse": 0.3529381708103489,
+    "level1/target_variance": 0.2596863973911682,
+    "level1/true_action_mse": 0.059523762741117765,
+    "level1/shuffled_action_mse": 0.23084596436914132,
+    "level2/persistence_mse": 0.32617818835427975,
+    "level2/target_variance": 0.49768449901568157,
+    "level2/true_action_mse": 0.015394905063596568,
+    "level2/shuffled_action_mse": 0.190702964791096,
+    "level3/persistence_mse": 0.5489959986778056,
+    "level3/target_variance": 0.3851872723413365,
+    "level3/true_action_mse": 0.032454488628545684,
+    "level3/shuffled_action_mse": 0.3029101760639966,
+    "level1/prediction_over_persistence": 0.16865209734739295,
+    "level1/shuffled_over_true": 3.8782152494818303,
+    "level2/prediction_over_persistence": 0.04719783729645138,
+    "level2/shuffled_over_true": 12.387407652291417,
+    "level3/prediction_over_persistence": 0.05911607499272969,
+    "level3/shuffled_over_true": 9.333383111683627
+  },
+  "final_validation": {
+    "level1/persistence_mse": 0.3915088624124248,
+    "level1/target_variance": 0.2988630986549939,
+    "level1/true_action_mse": 0.045894576436084356,
+    "level1/shuffled_action_mse": 0.24987874669586108,
+    "level2/persistence_mse": 0.34110798565463507,
+    "level2/target_variance": 0.48952733472306487,
+    "level2/true_action_mse": 0.01680723498813346,
+    "level2/shuffled_action_mse": 0.20234631020808655,
+    "level3/persistence_mse": 0.601789786255653,
+    "level3/target_variance": 0.40014274913223574,
+    "level3/true_action_mse": 0.028150636030516235,
+    "level3/shuffled_action_mse": 0.32077800400131623,
+    "level1/prediction_over_persistence": 0.11722487239059716,
+    "level1/shuffled_over_true": 5.444624748718572,
+    "level2/prediction_over_persistence": 0.049272475857983715,
+    "level2/shuffled_over_true": 12.039238479794603,
+    "level3/prediction_over_persistence": 0.046778188452931385,
+    "level3/shuffled_over_true": 11.395053513305422
+  },
+  "physical_robot_qualified": false,
+  "ood_test_performed": false,
+  "independent_test_set": true
+}

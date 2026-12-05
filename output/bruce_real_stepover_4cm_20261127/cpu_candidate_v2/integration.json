@@ -1,0 +1,42 @@
+{
+  "status": "simulation_validated_CPU_integration_candidate",
+  "hardware_qualified": false,
+  "hardware_io_implemented": false,
+  "source_successful_run": "output/bruce_real_stepover_4cm_20261127/sim_4cm_preflight/seed_13",
+  "interface": "CrossingCPUController.step(state, measured_battery_voltage, dt=.005)",
+  "cpu_dependencies": [
+    "numpy",
+    "scipy",
+    "osqp",
+    "pinocchio"
+  ],
+  "gpu_required": false,
+  "neural_model_required": false,
+  "hardware_coordinates": "URDF to legacy DH uses nonlinear hip Euler conversion and virtual-work torque Jacobian; bruce_hardware_frames.py",
+  "check_command": "python3 check_crossing_cpu_bundle.py",
+  "integration_target": "existing BRUCE estimator and supervised motor driver; retain the validated IMU walking version",
+  "state_mapping": {
+    "base_pos": "Bruce.p_wb",
+    "base_vel": "Bruce.v_wb",
+    "base_quat": "wxyz quaternion converted from Bruce.R_wb",
+    "base_ang": "Bruce.R_wb @ Bruce.w_bb",
+    "joint_order": [
+      "hip_yaw_r",
+      "hip_pitch_r",
+      "hip_roll_r",
+      "knee_pitch_r",
+      "ankle_pitch_r",
+      "hip_yaw_l",
+      "hip_pitch_l",
+      "hip_roll_l",
+      "knee_pitch_l",
+      "ankle_pitch_l"
+    ]
+  },
+  "remaining": [
+    "No connection to Khadas was available",
+    "Onboard CPU timing and exact firmware/state-frame adapter must be verified",
+    "Physical crossing has not been executed or validated"
+  ],
+  "stock_hardware": "original motors, original linkage, original battery per user confirmation"
+}

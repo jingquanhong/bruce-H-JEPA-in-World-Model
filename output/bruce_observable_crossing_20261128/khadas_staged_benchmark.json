@@ -1,0 +1,47 @@
+{
+  "scope": "Recorded-sensor compute replay with frozen foot position/COM tasks in private arrays; neither physics simulation nor live control qualification",
+  "hardware_actuated": false,
+  "shared_memory_attached": false,
+  "serial_opened": false,
+  "live_io_timing_qualified": false,
+  "samples": 4420,
+  "compiled_native_models": true,
+  "all_motor_outputs_finite": true,
+  "estimator_ms": {
+    "median": 1.1538170001585968,
+    "p95": 1.1765660501168895,
+    "p99": 1.2305239997658646,
+    "max": 1.345439000033366
+  },
+  "estimator_and_wbc_ms": {
+    "median": 3.146164000099816,
+    "p95": 3.42325759979758,
+    "p99": 3.5150202104341597,
+    "max": 3.9537780003229273
+  },
+  "sensor_estimator_and_native_model_ms": {
+    "median": 1.7808910006351653,
+    "p95": 1.8123909994756104,
+    "p99": 1.9071810002060374,
+    "max": 2.0620540008167154
+  },
+  "wbc_only_ms": {
+    "median": 1.3643970005432493,
+    "p95": 1.6444075998606422,
+    "p99": 1.7080742300549916,
+    "max": 2.1521779999602586
+  },
+  "compute_pipeline_explanation": "Saved native architecture separates estimator/model and WBC processes. Per-stage budgets are relevant to throughput; their sum plus communication determines latency. This serial replay does not qualify actual parallel scheduling.",
+  "compute_cycles_over_2ms": 4220,
+  "wall_s": 15.871996006999325,
+  "qp_status_counts": {
+    "solved": 4420
+  },
+  "exclusions": [
+    "Actual sensor/motor communication",
+    "OS periodic scheduling",
+    "Online footstep/COM replanning",
+    "Physical tracking and balance"
+  ],
+  "native_model_binary": "/home/khadas/BRUCE/BRUCE-OP/Library/ROBOT_MODEL/BRUCE_kinematics.cpython-310-aarch64-linux-gnu.so"
+}

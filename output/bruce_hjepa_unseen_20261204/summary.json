@@ -1,0 +1,384 @@
+{
+  "manifest": {
+    "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/last.pt",
+    "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+    "model_training_performed": false,
+    "hardware_access": false,
+    "obstacle_geometry_source": "provided dimensions",
+    "cases": [
+      {
+        "id": "h45_d60_s9501_fixed",
+        "height": 0.045,
+        "depth": 0.06,
+        "seed": 9501,
+        "method": "fixed"
+      },
+      {
+        "id": "h45_d60_s9501_hjepa",
+        "height": 0.045,
+        "depth": 0.06,
+        "seed": 9501,
+        "method": "hjepa"
+      },
+      {
+        "id": "h55_d60_s9502_fixed",
+        "height": 0.055,
+        "depth": 0.06,
+        "seed": 9502,
+        "method": "fixed"
+      },
+      {
+        "id": "h55_d60_s9502_hjepa",
+        "height": 0.055,
+        "depth": 0.06,
+        "seed": 9502,
+        "method": "hjepa"
+      }
+    ],
+    "baseline": "same estimator, WBC, landing feedback, noise, fixed 2cm clearance",
+    "hjepa": "one current-observation choice of 1mm/2cm/4cm clearance before first swing",
+    "task_proposal": "online controller clone, held measured state, nominal phase progression",
+    "policy": "frozen checkpoint and costs; do not tune from these outcomes",
+    "trial_unit": "one obstacle/seed pair; methods share initial conditions",
+    "training_obstacle_geometries": [
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.02
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.07,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "h45_d60_s9501_fixed",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "fixed",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h45_d60_s9501_fixed",
+      "success": true,
+      "outcome": "crossing_success",
+      "returncode": 0,
+      "time_s": 8.799999999999608,
+      "metrics": {
+        "max_motor_speed_rad_s": 7.522834777832031,
+        "max_motor_current_A": 14.992613792419434,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.27176034450531006,
+          0.2195594310760498
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": null
+    },
+    {
+      "id": "h45_d60_s9501_hjepa",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "hjepa",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h45_d60_s9501_hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "returncode": 0,
+      "time_s": 8.799999999999608,
+      "metrics": {
+        "max_motor_speed_rad_s": 8.942680358886719,
+        "max_motor_current_A": 16.302078247070312,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.29080864787101746,
+          0.24577245116233826
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": {
+        "decisions": [
+          {
+            "clock_s": 2.9799999999998934,
+            "plan_clock_s": 0.9800000000000008,
+            "boundary": 0,
+            "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+            "candidates": [
+              {
+                "clearance_m": 0.001,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 15.535904849522044,
+                "lift_effort_cost": 2.5000000000000005e-05,
+                "latent_goal_cost": 3.0658798217773438,
+                "predicted_max_tilt_deg": 3.300381349985539,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 12.4700000277447,
+                "raw_research_cost": 15.535879849522043
+              },
+              {
+                "clearance_m": 0.02,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.231192521650794,
+                "lift_effort_cost": 0.01,
+                "latent_goal_cost": 3.2026281356811523,
+                "predicted_max_tilt_deg": 3.441110617656794,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 11.018564385969642,
+                "raw_research_cost": 14.221192521650794
+              },
+              {
+                "clearance_m": 0.04,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.173503844621413,
+                "lift_effort_cost": 0.04,
+                "latent_goal_cost": 3.3668994903564453,
+                "predicted_max_tilt_deg": 3.498954725729078,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.766604354264969,
+                "raw_research_cost": 14.133503844621414
+              }
+            ],
+            "selected_index": 2,
+            "selected_clearance_m": 0.04,
+            "fallback": null,
+            "horizon_s": 0.24,
+            "proposal": "current controller clone; held observed state; nominal phase progression",
+            "execution": "selected clearance parameter; live estimator feedback/contact gates/WBC",
+            "future_observations_used": false,
+            "recorded_future_commands_used": false,
+            "obstacle_geometry_source": "provided experiment dimensions; not vision estimation",
+            "inference_wall_s": 0.4990214810241014
+          }
+        ],
+        "physical_execution": true,
+        "hardware_actuated": false,
+        "parameter_selection_only": true
+      }
+    },
+    {
+      "id": "h55_d60_s9502_fixed",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "fixed",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h55_d60_s9502_fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "returncode": 0,
+      "time_s": 4.799999999999693,
+      "metrics": {
+        "max_motor_speed_rad_s": 10.803509712219238,
+        "max_motor_current_A": 25.316402435302734,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26022660732269287,
+          0.31610360741615295
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": null
+    },
+    {
+      "id": "h55_d60_s9502_hjepa",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "hjepa",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h55_d60_s9502_hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "returncode": 0,
+      "time_s": 4.799999999999693,
+      "metrics": {
+        "max_motor_speed_rad_s": 10.803509712219238,
+        "max_motor_current_A": 25.316402435302734,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26022660732269287,
+          0.31610360741615295
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": {
+        "decisions": [
+          {
+            "clock_s": 2.9799999999998934,
+            "plan_clock_s": 0.9800000000000008,
+            "boundary": 0,
+            "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+            "candidates": [
+              {
+                "clearance_m": 0.001,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.559213605487276,
+                "lift_effort_cost": 2.5000000000000005e-05,
+                "latent_goal_cost": 3.1379616260528564,
+                "predicted_max_tilt_deg": 3.383351988067225,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 11.421226979434419,
+                "raw_research_cost": 14.559188605487275
+              },
+              {
+                "clearance_m": 0.02,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.102888859241132,
+                "lift_effort_cost": 0.01,
+                "latent_goal_cost": 3.293067216873169,
+                "predicted_max_tilt_deg": 3.4863227384132522,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.799821642367963,
+                "raw_research_cost": 14.092888859241132
+              },
+              {
+                "clearance_m": 0.04,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.008333333333333333,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.169617333650933,
+                "lift_effort_cost": 0.04,
+                "latent_goal_cost": 3.4472320079803467,
+                "predicted_max_tilt_deg": 3.5214753742575944,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.682385325670587,
+                "raw_research_cost": 14.129617333650934
+              }
+            ],
+            "selected_index": 1,
+            "selected_clearance_m": 0.02,
+            "fallback": null,
+            "horizon_s": 0.24,
+            "proposal": "current controller clone; held observed state; nominal phase progression",
+            "execution": "selected clearance parameter; live estimator feedback/contact gates/WBC",
+            "future_observations_used": false,
+            "recorded_future_commands_used": false,
+            "obstacle_geometry_source": "provided experiment dimensions; not vision estimation",
+            "inference_wall_s": 0.18420294299721718
+          }
+        ],
+        "physical_execution": true,
+        "hardware_actuated": false,
+        "parameter_selection_only": true
+      }
+    }
+  ],
+  "independent_conditions": 2,
+  "completed": 4,
+  "world_model_selected_physics_trials": true,
+  "real_robot_verified": false,
+  "conclusion": "inspect all results; no population success-rate claim"
+}

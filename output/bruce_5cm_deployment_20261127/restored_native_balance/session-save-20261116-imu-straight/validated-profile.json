@@ -1,0 +1,39 @@
+{
+  "saved_at": "2026-11-16T05:06:27.536097+08:00",
+  "validation": "PHYSICAL_FORWARD_AND_BACKWARD_12S_OPERATOR_CONFIRMED_STRAIGHT",
+  "operator_feedback": "很不错完全是直的",
+  "observation": "/home/khadas/BRUCE/diagnostics/imu-straight-trim-observation-1794776566349362137.json",
+  "motion": {
+    "command_vx_m_s": 0.08,
+    "seconds": 12,
+    "forward_bias_m": 0.015,
+    "lateral_bias_m": 0.0,
+    "imu_heading_hold": true
+  },
+  "stationary": {
+    "forward_bias_m": -0.002,
+    "lateral_bias_m": -0.006
+  },
+  "shared": {
+    "swing_height_m": 0.015,
+    "attitude_scale": 0.5,
+    "smooth_stop_s": 0.8,
+    "foot_spacing_command_m": 0.08,
+    "minimum_width_m": 0.1,
+    "hip_yaw_hold": true
+  },
+  "limitations": [
+    "Commanded speed is not ground-measured speed",
+    "IMU holds heading; no absolute-position observation",
+    "Lateral candidate is software-checked only, not physically validated"
+  ],
+  "autostart": false,
+  "backward": {
+    "command_vx_m_s": -0.08,
+    "seconds": 12,
+    "forward_bias_m": -0.015,
+    "lateral_bias_m": 0.0,
+    "operator_feedback": "走直且稳定",
+    "observation": "/home/khadas/BRUCE/diagnostics/imu-straight-trim-observation-1794776866239153213.json"
+  }
+}

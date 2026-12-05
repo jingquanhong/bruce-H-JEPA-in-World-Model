@@ -1,0 +1,769 @@
+{
+  "stages": {
+    "late_shared_prototypes": {
+      "trials": 3,
+      "successes": 3
+    },
+    "late_shared_shape_validation": {
+      "trials": 4,
+      "successes": 0
+    },
+    "late_terminal_contact_recovery": {
+      "trials": 2,
+      "successes": 0
+    },
+    "late_second_swing_040": {
+      "trials": 2,
+      "successes": 0
+    },
+    "late_exponential_capture": {
+      "trials": 2,
+      "successes": 1
+    },
+    "late_vertical_hold": {
+      "trials": 2,
+      "successes": 0
+    },
+    "late_capture_margin012": {
+      "trials": 2,
+      "successes": 2
+    },
+    "late_v3_new_seed_validation": {
+      "trials": 4,
+      "successes": 2
+    },
+    "late_contact_establishment": {
+      "trials": 2,
+      "successes": 0
+    },
+    "late_motion_gate_check": {
+      "trials": 2,
+      "successes": 2
+    },
+    "late_cross_alternative_check": {
+      "trials": 2,
+      "successes": 1
+    },
+    "late_v4_validation": {
+      "trials": 6,
+      "successes": 6
+    }
+  },
+  "runs": [
+    {
+      "stage": "late_shared_prototypes",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_cross",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "cross",
+      "qualified_bypass": null,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_cross/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 8.521814346313477,
+        "max_motor_current_A": 16.711814880371094,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.28693118691444397,
+          0.25664612650871277
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_shared_prototypes",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_bypass",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_bypass/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.105286598205566,
+        "max_motor_current_A": 16.831281661987305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.22332708537578583,
+          0.2137008011341095
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_shared_prototypes",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_hjepa/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.105286598205566,
+        "max_motor_current_A": 16.831281661987305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.22332708537578583,
+          0.2137008011341095
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_shared_shape_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/chamfered_forced_bypass",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/chamfered_forced_bypass/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.2158379703760147,
+          0.2618555724620819
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_shared_shape_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/chamfered_hjepa",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/chamfered_hjepa/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.2158379703760147,
+          0.2618555724620819
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_shared_shape_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/skew_forced_bypass",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/skew_forced_bypass/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24494478106498718,
+          0.2781095802783966
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_shared_shape_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/skew_hjepa",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_shared_shape_validation/skew_hjepa/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24494478106498718,
+          0.2781095802783966
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_terminal_contact_recovery",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_terminal_contact_recovery/chamfered",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_terminal_contact_recovery/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21604901552200317,
+          0.26396772265434265
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_terminal_contact_recovery",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_terminal_contact_recovery/skew",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_terminal_contact_recovery/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.2452114224433899,
+          0.27933090925216675
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_second_swing_040",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_second_swing_040/chamfered",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_second_swing_040/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.453664779663086,
+        "max_motor_current_A": 16.83865737915039,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26680195331573486,
+          0.2708653211593628
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_second_swing_040",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_second_swing_040/skew",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_second_swing_040/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 8.158547401428223,
+        "max_motor_current_A": 16.431474685668945,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.30610910058021545,
+          0.3117503523826599
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_exponential_capture",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_exponential_capture/chamfered",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_exponential_capture/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.215468168258667,
+          0.25714921951293945
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_exponential_capture",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_exponential_capture/skew",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_exponential_capture/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24473263323307037,
+          0.23992612957954407
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_vertical_hold",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_vertical_hold/chamfered",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_vertical_hold/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21584412455558777,
+          0.2609706521034241
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_vertical_hold",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_vertical_hold/skew",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_vertical_hold/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.2447885125875473,
+          0.2701771855354309
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_capture_margin012",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_capture_margin012/chamfered",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_capture_margin012/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.433110237121582,
+        "max_motor_current_A": 16.254133224487305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21750196814537048,
+          0.23165321350097656
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_capture_margin012",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_capture_margin012/skew",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_capture_margin012/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.159361839294434,
+        "max_motor_current_A": 16.089162826538086,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24481384456157684,
+          0.24563005566596985
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_v3_new_seed_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/chamfered_s25002",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/chamfered_s25002/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.593286514282227,
+        "max_motor_current_A": 17.69038963317871,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21837683022022247,
+          0.22919848561286926
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_v3_new_seed_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/narrow_box_regression_s21001",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/narrow_box_regression_s21001/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.105262279510498,
+        "max_motor_current_A": 16.831281661987305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.22568300366401672,
+          0.21073627471923828
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_v3_new_seed_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/skew_s25002",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/skew_s25002/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.796512603759766,
+        "max_motor_current_A": 17.420257568359375,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.25378939509391785,
+          0.25746116042137146
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_v3_new_seed_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/wide_box_s25002",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "cross",
+      "qualified_bypass": null,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/wide_box_s25002/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.20361328125,
+        "max_motor_current_A": 16.613086700439453,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.2505635917186737,
+          0.2107113003730774
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_contact_establishment",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_contact_establishment/chamfered",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_contact_establishment/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.606366157531738,
+        "max_motor_current_A": 17.69038963317871,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21785487234592438,
+          0.2341441810131073
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_contact_establishment",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_contact_establishment/skew",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_contact_establishment/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.796512603759766,
+        "max_motor_current_A": 17.420257568359375,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.25560519099235535,
+          0.250509113073349
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_motion_gate_check",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_motion_gate_check/chamfered",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_motion_gate_check/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.254735946655273,
+        "max_motor_current_A": 16.902896881103516,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.23378309607505798,
+          0.20186959207057953
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_motion_gate_check",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_motion_gate_check/skew",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_motion_gate_check/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.8314104080200195,
+        "max_motor_current_A": 16.08017921447754,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26338890194892883,
+          0.22999879717826843
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_cross_alternative_check",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_cross_alternative_check/chamfered",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "cross",
+      "qualified_bypass": null,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_cross_alternative_check/chamfered/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 8.064382553100586,
+        "max_motor_current_A": 16.692094802856445,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.25492873787879944,
+          0.25565382838249207
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_cross_alternative_check",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_cross_alternative_check/skew",
+      "success": false,
+      "outcome": "actuator_guard",
+      "strategy": "cross",
+      "qualified_bypass": null,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_cross_alternative_check/skew/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 10.521854400634766,
+        "max_motor_current_A": 17.65621566772461,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          -0.03344766050577164,
+          0.2703184187412262
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25001",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25001/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.564167022705078,
+        "max_motor_current_A": 16.116708755493164,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.21092790365219116,
+          0.23220378160476685
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25003",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25003/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.0674333572387695,
+        "max_motor_current_A": 17.043054580688477,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.23109659552574158,
+          0.2110731601715088
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/narrow_box_s21001",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/narrow_box_s21001/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.117398738861084,
+        "max_motor_current_A": 16.88624382019043,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.22068436443805695,
+          0.21512247622013092
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25001",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25001/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 7.306008338928223,
+        "max_motor_current_A": 16.128643035888672,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24103258550167084,
+          0.24373123049736023
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25003",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25003/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 6.875899314880371,
+        "max_motor_current_A": 17.36231803894043,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.24127820134162903,
+          0.23358920216560364
+        ],
+        "required_foot_rear_x_m": 0.15160520541730343
+      }
+    },
+    {
+      "stage": "late_v4_validation",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/wide_box_s25003",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": "cross",
+      "qualified_bypass": null,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/wide_box_s25003/execution.mp4",
+      "metrics": {
+        "max_motor_speed_rad_s": 5.898518085479736,
+        "max_motor_current_A": 16.406721115112305,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.23114754259586334,
+          0.21300727128982544
+        ],
+        "required_foot_rear_x_m": 0.135
+      }
+    }
+  ],
+  "source_integrity": {
+    "scripts/bruce_hjepa_sim.py": true,
+    "scripts/data/bruce/shared_transfer_strategy.py": true,
+    "scripts/data/bruce/terminal_contact_recovery.py": true,
+    "scripts/data/bruce/native_crossing_tasks.py": true,
+    "scripts/data/bruce/native_dcm_landing.py": true,
+    "scripts/data/bruce/exponential_capture_reference.py": true,
+    "scripts/data/bruce/hjepa_typed_strategy.py": true,
+    "scripts/data/bruce/imu_motion_gate.py": true
+  },
+  "model_sha256": "c8dd94849cde4333f47fa94cf6f7f337184b090c1aa28e5857b4f927ffe1d076",
+  "model_unchanged_since_original40": true,
+  "final_profile_new_seed_conditions": 3,
+  "final_profile_regressions": 3,
+  "final_profile_successes": 6,
+  "counterfactual_prediction_evidence": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_forecast_audit.json",
+  "limitations": [
+    "6 final cases share only3 noise seeds; not a population success probability",
+    "Original40-case analytic ablation matched all8 H-JEPA trajectories; hierarchy superiority unproven",
+    "No hardware or real-time qualification; narrow bypass only",
+    "Old v3 evaluations were inspected during later development; do not call them untouched final tests"
+  ]
+}

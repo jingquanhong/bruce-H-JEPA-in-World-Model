@@ -1,0 +1,41 @@
+{
+  "scope": "Software guard/static-sag checks only; no real hardware or dynamic balance qualification",
+  "cases": [
+    {
+      "case": "normal_sag",
+      "passed": true,
+      "command_writes": 256,
+      "result": "aligned"
+    },
+    {
+      "case": "lost_contact",
+      "passed": true,
+      "command_writes": 0,
+      "result": "RuntimeError('Ground contact or upright guard')"
+    },
+    {
+      "case": "tilted",
+      "passed": true,
+      "command_writes": 0,
+      "result": "RuntimeError('Ground contact or upright guard')"
+    },
+    {
+      "case": "stale_leg",
+      "passed": true,
+      "command_writes": 0,
+      "result": "RuntimeError('Stale leg feedback')"
+    },
+    {
+      "case": "high_current",
+      "passed": true,
+      "command_writes": 0,
+      "result": "RuntimeError('Motor status/current guard')"
+    },
+    {
+      "case": "activated",
+      "passed": true,
+      "command_writes": 0,
+      "result": "RuntimeError('Session changed; trim stopped')"
+    }
+  ]
+}

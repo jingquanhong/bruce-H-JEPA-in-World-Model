@@ -1,0 +1,46 @@
+{
+  "method": "timed_motor_reference_with_encoder_IMU_feedback",
+  "uses_walking_velocity_command": false,
+  "hardware_io": false,
+  "hardware_actuated": false,
+  "success": false,
+  "reason": "terminal",
+  "time_s": 1.359999999999993,
+  "max_tilt_deg": 13.804999333513958,
+  "root_support_force_zero": true,
+  "parameters": {
+    "trajectory": "output/bruce_timed_motor_20261128/trajectory_v1/trajectory.npz",
+    "out": "output/bruce_timed_motor_20261128/physics_v2/nominal_imu8",
+    "imu_kp": 8.0,
+    "imu_kd": 1.0,
+    "motor_kp": 0.0,
+    "motor_kd": 0.0,
+    "response_ms": 10.0,
+    "mass_scale": 1.0622272513690774,
+    "motor_noise": 0,
+    "imu_noise": 0,
+    "seed": 8002,
+    "initial_native_pose": null,
+    "video": false,
+    "cases": "output/bruce_timed_motor_20261128/cases_v2.json"
+  },
+  "cpu_ms": {
+    "p50": 0.1419655,
+    "p95": 0.16220969999999998,
+    "max": 0.535365
+  },
+  "wall_s": 3.8357698279999113,
+  "last_state": {
+    "tilt": 13.804999333513958,
+    "contacts": [
+      true,
+      true
+    ],
+    "position": [
+      -0.2803979516029358,
+      0.041295576840639114,
+      0.3940833806991577
+    ]
+  },
+  "scope": "Free-base physical rollout with motor envelopes/response; no hardware qualification"
+}

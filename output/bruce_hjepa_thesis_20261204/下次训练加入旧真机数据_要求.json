@@ -1,0 +1,28 @@
+{
+  "updated_at": "2026-12-05T18:50:29.806143+08:00",
+  "source": "User explicitly requests existing real-robot data in the next training run.",
+  "status": "recorded_requirement_not_yet_implemented_or_trained",
+  "next_training_must_include_existing_hardware_sequences": true,
+  "new_hardware_collection_required": false,
+  "hardware_connection_or_control_authorized": false,
+  "PPO_authorized": false,
+  "inventory": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/真实机器人已保存数据清点_20261205.json",
+  "preparation_requirements": [
+    "Read local archived files only; do not SSH, collect new hardware data, or command motors.",
+    "Audit timestamps, fresh-state flags, missing segments, command semantics, coordinate frames and units before exporting aligned observation/action/future-target windows.",
+    "Check actual command timestamps and measured state updates; no guessed alignment, missing targets, or terminal padding presented as real measurements.",
+    "Label supported/handheld/unknown-support recordings explicitly; do not treat supported motion as autonomous balance or successful obstacle crossing. Exclude or separately model unknown support in dynamics fitting.",
+    "Use validity masks and per-modality/target eligibility so incomplete camera or command data is not silently treated as complete.",
+    "Split by original robot experiment/session, keeping all segments and overlapping windows of one experiment in the same split.",
+    "Keep domain/source provenance and report real/sim episode counts, valid windows, missingness and support status separately.",
+    "Do not fit previously reserved simulation evaluation/new-shape data.",
+    "Do not relabel unsupported, assisted or failed recordings as autonomous successes."
+  ],
+  "comparison_requirements": [
+    "Keep a simulation-only control with the same architecture and optimizer-update budget as the mixed-data model.",
+    "Report real and simulation validation separately; mixing is not assumed to improve performance.",
+    "Choose and disclose sampling weights using training/validation only; repeated samples are not new trajectories.",
+    "If no valid hardware windows can be exported, fix/report the concrete data issue rather than claiming a simulation-only run meets this requirement."
+  ],
+  "execution_note": "No preparation/export/training started by this preference-recording change; existing historical results and fitting manifests remain historical."
+}

@@ -1,0 +1,39 @@
+{
+  "feedback": {
+    "calibrated": false,
+    "scope": "assumed fused-state feedback errors, not raw-IMU estimator validation",
+    "level": 0.3,
+    "delay_s": 0.0,
+    "attitude_white_std_rad": 0.00020999999999999998,
+    "attitude_bias_std_rad": 0.00020999999999999998,
+    "gyro_white_std_rad_s": 0.0009,
+    "gyro_bias_std_rad_s": 0.0003,
+    "gyro_bias_walk_rad_s_sqrt_s": 1.5e-05,
+    "encoder_white_std_rad": 8.999999999999999e-05,
+    "encoder_bias_std_rad": 8.999999999999999e-05,
+    "encoder_velocity_std_rad_s": 0.0018,
+    "position_estimate_std_m": 8.999999999999999e-05,
+    "velocity_estimate_std_m_s": 0.0009,
+    "contact_dropout_probability": 0.0003
+  },
+  "motor": {
+    "calibrated": false,
+    "scope": "assumed motor command/current-loop perturbations",
+    "gain_range": [
+      0.98,
+      1.02
+    ],
+    "input_torque_white_std_Nm": 0.03,
+    "bias_range_Nm": [
+      -0.01,
+      0.01
+    ],
+    "response_time_range_s": [
+      0.016,
+      0.024
+    ]
+  },
+  "hardware_calibrated": false,
+  "truth_used_only_for_evaluation": false,
+  "limitation": "Controller uses perturbed simulator fused-state outputs; real state estimator not yet qualified"
+}

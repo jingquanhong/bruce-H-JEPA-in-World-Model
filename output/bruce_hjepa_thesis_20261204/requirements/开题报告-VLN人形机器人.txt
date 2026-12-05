@@ -1,0 +1,53 @@
+基于视觉语言导航的人形机器人 Sim-to-Real 全链路部署研究
+一、课题的目的及意义
+（一）研究背景与目的
+视觉语言导航（Vision-Language Navigation，VLN）是具身智能领域的核心挑战之一，它要求机器人能够理解自然语言指令，并在未知环境中进行自主导航。近年来，大规模视觉语言模型（Vision-Language Models，VLMs）与视觉语言动作模型（Vision-Language-Action，VLA）的快速发展，为人形机器人的 VLN 能力带来了新的突破，特别是在零样本泛化和开放世界导航方面展现出强大潜力。然而，将这些先进系统从仿真环境部署到真实人形机器人上，仍面临 Sim-to-Real 鸿沟、机载算力瓶颈、全身协调控制三大核心挑战。
+本课题旨在构建一条完整的 Sim-to-Real 全链路部署流水线，从仿真环境中的 VLN 策略训练出发，经过域随机化和迁移学习，最终实现人形机器人在真实室内环境中的语言引导自主导航。课题以 Unitree G1 人形机器人为主要部署平台，目标是在真实室内场景中实现 60% 以上的导航成功率，并将端到端导航延迟控制在 300 毫秒以内。区别于以往仅停留在仿真或单点真机验证的研究，本课题强调“从零搭建到真机落地”的完整闭环，并系统性地分析各阶段的算力开销与工程可行性。
+（二）国内外研究现状
+自 2018 年 R2R 基准[1]提出以来，VLN 经历了从经典序列模型到 Transformer 架构、再到 VLM/VLA 驱动的快速演进。早期方法基于全景视角与序列建模完成指令理解；随后，OpenNav[5]利用多模态大语言模型与代码生成能力，在真实 Husky 机器人上验证了开放世界导航的实用性；NaVILA[2]进一步提出面向腿式机器人的两级 VLA 框架，通过 LiDAR 预训练减小 Sim-to-Real 差距，并在 Unitree G1 上完成真实部署。
+在人形机器人 VLN 方向，TANGO[3]是首个将 VLN 与人形机器人全身控制相结合的工作，直接预测 29 自由度（Degrees of Freedom，DoF）关节空间动作，并在 Unitree G1 上实现了 30 米零样本导航。DualVLN[4]提出“慢推理 + 快行动”的双系统架构，由 VLM 负责全局规划、轻量扩散 Transformer 负责局部轨迹生成，为实时性提供了新思路。在训练效率方面，Efficient-VLN[7]仅用 282 个 H800 GPU 小时即达到先进性能，Input-Adaptive 推理[8]则从空间、模型、时间三个维度减少计算量。在边缘部署方面，Ahmad 等[6]在 Unitree G1 上测试了 LLaMA-3.2 等模型，验证了边缘推理相对云端可显著降低延迟。NVIDIA GR00T N1[10]提出的数据金字塔训练法与 System-1/System-2 架构，为具身策略的高效训练提供了参考。
+在零样本泛化方面，已有研究将零样本学习（Zero-shot Learning，ZSL）思想引入导航任务，如借助多模态知识图谱的属性嵌入完成未见类别的识别[11]。但此类方法多停留在感知分类层面，尚未系统用于人形机器人闭环导航中的指令泛化问题。
+（三）现有研究不足与本课题切入点
+综合来看，现有研究存在三方面不足：其一，多数 VLN 工作在仿真中评测，缺乏对真机部署全流程算力开销与工程可行性的系统分析；其二，指令泛化研究多为开环、面向静态判别，未处理闭环导航中“一步走错导致后续观测分布漂移”的误差累积问题；其三，极端地形（隧道、陡坡等）下的导航多停留在“能否通过”的可行性判断，缺乏“为抄近路是否值得切换匍匐/钻越姿态”的姿态—效率联合决策。
+据此，本课题提出两个创新点：（1）借鉴工业故障诊断零样本学习的多模态知识图谱属性嵌入思路，研究算力受限人形机器人、在闭环导航误差累积下对未见指令组合的泛化能力；（2）面向隧道、陡坡等极端路径，建立以人形独有平衡裕度为核心的“姿态—代价耦合”路径评估机制，将身体包络可通过性与失稳风险作为安全硬约束，综合时间、能耗、稳定性多目标择优，使机器人能主动判断并选出安全前提下效率最高的走法。
+（四）研究意义
+本课题的理论意义在于：系统分析人形机器人 VLN 部署全流程的算力开销，形成可复用的部署最佳实践框架，并将零样本属性嵌入与姿态—代价耦合评估引入人形导航，拓展 VLN 的泛化与决策能力边界。实际意义在于：面向消费级人形机器人验证语言引导导航的端到端可用性，为救援、巡检、家庭服务等在受限与极端环境中的应用提供技术支撑。
+二、课题任务、重点研究内容及实现途径
+（一）课题任务
+完成从仿真环境搭建、数据生成与模型训练、Sim-to-Real 迁移到真实人形机器人部署的全链路实现；复现 NaVILA 与 TANGO 两个基线模型；实现上述两个创新点并在仿真与真机上完成验证；撰写毕业论文。
+（二）重点研究内容
+1．仿真环境搭建与基准测试。基于 Isaac Gym 与 Habitat 构建物理级与任务级仿真，导入 Unitree G1 模型，配置 Matterport3D/Gibson 场景与 R2R/VLN-CE 基准，获得基线成功率（Success Rate，SR）与路径长度加权成功率（Success weighted by Path Length，SPL）。
+2．数据生成与模型训练。采用数据金字塔训练法生成仿真导航轨迹与全身运动数据，复现 NaVILA（LiDAR 预训练）与 TANGO（全身关节预测）基线，并训练改进模型。
+3．创新点一：面向未见指令的零样本泛化。借鉴多模态知识图谱属性嵌入，将导航指令分解为地标、空间关系、动作、目标等属性基元，在闭环导航设定下研究对未见属性组合的泛化，并以留出组合测试子集进行评测。
+4．创新点二：姿态—代价耦合的极端路径评估。以平衡裕度为核心，将身体包络可通过性与失稳风险作为硬约束，综合时间、能耗、稳定性进行多目标优化，采用带模式标签的图搜索联合决策“每段用何种姿态、走哪条路”，并以 Pareto 前沿对比“纯几何最短路径”与“始终直立绕行”两种基线。首版聚焦走/蹲/匍匐/钻等准静态可近似姿态，动态攀爬列为后续工作。
+5．Sim-to-Real 迁移与真机部署。采用域随机化、LiDAR 预训练与系统辨识组合策略缩小迁移差距；在 Unitree G1 上实施量化、输入自适应推理等机载优化，达成端到端延迟小于 300 毫秒的目标。
+（三）实现途径与技术路线
+整体遵循“仿真搭建 → 数据生成与训练 → Sim-to-Real 迁移 → 真机部署与评估”的四阶段流水线。算力方面，训练阶段使用 A100/H100 集群，机载部署使用 Jetson Orin NX，通过多目标与约束优化实现姿态—效率决策。各阶段均配备独立的算力开销分析，确保工程可行性。
+三、进度计划
+四、指导教师意见
+是否同意该设计（论文）进入实施阶段：
+指导教师签名：                
+校外指导教师签名：
+年    月    日
+参考文献
+[1] ANDERSON P, DULAI D, JOHNSON J, et al. Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR). 2018: 7297-7306.
+[2] CHENG A C, JIANG Z, YANG S, et al. NaVILA: Legged Robot Vision-Language-Action Model for Navigation[C]//Robotics: Science and Systems (RSS). 2025.
+[3] LI A, et al. TANGO: Humanoid Navigation in Cluttered Environments with a Whole-Body Vision-Language-Action Model[R]. arXiv preprint, 2026.
+[4] WEI M, et al. DualVLN: Ground Slow, Move Fast: A Dual-System Foundation Model for Generalizable Vision-Language Navigation[C]//International Conference on Learning Representations (ICLR). 2026.
+[5] YUAN M, WANG L, WASLANDER S L. OpenNav: Open-World Navigation with Multimodal Large Language Models[C]//IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). 2025.
+[6] AHMAD S, et al. Vision-Language Models on the Edge for Real-Time Robotic Perception[J]. IEEE Robotics and Automation Letters, 2026.
+[7] ZHENG D, et al. Efficient-VLN: A Training-Efficient Vision-Language Navigation Model[R]. arXiv preprint, 2025.
+[8] KANG D, et al. Harnessing Input-Adaptive Inference for Efficient Vision-Language Navigation[R]. arXiv preprint, 2025.
+[9] LIU A, et al. HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation[R]. arXiv preprint, 2026.
+[10] NVIDIA. Isaac GR00T N1: An Open Foundation Model for Generalist Humanoid Robots[R]. NVIDIA Technical Report, 2025.
+[11] 赵春晖, 等. A Zero-shot Learning Method with a Multi-Modal Knowledge Graph[J]. IEEE Transactions on Industrial Informatics, 2023.（作者与出处请以原文核对后填写）
+[12] NVIDIA Blog. Introducing NVIDIA Jetson Thor, the Ultimate Platform for Physical AI[EB/OL]. 2025. https://developer.nvidia.com/blog.
+说明：本开题报告依据《重庆大学普通本科毕业论文（设计）开题报告模板（20251223）》撰写，标题字号、正文字体（小四号宋体、行距固定值 20 磅）、参考文献格式（GB/T 7714-2015）等排版要求请在 Word 中按模板最终校订；文中 [3][7][8][9][11] 等文献的卷期页码需据实补全。
+序号	起止周次	工作内容
+1	第1周至第2周	仿真环境搭建（Isaac Gym/Habitat）、G1 模型导入、数据集准备
+2	第3周至第4周	NaVILA/TANGO 基线复现与初步评测
+3	第5周至第6周	创新点一：指令属性分解与零样本泛化前置验证实验
+4	第7周至第8周	创新点二：姿态—代价耦合评估机制与路径规划实现
+5	第9周至第10周	Sim-to-Real 迁移、域随机化与机载推理优化
+6	第11周	真实场景部署测试与消融实验
+7	第12周	数据整理、毕业论文撰写与答辩准备

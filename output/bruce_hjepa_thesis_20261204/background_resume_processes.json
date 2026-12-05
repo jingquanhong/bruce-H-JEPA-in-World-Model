@@ -1,0 +1,45 @@
+[
+  {
+    "name": "held_out_resume",
+    "pid": 102950,
+    "command": [
+      "/home/user/miniconda3/envs/hjepa/bin/python",
+      "scripts/bruce_resume_experiment.py",
+      "output/bruce_hjepa_thesis_20261204/held_out_shape_v1"
+    ],
+    "started_unix": 1796372361.4797702
+  },
+  {
+    "name": "mujoco4_resume",
+    "pid": 102951,
+    "command": [
+      "/home/user/miniconda3/envs/hjepa/bin/python",
+      "scripts/bruce_resume_experiment.py",
+      "output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor",
+      "--contact-time",
+      ".01"
+    ],
+    "started_unix": 1796372361.4801793
+  },
+  {
+    "name": "flat_long_resume",
+    "pid": 102952,
+    "command": [
+      "/home/user/miniconda3/envs/hjepa/bin/python",
+      "scripts/bruce_hjepa.py",
+      "train",
+      "--out",
+      "output/bruce_hjepa_thesis_20261204/models/flat_long_experiment",
+      "--epochs",
+      "40",
+      "--batch-size",
+      "16",
+      "--levels",
+      "1",
+      "--seed",
+      "42",
+      "--resume"
+    ],
+    "started_unix": 1796372361.4804199
+  }
+]

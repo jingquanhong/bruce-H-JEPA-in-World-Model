@@ -1,0 +1,72 @@
+{
+  "clock": 2.0000000000000013,
+  "plan_clock": 0.0,
+  "strategies": [
+    "cross",
+    "bypass"
+  ],
+  "rejected": [],
+  "future_physics_used": false,
+  "recorded_future_actions_used": false,
+  "checkpoint_sha256": "c8dd94849cde4333f47fa94cf6f7f337184b090c1aa28e5857b4f927ffe1d076",
+  "selected": "bypass",
+  "supervised_outcome_readout": true,
+  "short_dynamics_horizon_s": 0.24,
+  "complete_option_outcome_is_supervised": true,
+  "scores": [
+    24.754172994249238,
+    24.53941302279239
+  ],
+  "permitted": [
+    true,
+    true
+  ],
+  "support": [
+    {
+      "phase_valid": true,
+      "task_workspace": true,
+      "task_velocity_bounds": true,
+      "outside_training_fraction": 0.0,
+      "passed": true,
+      "total_torque_and_balance_verified": false
+    },
+    {
+      "phase_valid": true,
+      "task_workspace": true,
+      "task_velocity_bounds": true,
+      "outside_training_fraction": 0.0,
+      "passed": true,
+      "total_torque_and_balance_verified": false
+    }
+  ],
+  "hierarchy": {
+    "levels_used": [
+      1
+    ],
+    "subgoals": []
+  },
+  "outcome_scores": [
+    0.23540961729007912,
+    0.23403378595018062
+  ],
+  "motor_risk": [
+    {
+      "predicted_peak_motor_speed_rad_s": 0.12399876779405217,
+      "predicted_angle_violation_rad": 0.0,
+      "torque_verified": false,
+      "thermal_load_verified": false
+    },
+    {
+      "predicted_peak_motor_speed_rad_s": 0.12200797721440323,
+      "predicted_angle_violation_rad": 0.0,
+      "torque_verified": false,
+      "thermal_load_verified": false
+    }
+  ],
+  "nominal_swing_height_cost": [
+    0.27266613109612214,
+    0.05
+  ],
+  "effort_proxy_is_not_energy": true,
+  "wall_s": 0.43802134699990347
+}

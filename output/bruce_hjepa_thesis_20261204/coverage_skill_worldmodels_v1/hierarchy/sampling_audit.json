@@ -1,0 +1,32 @@
+[
+  {
+    "split": "train",
+    "episodes": 45,
+    "windows": 900,
+    "windows_per_episode": 20,
+    "current_index_sha256": "27d41f05ae41ee0a25163cdaaad268c95a9625edb7a8ec16da09058388cb9647",
+    "exact_decision_present_in_each_episode": true,
+    "partial_future_windows": {
+      "2": 38,
+      "3": 315
+    },
+    "future_targets": "Only existing observed frames; absent future slots are masked placeholders,never encoded or scored",
+    "recorded_episodes_padded": false,
+    "repeated_contexts": 1
+  },
+  {
+    "split": "val",
+    "episodes": 15,
+    "windows": 300,
+    "windows_per_episode": 20,
+    "current_index_sha256": "df6b5d2285cf9b42f4db4c222d908dd06234224843fcea900d4f1d143cce9242",
+    "exact_decision_present_in_each_episode": true,
+    "partial_future_windows": {
+      "2": 24,
+      "3": 143
+    },
+    "future_targets": "Only existing observed frames; absent future slots are masked placeholders,never encoded or scored",
+    "recorded_episodes_padded": false,
+    "repeated_contexts": 2
+  }
+]

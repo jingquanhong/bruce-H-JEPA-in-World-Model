@@ -1,0 +1,63 @@
+{
+  "status": "finished",
+  "completed": [
+    {
+      "index": 0,
+      "name": "parameter_sensitivity",
+      "started_unix": 1796383104.8821094,
+      "command": [
+        "/home/user/miniconda3/envs/nudt/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/parameter_sensitivity_protocol.json",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/parameter_sensitivity",
+        "--jobs",
+        "2"
+      ],
+      "finished_unix": 1796383379.3414037,
+      "returncode": 0
+    },
+    {
+      "index": 1,
+      "name": "parameter_sensitivity_statistics",
+      "started_unix": 1796383379.3414085,
+      "command": [
+        "/home/user/miniconda3/envs/nudt/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/parameter_sensitivity"
+      ],
+      "finished_unix": 1796383379.8615954,
+      "returncode": 0
+    },
+    {
+      "index": 2,
+      "name": "factorial_shape_robustness",
+      "started_unix": 1796383379.861599,
+      "command": [
+        "/home/user/miniconda3/envs/nudt/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/factorial_shape_robustness_protocol.json",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/factorial_shape_robustness",
+        "--jobs",
+        "2"
+      ],
+      "finished_unix": 1796384665.674222,
+      "returncode": 0
+    },
+    {
+      "index": 3,
+      "name": "factorial_shape_robustness_statistics",
+      "started_unix": 1796384665.6742268,
+      "command": [
+        "/home/user/miniconda3/envs/nudt/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/factorial_shape_robustness"
+      ],
+      "finished_unix": 1796384667.3472953,
+      "returncode": 0
+    }
+  ]
+}

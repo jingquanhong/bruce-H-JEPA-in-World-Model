@@ -1,0 +1,120 @@
+{
+  "allow_motor_trial": false,
+  "scope": "One protected no-obstacle motor-trajectory hardware attempt, explicitly requested by operator",
+  "hardware_qualified": false,
+  "autonomous_crossing_success_verified": false,
+  "requires_operator_present_and_fall_protection": true,
+  "autostart_on_login": false,
+  "walking_velocity_command": false,
+  "actual_pose_simulations_have_failures": true,
+  "nominal_final_validation": {
+    "method": "timed_motor_reference_with_encoder_IMU_feedback",
+    "uses_walking_velocity_command": false,
+    "hardware_io": false,
+    "hardware_actuated": false,
+    "success": true,
+    "reason": "terminal",
+    "time_s": 9.100000000000023,
+    "max_tilt_deg": 4.173889624016925,
+    "root_support_force_zero": true,
+    "parameters": {
+      "trajectory": "output/bruce_timed_motor_20261128/trajectory_global_com/trajectory.npz",
+      "out": "output/bruce_timed_motor_20261128/final_nominal",
+      "imu_kp": 8.0,
+      "imu_kd": 1.0,
+      "motor_kp": 10.0,
+      "motor_kd": 0.5,
+      "com_kp": 100.0,
+      "com_kd": 20.0,
+      "response_ms": 10.0,
+      "mass_scale": 1.0622272513690774,
+      "motor_noise": 1.0,
+      "imu_noise": 0.3,
+      "seed": 8002,
+      "initial_native_pose": null,
+      "prehold_seconds": 2.0,
+      "empty_floor": false,
+      "contact_gated": false,
+      "proprio_com": false,
+      "stance_adaptive": false,
+      "com_vertical": false,
+      "video": false,
+      "cases": null
+    },
+    "cpu_ms": {
+      "p50": 0.2628005,
+      "p95": 0.2866642,
+      "max": 0.439475
+    },
+    "wall_s": 25.64540230700004,
+    "last_state": {
+      "tilt": 0.2655886273584341,
+      "contacts": [
+        true,
+        true
+      ],
+      "position": [
+        0.16885264217853546,
+        -0.014185306616127491,
+        0.3885035216808319
+      ]
+    },
+    "termination": {
+      "outcome": [
+        1
+      ],
+      "actuator_operating_guard_fault": [
+        false
+      ],
+      "obstacle_contact": [
+        false
+      ],
+      "obstacle_contact_links": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "motor_current_peak": [
+        [
+          0.12069849669933319,
+          0.226017564535141,
+          0.7307523488998413,
+          8.454119682312012,
+          2.5529160499572754,
+          0.05727022513747215,
+          0.3034377694129944,
+          0.3056512176990509,
+          7.200517177581787,
+          1.870419979095459
+        ]
+      ],
+      "motor_velocity_substeps": 0.0281720869243145,
+      "success": [
+        true
+      ]
+    },
+    "motor_request_clipped_ticks": 0,
+    "scope": "Free-base physical rollout with motor envelopes/response; no hardware qualification"
+  },
+  "operator_confirmed_full_support_motors_off_and_estop": true,
+  "trajectory_sha256": "e6d2c6a2ad2d832f7ea4f4e08d1855e249d2e6078af65c4b16b1a9a2a83c3162",
+  "files": {
+    "timed_motor_native_hook.py": "c45873892ba2113c18444f5aae1ca86d91a67d6fda6de3aabdf55af1af55ced7",
+    "bruce_hardware_frames.py": "36383b8fce0157d6a09908ce585e0bc5c7937c57c841a2246f97d1ed08a511ea",
+    "trajectory.npz": "e6d2c6a2ad2d832f7ea4f4e08d1855e249d2e6078af65c4b16b1a9a2a83c3162",
+    "timed_motor_crossing.py": "769df8498a8e49f21df05f6aa6874f9075f1a3274cfb5c67df77dcc21cc76de8",
+    "timed_motor_trial.py": "c8d825d93c5725cd5e462e017d44e7797571627698e9fd3dff7e75ff6b26099f",
+    "control.json": "4b12cd0170c3344a84a72540042fa96d20495ead53e1db4dace737af95fbd69a"
+  },
+  "reason": "The protected real attempt lost balance and shook; do not replay this failed version as a qualified crossing."
+}

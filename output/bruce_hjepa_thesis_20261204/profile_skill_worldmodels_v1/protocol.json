@@ -1,0 +1,45 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_profile_skill_training.py": "326b3df5d6cdcb60142e74b01df230315ac8148bfcb7faaf63c8b3e9c4027d76",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/controller_profile_blocks.py": "7942dd7d6c2164035fb4cb47141377f10b54f4392b66eef887ccfd5e70b2f6d4",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/proprio_skill_blocks.py": "7c69349e4caee37e038c3417ddec6c6f261516d9ff918b365a6722a52cc9d4a5",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/skill_block_predictor.py": "3b3ef3ee8c60593375a5c4f6da0d7ff873e5b47f60efed9e55b4100950fb73fb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/hierarchy/train_latent_cache.pt": "e67ab95b485a3cbf3e0880f390b2591d4f38191f0fbf2aba942842d2130096ed",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/hierarchy/val_latent_cache.pt": "c3e66cf41662cc3e79330b9fabd011030b7d06f8e4edd68d837ddf7c11d03ebb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/flat/train_latent_cache.pt": "f773af1c5c04f9d0d08b04153c672311bc0f7684187a5d23345115f29ab9065d",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/flat/val_latent_cache.pt": "fecc8be31721c8903e1bfa94133882466b19aa07d19007190f4646d404e539c2"
+  },
+  "epochs": 40,
+  "seed": 42,
+  "train156_val58": true,
+  "known_controller_profile_names": [
+    "terminal_polynomial",
+    "terminal_exponential",
+    "terminal_dcm",
+    "motion_aware_imu",
+    "final_capture_lateral_margin",
+    "diagonal_constrain_capture",
+    "diagonal_release_after_far",
+    "restore_unloaded_foot",
+    "wide_crossing_clearance",
+    "terminal_vertical_planned_hold",
+    "terminal_height_planned"
+  ],
+  "same_cached_histories_targets_and_masks_as_visual_conditioned_blocks": true,
+  "visual_context_zeroed": true,
+  "visual_target_loss_removed": true,
+  "physical_and_contact_losses_unchanged": true,
+  "original_macro_encoding_unchanged": true,
+  "parent_visual_encoders_frozen": true,
+  "role": "Posthoc known-controller-conditioning dynamics baseline;not proof of visualHJEPA advantage",
+  "unseen_shape_outcomes_used_for_fit": false,
+  "success_labels_used": false,
+  "validation_gate": {
+    "max_foot_RMSE_first096_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "hardware": false,
+  "PPO": false,
+  "default_promoted": false,
+  "whole_project_complete": false
+}

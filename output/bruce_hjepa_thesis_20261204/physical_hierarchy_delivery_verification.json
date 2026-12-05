@@ -1,0 +1,106 @@
+{
+  "updated_at": "2026-12-05T14:13:48.170840+08:00",
+  "models": {
+    "hierarchy": {
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/hierarchy/l3_seed42/last.pt",
+      "sha256": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+      "epoch_provenance": "104 source +10physical-coordinate adaptation; H upper encoder/predictor reset explicitly",
+      "parameters": 2142051,
+      "train_clips": 1248,
+      "val_clips": 464
+    },
+    "flat": {
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/flat/l1_seed42/last.pt",
+      "sha256": "a62b837c185aecbb31a7aca717bba7c9345900a31e45a6d2445fc4a2f554ef63",
+      "epoch_provenance": "104 source +10physical-coordinate adaptation; H upper encoder/predictor reset explicitly",
+      "parameters": 743181,
+      "train_clips": 1248,
+      "val_clips": 464
+    }
+  },
+  "identical_training_windows": true,
+  "frozen_sources_match": true,
+  "core_sources_match": true,
+  "trained_on_test": false,
+  "validation_metrics": {
+    "hierarchy/0.96": {
+      "branches": 6,
+      "right_foot_center_RMSE_m": 0.06635461268459382,
+      "left_foot_center_RMSE_m": 0.05328918703124581,
+      "max_foot_RMSE_m": 0.06635461268459382,
+      "contact_accuracy": 0.8888888888888888
+    },
+    "hierarchy/2.0": {
+      "branches": 4,
+      "right_foot_center_RMSE_m": 0.06547605478533043,
+      "left_foot_center_RMSE_m": 0.04372888571964831,
+      "max_foot_RMSE_m": 0.06547605478533043,
+      "contact_accuracy": 0.91
+    },
+    "flat/0.96": {
+      "branches": 6,
+      "right_foot_center_RMSE_m": 0.02170678459266413,
+      "left_foot_center_RMSE_m": 0.020689907126645535,
+      "max_foot_RMSE_m": 0.02170678459266413,
+      "contact_accuracy": 0.9652777777777778
+    },
+    "flat/2.0": {
+      "branches": 4,
+      "right_foot_center_RMSE_m": 0.026200767109876975,
+      "left_foot_center_RMSE_m": 0.023084531812720067,
+      "max_foot_RMSE_m": 0.026200767109876975,
+      "contact_accuracy": 0.965
+    }
+  },
+  "gate": {
+    "hierarchy": false,
+    "flat": false
+  },
+  "implementation_equivalence": {
+    "max_abs_error": {
+      "1": 8.940696716308594e-07,
+      "2": 2.1457672119140625e-06,
+      "3": 2.384185791015625e-06
+    },
+    "tolerance": 5e-05,
+    "passed": true,
+    "reference": "Joint encode_hierarchical+independent per-level rollout; future observation placeholders repeat known final state and are never used",
+    "future_truth_used": false,
+    "checkpoint_sha256": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c"
+  },
+  "whole_body_risk_metrics": {
+    "hierarchy/body_risk": {
+      "true_positive": 2,
+      "false_positive": 2,
+      "false_negative": 0,
+      "true_negative": 2
+    },
+    "hierarchy/foot_only_risk": {
+      "true_positive": 0,
+      "false_positive": 1,
+      "false_negative": 2,
+      "true_negative": 3
+    },
+    "flat/body_risk": {
+      "true_positive": 2,
+      "false_positive": 1,
+      "false_negative": 0,
+      "true_negative": 3
+    },
+    "flat/foot_only_risk": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 4
+    }
+  },
+  "default_promoted": false,
+  "default_v4_inputs_match": true,
+  "CAD_source_manifest": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/observed_body_geometry_source_manifest.json",
+  "meaningful_unit_tests_passed": 19,
+  "no_new_physical_trials": true,
+  "physical_source_runs": 818,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false
+}

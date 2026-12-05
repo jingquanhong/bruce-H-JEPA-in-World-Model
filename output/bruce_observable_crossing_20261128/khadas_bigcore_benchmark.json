@@ -1,0 +1,34 @@
+{
+  "scope": "Recorded-sensor compute replay with frozen foot position/COM tasks in private arrays; neither physics simulation nor live control qualification",
+  "hardware_actuated": false,
+  "shared_memory_attached": false,
+  "serial_opened": false,
+  "live_io_timing_qualified": false,
+  "samples": 4420,
+  "compiled_native_models": true,
+  "all_motor_outputs_finite": true,
+  "estimator_ms": {
+    "median": 1.1564420001377584,
+    "p95": 1.1803589995906805,
+    "p99": 1.2281355194954815,
+    "max": 1.3559389999500127
+  },
+  "estimator_and_wbc_ms": {
+    "median": 3.155496000090352,
+    "p95": 3.434064149405458,
+    "p99": 3.503922420313757,
+    "max": 3.9281110002775677
+  },
+  "compute_cycles_over_2ms": 4220,
+  "wall_s": 15.892196553999383,
+  "qp_status_counts": {
+    "solved": 4420
+  },
+  "exclusions": [
+    "Actual sensor/motor communication",
+    "OS periodic scheduling",
+    "Online footstep/COM replanning",
+    "Physical tracking and balance"
+  ],
+  "native_model_binary": "/home/khadas/BRUCE/BRUCE-OP/Library/ROBOT_MODEL/BRUCE_kinematics.cpython-310-aarch64-linux-gnu.so"
+}

@@ -1,0 +1,225 @@
+{
+  "status": "offline_integration_and_first_experiment_complete",
+  "expert": "preview trajectory planning + contact-aware WBC; not PPO",
+  "robot_connected_or_enabled_this_stage": false,
+  "physical_world_model_crossing_success_verified": false,
+  "world_model_control_success_rate": null,
+  "dataset": {
+    "frames": 4640,
+    "successes": 9,
+    "failures": 4,
+    "episodes": 13,
+    "record_dt_s": 0.02,
+    "domain": "free-base Genesis simulation",
+    "action_dim": 130
+  },
+  "dataset_splits": {
+    "train": {
+      "episodes": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": 2396,
+      "successes": 4,
+      "failures": 3,
+      "trajectory_hashes": [
+        "29c7c280eb4eb5a1d1f059dc1545b838a3f050313253b62535a11057aefe9232",
+        "5da8f06c56d71b1b5294ee99be881079e9c90c9fa9c6c5f0aa438969afd40a5a",
+        "17b4f7f3a2360f926dba5b3ac1cf138c1276319a82a8376cde740ca36914c2e4",
+        "40887d299150576a7e3a408df1c9607884cf6fc2509cc60e8e5e0b33fc06d5b1",
+        "b45bcab2f636687c3046d5a040bf7949b4d4b1785be60c4cb9499f71804b139c",
+        "9806df034391892f187b16062e38a4bd35fba5851de6207b755d2afc447aa565",
+        "3b0b33e6309df8bade57155a5c7fd12a28f0a32243b8f9ed6b7bfb5a4a259d96"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_train.h5",
+      "sha256": "749a23f421e3f5142b79f7833614558198ac89dccc944db055db201978ccf734"
+    },
+    "val": {
+      "episodes": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "frames": 1354,
+      "successes": 3,
+      "failures": 1,
+      "trajectory_hashes": [
+        "d35ac07a894fca869e0925a6eb68df7f6698da07e14999a997de7abd77d3e7b0",
+        "c660f9dbd36ea2b98f223955883af9160b0bc07b979cfe41454638c9290ff448",
+        "e14f19f2f5b10e667338264df10b4272b2396211fc7d62e51e280816910e52dc",
+        "b756ae99e1c3d6a8b139cc7a2d8e67a666c5d7b7257ce3cd2689ccdc0b76a9d5"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_val.h5",
+      "sha256": "00c2521726c62e84e7a37cd90be3860f81f42408c2d6ce78686a1e672bd16830"
+    },
+    "test": {
+      "episodes": [
+        11,
+        12
+      ],
+      "frames": 890,
+      "successes": 2,
+      "failures": 0,
+      "trajectory_hashes": [
+        "1e0c3744771d86a189753b9a5d421fd03ca8795d653755e1b0aa4f6e151771f6",
+        "3846ec7fcf44a71f5475c02e97596d44b584734445d8c29b9fb84345559c2e9b"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/data/bruce_test.h5",
+      "sha256": "55824b38bd51601791e438f4518ac02810b7f20bb96e3af20281e194680535aa"
+    }
+  },
+  "source": "https://github.com/kevinghst/H-JEPA",
+  "models": {
+    "l3_seed42": {
+      "epochs": 40,
+      "parameters": 1393936,
+      "train_clips": 2256,
+      "validation_clips": 1274,
+      "span_frames": 21,
+      "first_gradient_norms": {
+        "1": 18.640737533569336,
+        "2": 1.9438462257385254,
+        "3": 1.4924675226211548
+      },
+      "validation": {
+        "level1/persistence_mse": 0.01261076142831802,
+        "level1/target_variance": 0.04229033505548635,
+        "level1/true_action_mse": 0.03717413015687016,
+        "level1/shuffled_action_mse": 0.08452537978942297,
+        "level2/persistence_mse": 0.05023615553346791,
+        "level2/target_variance": 0.05764612043357527,
+        "level2/true_action_mse": 0.013989726389250959,
+        "level2/shuffled_action_mse": 0.04666506639993172,
+        "level3/persistence_mse": 0.17387502311724418,
+        "level3/target_variance": 0.0763076720137104,
+        "level3/true_action_mse": 0.04088289004325095,
+        "level3/shuffled_action_mse": 0.09580186081412753,
+        "level1/prediction_over_persistence": 2.9478101198072,
+        "level1/shuffled_over_true": 2.273768866486895,
+        "level2/prediction_over_persistence": 0.27847923951765857,
+        "level2/shuffled_over_true": 3.3356668387586863,
+        "level3/prediction_over_persistence": 0.23512802074903857,
+        "level3/shuffled_over_true": 2.343324082832122
+      },
+      "held_out_5cm_prediction_test": {
+        "level1/persistence_mse": 0.013152764397741788,
+        "level1/target_variance": 0.04822651032825781,
+        "level1/true_action_mse": 0.10671466357567731,
+        "level1/shuffled_action_mse": 0.1702005566393628,
+        "level2/persistence_mse": 0.04515675986024743,
+        "level2/target_variance": 0.05349703117874657,
+        "level2/true_action_mse": 0.016545403275419684,
+        "level2/shuffled_action_mse": 0.04691462059012231,
+        "level3/persistence_mse": 0.16565068867530072,
+        "level3/target_variance": 0.07389006649782566,
+        "level3/true_action_mse": 0.02445289758307969,
+        "level3/shuffled_action_mse": 0.08012512938393389,
+        "level1/prediction_over_persistence": 8.11347792362184,
+        "level1/shuffled_over_true": 1.5949125540621143,
+        "level2/prediction_over_persistence": 0.36639925731219253,
+        "level2/shuffled_over_true": 2.835507833152667,
+        "level3/prediction_over_persistence": 0.14761724070469096,
+        "level3/shuffled_over_true": 3.2767130812087024
+      },
+      "observed_validation_probe_rmse": {
+        "base_x_m": 0.034670423295125215,
+        "tilt_deg": 1.1458985694315091,
+        "right_rear_x_m": 0.03224423675918854,
+        "left_rear_x_m": 0.0319019349050951,
+        "right_front_x_m": 0.03206865741783558,
+        "left_front_x_m": 0.030965274144650425,
+        "right_bottom_z_m": 0.0023797494179606526,
+        "left_bottom_z_m": 0.006232800085505532
+      },
+      "validation_rollout_probe_rmse": {
+        "base_x_m": 0.026167414362637923,
+        "tilt_deg": 1.2411842719098074,
+        "right_rear_x_m": 0.02171724513987669,
+        "left_rear_x_m": 0.02447973803910105,
+        "right_front_x_m": 0.021833449678577824,
+        "left_front_x_m": 0.02404040221252808,
+        "right_bottom_z_m": 0.002517273433191345,
+        "left_bottom_z_m": 0.0032857529561257227
+      },
+      "planning_checks": {
+        "observed_foot_x": false,
+        "observed_foot_z": false,
+        "rollout_tilt": true,
+        "rollout_foot_x": false,
+        "low_level_better_than_persistence": false
+      },
+      "planning_decision": "abstain",
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/l3_seed42/last.pt"
+    },
+    "l1_seed42": {
+      "epochs": 40,
+      "parameters": 733056,
+      "train_clips": 2256,
+      "validation_clips": 1274,
+      "span_frames": 21,
+      "first_gradient_norms": {
+        "1": 19.280899047851562
+      },
+      "validation": {
+        "level1/persistence_mse": 0.01427564540001351,
+        "level1/target_variance": 0.04750735448606479,
+        "level1/true_action_mse": 0.026281723451436596,
+        "level1/shuffled_action_mse": 0.10408536242277272,
+        "level1/prediction_over_persistence": 1.8410182317509598,
+        "level1/shuffled_over_true": 3.9603705067174073
+      },
+      "held_out_5cm_prediction_test": {
+        "level1/persistence_mse": 0.01371340517731904,
+        "level1/target_variance": 0.05003263210591874,
+        "level1/true_action_mse": 0.013742711507879635,
+        "level1/shuffled_action_mse": 0.09557485735920422,
+        "level1/prediction_over_persistence": 1.0021370571482178,
+        "level1/shuffled_over_true": 6.954585148964571
+      },
+      "observed_validation_probe_rmse": {
+        "base_x_m": 0.04048746032949874,
+        "tilt_deg": 0.5756575921631358,
+        "right_rear_x_m": 0.03465357204988304,
+        "left_rear_x_m": 0.024887987020346808,
+        "right_front_x_m": 0.035026750069018515,
+        "left_front_x_m": 0.025005178339729144,
+        "right_bottom_z_m": 0.002894761013564279,
+        "left_bottom_z_m": 0.004203555121366074
+      },
+      "validation_rollout_probe_rmse": {
+        "base_x_m": 14.198306879626326,
+        "tilt_deg": 624.6172713140226,
+        "right_rear_x_m": 13.087967795490481,
+        "left_rear_x_m": 16.39623197463957,
+        "right_front_x_m": 13.180243801161572,
+        "left_front_x_m": 15.386313949791708,
+        "right_bottom_z_m": 2.979174334910761,
+        "left_bottom_z_m": 5.623923104271695
+      },
+      "planning_checks": {
+        "observed_foot_x": false,
+        "observed_foot_z": true,
+        "rollout_tilt": false,
+        "rollout_foot_x": false,
+        "low_level_better_than_persistence": false
+      },
+      "planning_decision": "abstain",
+      "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/diverse_experiment/l1_seed42/last.pt"
+    }
+  },
+  "limitations": [
+    "13 independent episodes in this first experiment; windows are not independent trials",
+    "Only two held-out 5cm-high trajectories, both successes of the existing controller",
+    "No closed-loop H-JEPA-controlled physics or robot trial",
+    "External simulation camera differs from onboard Orbbec",
+    "Real-robot WBC actuator-envelope abort remains unresolved",
+    "Finite multiscale candidate scorer, not the upstream top-down gradient solver",
+    "Parameter counts differ; this is not a compute-matched benchmark"
+  ]
+}

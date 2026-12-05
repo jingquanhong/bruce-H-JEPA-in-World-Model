@@ -1,0 +1,76 @@
+{
+  "dtype": [
+    [
+      "read_begin_monotonic_ns",
+      "<i8"
+    ],
+    [
+      "read_end_monotonic_ns",
+      "<i8"
+    ],
+    [
+      "realtime_ns",
+      "<i8"
+    ],
+    [
+      "sequence",
+      "<i8"
+    ],
+    [
+      "motor_id",
+      "<i4",
+      [
+        10
+      ]
+    ],
+    [
+      "status",
+      "<i4",
+      [
+        10
+      ]
+    ],
+    [
+      "position_rad",
+      "<f4",
+      [
+        10
+      ]
+    ],
+    [
+      "velocity_rad_s",
+      "<f4",
+      [
+        10
+      ]
+    ],
+    [
+      "iq_A",
+      "<f4",
+      [
+        10
+      ]
+    ],
+    [
+      "input_voltage_V",
+      "<f4",
+      [
+        10
+      ]
+    ],
+    [
+      "valid",
+      "|u1",
+      [
+        10
+      ]
+    ]
+  ],
+  "record_bytes": 282,
+  "byte_order": "little",
+  "torque_conversion": "motor torque Nm = .35 * iq_A; factory constant, not calibrated load-cell torque",
+  "scope": "Only fields already returned by original read/exchange calls; no extra motor queries",
+  "timestamps": "Host request/response interval; individual device sampling times unavailable",
+  "termination": "Trailing incomplete record must be ignored; final buffered records may be lost after abrupt kill",
+  "errors_are_logged_without_interrupting_original_control": true
+}

@@ -1,0 +1,664 @@
+{
+  "suite": "held_out_shape_v1",
+  "reserved_final_test": true,
+  "independent_physical_conditions": 9,
+  "episode_count": 27,
+  "methods": {
+    "fixed": {
+      "successes": 2,
+      "trials": 9,
+      "success_rate": 0.2222222222222222,
+      "wilson95": [
+        0.06322510711784873,
+        0.5474110308930027
+      ],
+      "by_shape": {
+        "round_triangle": {
+          "successes": 0,
+          "trials": 3
+        },
+        "stair_pair": {
+          "successes": 0,
+          "trials": 3
+        },
+        "trapezoid": {
+          "successes": 2,
+          "trials": 3
+        }
+      },
+      "collisions": 0,
+      "failures": {
+        "actuator_guard": 6,
+        "tilt_over15": 1
+      }
+    },
+    "flat": {
+      "successes": 2,
+      "trials": 9,
+      "success_rate": 0.2222222222222222,
+      "wilson95": [
+        0.06322510711784873,
+        0.5474110308930027
+      ],
+      "by_shape": {
+        "round_triangle": {
+          "successes": 0,
+          "trials": 3
+        },
+        "stair_pair": {
+          "successes": 0,
+          "trials": 3
+        },
+        "trapezoid": {
+          "successes": 2,
+          "trials": 3
+        }
+      },
+      "collisions": 0,
+      "failures": {
+        "actuator_guard": 7
+      }
+    },
+    "hjepa": {
+      "successes": 2,
+      "trials": 9,
+      "success_rate": 0.2222222222222222,
+      "wilson95": [
+        0.06322510711784873,
+        0.5474110308930027
+      ],
+      "by_shape": {
+        "round_triangle": {
+          "successes": 0,
+          "trials": 3
+        },
+        "stair_pair": {
+          "successes": 0,
+          "trials": 3
+        },
+        "trapezoid": {
+          "successes": 2,
+          "trials": 3
+        }
+      },
+      "collisions": 0,
+      "failures": {
+        "actuator_guard": 7
+      }
+    }
+  },
+  "paired_comparison": {
+    "fixed": {
+      "conditions": 9,
+      "hjepa_wins": 0,
+      "hjepa_losses": 0,
+      "paired_rate_difference": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "limitation": "Small predeclared set; same seed shared across fixed shape families; not broad population inference"
+    },
+    "flat": {
+      "conditions": 9,
+      "hjepa_wins": 0,
+      "hjepa_losses": 0,
+      "paired_rate_difference": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "limitation": "Small predeclared set; same seed shared across fixed shape families; not broad population inference"
+    }
+  },
+  "prefix_audit": [
+    {
+      "family": "trapezoid",
+      "seed": 9801,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "trapezoid",
+      "seed": 9802,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "trapezoid",
+      "seed": 9803,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "stair_pair",
+      "seed": 9801,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "stair_pair",
+      "seed": 9802,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "stair_pair",
+      "seed": 9803,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "round_triangle",
+      "seed": 9801,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "round_triangle",
+      "seed": 9802,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    },
+    {
+      "family": "round_triangle",
+      "seed": 9803,
+      "max_prefix_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "prefix_all_passed": true,
+  "rows": [
+    {
+      "id": "000_trapezoid_fixed_s9801",
+      "family": "trapezoid",
+      "seed": 9801,
+      "method": "fixed",
+      "success": false,
+      "outcome": "tilt_over15",
+      "sim_s": 4.819999999999691,
+      "collision": false,
+      "max_tilt_deg": 15.600456845500542,
+      "motor_speed_rad_s": 26.010841369628906,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/000_trapezoid_fixed_s9801"
+    },
+    {
+      "id": "001_trapezoid_flat_s9801",
+      "family": "trapezoid",
+      "seed": 9801,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 5.259999999999643,
+      "collision": false,
+      "max_tilt_deg": 9.399816852912553,
+      "motor_speed_rad_s": 10.605501174926758,
+      "root_force": 0.0,
+      "planning_decisions": 30,
+      "planning_median_s": 0.22155915400071535,
+      "planning_p95_s": 0.2474785072437953,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/001_trapezoid_flat_s9801"
+    },
+    {
+      "id": "002_trapezoid_hjepa_s9801",
+      "family": "trapezoid",
+      "seed": 9801,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.979999999999674,
+      "collision": false,
+      "max_tilt_deg": 11.564403221315915,
+      "motor_speed_rad_s": 15.364374160766602,
+      "root_force": 0.0,
+      "planning_decisions": 26,
+      "planning_median_s": 0.24646559701068327,
+      "planning_p95_s": 0.2688364477508003,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/002_trapezoid_hjepa_s9801"
+    },
+    {
+      "id": "003_trapezoid_fixed_s9802",
+      "family": "trapezoid",
+      "seed": 9802,
+      "method": "fixed",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.3599999999994115,
+      "collision": false,
+      "max_tilt_deg": 8.85098178132868,
+      "motor_speed_rad_s": 7.847409248352051,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/003_trapezoid_fixed_s9802"
+    },
+    {
+      "id": "004_trapezoid_flat_s9802",
+      "family": "trapezoid",
+      "seed": 9802,
+      "method": "flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 7.299999999999418,
+      "collision": false,
+      "max_tilt_deg": 8.225623556495634,
+      "motor_speed_rad_s": 7.3250885009765625,
+      "root_force": 0.0,
+      "planning_decisions": 55,
+      "planning_median_s": 0.23755353299202397,
+      "planning_p95_s": 0.2513543306908105,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/004_trapezoid_flat_s9802"
+    },
+    {
+      "id": "005_trapezoid_hjepa_s9802",
+      "family": "trapezoid",
+      "seed": 9802,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.779999999999601,
+      "collision": false,
+      "max_tilt_deg": 10.308172722225548,
+      "motor_speed_rad_s": 8.40671157836914,
+      "root_force": 0.0,
+      "planning_decisions": 74,
+      "planning_median_s": 0.24311264099378604,
+      "planning_p95_s": 0.2707238491420867,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/005_trapezoid_hjepa_s9802"
+    },
+    {
+      "id": "006_trapezoid_fixed_s9803",
+      "family": "trapezoid",
+      "seed": 9803,
+      "method": "fixed",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.879999999999635,
+      "collision": false,
+      "max_tilt_deg": 9.25310392315597,
+      "motor_speed_rad_s": 8.129117012023926,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/006_trapezoid_fixed_s9803"
+    },
+    {
+      "id": "007_trapezoid_flat_s9803",
+      "family": "trapezoid",
+      "seed": 9803,
+      "method": "flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.899999999999642,
+      "collision": false,
+      "max_tilt_deg": 8.64348595412141,
+      "motor_speed_rad_s": 7.562512397766113,
+      "root_force": 0.0,
+      "planning_decisions": 75,
+      "planning_median_s": 0.2263645239872858,
+      "planning_p95_s": 0.24685532748117112,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/007_trapezoid_flat_s9803"
+    },
+    {
+      "id": "008_trapezoid_hjepa_s9803",
+      "family": "trapezoid",
+      "seed": 9803,
+      "method": "hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "sim_s": 8.799999999999608,
+      "collision": false,
+      "max_tilt_deg": 10.735587205004899,
+      "motor_speed_rad_s": 8.741662979125977,
+      "root_force": 0.0,
+      "planning_decisions": 74,
+      "planning_median_s": 0.24387684649263974,
+      "planning_p95_s": 0.26432644058950244,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/008_trapezoid_hjepa_s9803"
+    },
+    {
+      "id": "009_stair_pair_fixed_s9801",
+      "family": "stair_pair",
+      "seed": 9801,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.6799999999998163,
+      "collision": false,
+      "max_tilt_deg": 12.39064933678789,
+      "motor_speed_rad_s": 10.169168472290039,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/009_stair_pair_fixed_s9801"
+    },
+    {
+      "id": "010_stair_pair_flat_s9801",
+      "family": "stair_pair",
+      "seed": 9801,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.879999999999685,
+      "collision": false,
+      "max_tilt_deg": 12.293287568450998,
+      "motor_speed_rad_s": 15.437520027160645,
+      "root_force": 0.0,
+      "planning_decisions": 25,
+      "planning_median_s": 0.25207507802406326,
+      "planning_p95_s": 0.28605938780237916,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/010_stair_pair_flat_s9801"
+    },
+    {
+      "id": "011_stair_pair_hjepa_s9801",
+      "family": "stair_pair",
+      "seed": 9801,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5799999999998273,
+      "collision": false,
+      "max_tilt_deg": 6.27973683122672,
+      "motor_speed_rad_s": 15.568146705627441,
+      "root_force": 0.0,
+      "planning_decisions": 9,
+      "planning_median_s": 0.27088022700627334,
+      "planning_p95_s": 0.3857164893939625,
+      "rejected_all_candidates": 2,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/011_stair_pair_hjepa_s9801"
+    },
+    {
+      "id": "012_stair_pair_fixed_s9802",
+      "family": "stair_pair",
+      "seed": 9802,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.519999999999834,
+      "collision": false,
+      "max_tilt_deg": 6.256497989424812,
+      "motor_speed_rad_s": 9.926822662353516,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/012_stair_pair_fixed_s9802"
+    },
+    {
+      "id": "013_stair_pair_flat_s9802",
+      "family": "stair_pair",
+      "seed": 9802,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.09401972526057,
+      "motor_speed_rad_s": 10.070663452148438,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.25295633300265763,
+      "planning_p95_s": 0.5821002625889375,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/013_stair_pair_flat_s9802"
+    },
+    {
+      "id": "014_stair_pair_hjepa_s9802",
+      "family": "stair_pair",
+      "seed": 9802,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.519999999999834,
+      "collision": false,
+      "max_tilt_deg": 6.3502677583107845,
+      "motor_speed_rad_s": 10.318346977233887,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.27091554799699225,
+      "planning_p95_s": 537.8525342077056,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/014_stair_pair_hjepa_s9802"
+    },
+    {
+      "id": "015_stair_pair_fixed_s9803",
+      "family": "stair_pair",
+      "seed": 9803,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.229197710086283,
+      "motor_speed_rad_s": 10.932134628295898,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/015_stair_pair_fixed_s9803"
+    },
+    {
+      "id": "016_stair_pair_flat_s9803",
+      "family": "stair_pair",
+      "seed": 9803,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.6599999999998185,
+      "collision": false,
+      "max_tilt_deg": 9.148245018823166,
+      "motor_speed_rad_s": 9.988306045532227,
+      "root_force": 0.0,
+      "planning_decisions": 10,
+      "planning_median_s": 0.2331675524910679,
+      "planning_p95_s": 0.3312046098930294,
+      "rejected_all_candidates": 3,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/016_stair_pair_flat_s9803"
+    },
+    {
+      "id": "017_stair_pair_hjepa_s9803",
+      "family": "stair_pair",
+      "seed": 9803,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.322312211625423,
+      "motor_speed_rad_s": 11.188989639282227,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.2634860274993116,
+      "planning_p95_s": 0.36025495265203056,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/017_stair_pair_hjepa_s9803"
+    },
+    {
+      "id": "018_round_triangle_fixed_s9801",
+      "family": "round_triangle",
+      "seed": 9801,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.6799999999998163,
+      "collision": false,
+      "max_tilt_deg": 12.703944351981802,
+      "motor_speed_rad_s": 10.853342056274414,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/018_round_triangle_fixed_s9801"
+    },
+    {
+      "id": "019_round_triangle_flat_s9801",
+      "family": "round_triangle",
+      "seed": 9801,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 4.1999999999997595,
+      "collision": false,
+      "max_tilt_deg": 12.063664628181048,
+      "motor_speed_rad_s": 11.722784042358398,
+      "root_force": 0.0,
+      "planning_decisions": 16,
+      "planning_median_s": 0.25287821250094566,
+      "planning_p95_s": 0.39611061674077064,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/019_round_triangle_flat_s9801"
+    },
+    {
+      "id": "020_round_triangle_hjepa_s9801",
+      "family": "round_triangle",
+      "seed": 9801,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5599999999998295,
+      "collision": false,
+      "max_tilt_deg": 6.393773246853108,
+      "motor_speed_rad_s": 11.165594100952148,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.2857559109979775,
+      "planning_p95_s": 0.6077762043074469,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/020_round_triangle_hjepa_s9801"
+    },
+    {
+      "id": "021_round_triangle_fixed_s9802",
+      "family": "round_triangle",
+      "seed": 9802,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.519999999999834,
+      "collision": false,
+      "max_tilt_deg": 6.405046483590305,
+      "motor_speed_rad_s": 10.843996047973633,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/021_round_triangle_fixed_s9802"
+    },
+    {
+      "id": "022_round_triangle_flat_s9802",
+      "family": "round_triangle",
+      "seed": 9802,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.519999999999834,
+      "collision": false,
+      "max_tilt_deg": 6.213662682005641,
+      "motor_speed_rad_s": 9.837265014648438,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.25504949550668243,
+      "planning_p95_s": 0.3606601646082708,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/022_round_triangle_flat_s9802"
+    },
+    {
+      "id": "023_round_triangle_hjepa_s9802",
+      "family": "round_triangle",
+      "seed": 9802,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.519999999999834,
+      "collision": false,
+      "max_tilt_deg": 6.5398876564163535,
+      "motor_speed_rad_s": 8.744946479797363,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.25855760648846626,
+      "planning_p95_s": 0.361340123519767,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/023_round_triangle_hjepa_s9802"
+    },
+    {
+      "id": "024_round_triangle_fixed_s9803",
+      "family": "round_triangle",
+      "seed": 9803,
+      "method": "fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.390774647559554,
+      "motor_speed_rad_s": 11.643147468566895,
+      "root_force": 0.0,
+      "planning_decisions": 0,
+      "planning_median_s": null,
+      "planning_p95_s": null,
+      "rejected_all_candidates": 0,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/024_round_triangle_fixed_s9803"
+    },
+    {
+      "id": "025_round_triangle_flat_s9803",
+      "family": "round_triangle",
+      "seed": 9803,
+      "method": "flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.187417225751591,
+      "motor_speed_rad_s": 10.55676555633545,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.22506420798890758,
+      "planning_p95_s": 0.3092799028614535,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/025_round_triangle_flat_s9803"
+    },
+    {
+      "id": "026_round_triangle_hjepa_s9803",
+      "family": "round_triangle",
+      "seed": 9803,
+      "method": "hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "sim_s": 3.5399999999998317,
+      "collision": false,
+      "max_tilt_deg": 6.447660116062658,
+      "motor_speed_rad_s": 11.980748176574707,
+      "root_force": 0.0,
+      "planning_decisions": 8,
+      "planning_median_s": 0.23271955449308734,
+      "planning_p95_s": 0.3360112802954972,
+      "rejected_all_candidates": 1,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/026_round_triangle_hjepa_s9803"
+    }
+  ],
+  "all_base_forces_zero": true,
+  "hardware_qualified": false,
+  "timed_simulation": "Synchronous physics pauses during planning. Wall time must not be read as hardware real-time qualification."
+}

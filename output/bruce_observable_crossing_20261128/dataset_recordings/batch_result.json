@@ -1,0 +1,129 @@
+{
+  "hardware_actuated": false,
+  "configuration": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_observable_crossing_20261128/dataset_recording_cases.json",
+  "completed": 5,
+  "cases": [
+    {
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.599999999999385,
+      "metrics": {
+        "max_motor_speed_rad_s": 5.4521379470825195,
+        "max_motor_current_A": 13.822250366210938,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.23788854479789734,
+          0.2317083477973938
+        ],
+        "required_foot_rear_x_m": 0.135
+      },
+      "estimation_metrics": {
+        "max_velocity_error_m_s": 0.12818201668886214,
+        "max_orientation_error_deg": 0.24681224670647078,
+        "max_translation_drift_m": 0.004016293311003752,
+        "moving_velocity_error_p95_m_s": 0.030332601701609074
+      },
+      "name": "mass105"
+    },
+    {
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 8.799999999999608,
+      "metrics": {
+        "max_motor_speed_rad_s": 5.503016471862793,
+        "max_motor_current_A": 12.705674171447754,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.18608146905899048,
+          0.1542966365814209
+        ],
+        "required_foot_rear_x_m": 0.135
+      },
+      "estimation_metrics": {
+        "max_velocity_error_m_s": 0.12224088062372866,
+        "max_orientation_error_deg": 0.20770661503667667,
+        "max_translation_drift_m": 0.0066891591986645085,
+        "moving_velocity_error_p95_m_s": 0.025131978007661388
+      },
+      "name": "friction07"
+    },
+    {
+      "success": true,
+      "outcome": "crossing_success",
+      "time_s": 7.4599999999994,
+      "metrics": {
+        "max_motor_speed_rad_s": 5.528606414794922,
+        "max_motor_current_A": 12.512826919555664,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.18985873460769653,
+          0.1615544706583023
+        ],
+        "required_foot_rear_x_m": 0.135
+      },
+      "estimation_metrics": {
+        "max_velocity_error_m_s": 0.13890740500222337,
+        "max_orientation_error_deg": 0.19274845119320314,
+        "max_translation_drift_m": 0.0061424642811565965,
+        "moving_velocity_error_p95_m_s": 0.02403894109505932
+      },
+      "name": "delay4"
+    },
+    {
+      "success": false,
+      "outcome": "actuator_guard",
+      "time_s": 3.999999999999781,
+      "metrics": {
+        "max_motor_speed_rad_s": 10.832540512084961,
+        "max_motor_current_A": 11.522566795349121,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.19583481550216675,
+          0.19685566425323486
+        ],
+        "required_foot_rear_x_m": 0.135
+      },
+      "estimation_metrics": {
+        "max_velocity_error_m_s": 0.19122344335115665,
+        "max_orientation_error_deg": 1.3864622048028952,
+        "max_translation_drift_m": 0.009797089731314008,
+        "moving_velocity_error_p95_m_s": 0.07223747278396442
+      },
+      "name": "noise9202"
+    },
+    {
+      "success": false,
+      "outcome": "time_limit",
+      "time_s": 14.000000000001345,
+      "metrics": {
+        "max_motor_speed_rad_s": 5.511022090911865,
+        "max_motor_current_A": 12.583521842956543,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": true,
+        "obstacle_collision_links": [
+          "ankle_pitch_link_l"
+        ],
+        "final_foot_rear_x_m": [
+          0.1907692551612854,
+          0.1408105492591858
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "estimation_metrics": {
+        "max_velocity_error_m_s": 0.12649571563756437,
+        "max_orientation_error_deg": 0.20154378157290898,
+        "max_translation_drift_m": 0.006071934776108253,
+        "moving_velocity_error_p95_m_s": 0.01645507208212082
+      },
+      "name": "placement_plus1cm"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+data:
+  dataset:
+    name: bruce_train
+    subset_seed: 43
+    val_name: bruce_val
+    val_total_transitions: null
+    keys_to_load:
+    - pixels
+    - action
+    - proprio
+    keys_to_cache:
+    - pixels
+    - action
+    - proprio
+    keys_to_merge: null
+    level1:
+      frameskip: 1
+      num_steps: 15
+    level2:
+      frameskip: 2
+      window_size: 1
+      num_steps: 6
+    level3:
+      frameskip: 2
+      window_size: 1
+      num_steps: 6
+output_model_name: bruce_hjepa_l3
+env: bruce
+subdir: bruce/bruce_hjepa_l3/seed43
+quick_debug: false
+num_workers: 0
+seed: 43
+img_size: 64
+patch_size: 8
+encoder_scale: tiny
+dump_object: true
+save_every_n_epochs: 1
+resume_every_n_steps: 2000
+trainer:
+  max_epochs: 40
+  devices: 1
+  accelerator: gpu
+  precision: 32-true
+  gradient_clip_val: 1.0
+  num_sanity_val_steps: 1
+loader:
+  batch_size: 32
+  num_workers: 0
+  drop_last: false
+  persistent_workers: false
+  prefetch_factor: null
+  pin_memory: true
+  shuffle: true
+optimizer:
+  type: AdamW
+  lr: 0.0003
+  weight_decay: 0.001
+wandb:
+  enabled: false
+  config:
+    entity: null
+    project: hjepa
+    name: null
+    id: null
+    resume: allow
+    log_model: false
+planning_eval:
+  enabled: false
+  config_name: ???
+  output_subdir: planning_eval
+  run_on_train_end: true
+  every_n_epochs: 0
+final_probing_decoding_eval:
+  enabled: false
+  config_name: ant
+  output_subdir: final_probing_decoding_eval
+  overrides:
+    level1:
+      train_decoder: true
+      probes:
+        enabled: true
+level1:
+  lr: 0.0003
+  wm:
+    history_size: 3
+    rollout_n: 12
+    rollout_loss_weight: 1.0
+    embed_dim: 99
+    use_proprio: true
+    proprio_emb_dim: 35
+    action_dim: 130
+    proprio_dim: 35
+  encoder:
+    projector:
+      type: identity
+    pixel_encoder:
+      encoder:
+        type: vit
+        scale: tiny
+        hidden_size: 64
+        num_hidden_layers: 2
+        num_attention_heads: 4
+        intermediate_size: 128
+      projector:
+        type: identity
+        output_dim: 64
+    proprio_encoder:
+      encoder:
+        type: identity
+        input_dim: 35
+        output_dim: 35
+      projector:
+        type: identity
+  predictor:
+    depth: 2
+    heads: 4
+    mlp_dim: 192
+    dim_head: 24
+    dropout: 0.0
+    emb_dropout: 0.0
+    hidden_dim: 96
+    projector:
+      type: mlp
+    residual: true
+  loss:
+    embed:
+      sigreg:
+        enabled: true
+        weight: 0.09
+        num_proj: 64
+    proprio:
+      pred:
+        enabled: true
+        weight: 3.0
+  action_embed:
+    patch_embed: false
+    mlp_scale: 2
+num_levels: 3
+level2:
+  lr: 0.0003
+  stride: 2
+  window_size: 1
+  wm:
+    history_size: 3
+    rollout_n: 3
+    rollout_loss_weight: 1.0
+    embed_dim: 99
+    use_proprio: false
+  encoder:
+    type: latent_mlp
+    input_dim: 99
+    hidden_dim: 128
+    output_dim: 99
+    final_ln: false
+    projector:
+      type: identity
+  action_encoder:
+    type: mlp
+    input_dim: 99
+    output_dim: 24
+    hidden_dims:
+    - 96
+    queue_size: 0
+  action_embed:
+    patch_embed: false
+    input_dim: 24
+    mlp_scale: 2
+  predictor:
+    depth: 2
+    heads: 4
+    mlp_dim: 192
+    dim_head: 24
+    hidden_dim: 96
+    dropout: 0.0
+    emb_dropout: 0.0
+    projector:
+      type: identity
+    residual: true
+  loss:
+    embed:
+      sigreg:
+        enabled: true
+        weight: 0.09
+        num_proj: 64
+level3:
+  lr: 0.0003
+  stride: 2
+  window_size: 1
+  wm:
+    history_size: 3
+    rollout_n: 3
+    rollout_loss_weight: 1.0
+    embed_dim: 99
+    use_proprio: false
+  encoder:
+    type: latent_mlp
+    input_dim: 99
+    hidden_dim: 128
+    output_dim: 99
+    final_ln: false
+    projector:
+      type: identity
+  action_encoder:
+    type: mlp
+    input_dim: 99
+    output_dim: 24
+    hidden_dims:
+    - 96
+    queue_size: 0
+  action_embed:
+    patch_embed: false
+    input_dim: 24
+    mlp_scale: 2
+  predictor:
+    depth: 2
+    heads: 4
+    mlp_dim: 192
+    dim_head: 24
+    hidden_dim: 96
+    dropout: 0.0
+    emb_dropout: 0.0
+    projector:
+      type: identity
+    residual: true
+  loss:
+    embed:
+      sigreg:
+        enabled: true
+        weight: 0.09
+        num_proj: 64
+bruce_action_space: task
+bruce_identity_proprio: true

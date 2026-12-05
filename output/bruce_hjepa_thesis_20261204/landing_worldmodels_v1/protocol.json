@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-05T12:43:40.549478+08:00",
+  "epochs": 3,
+  "batch_size": 32,
+  "seed": 42,
+  "models": [
+    "hierarchy",
+    "flat"
+  ],
+  "horizon_s": 0.96,
+  "same_initial_training_epoch": 88,
+  "normalizers": "Frozen parent train-only stats",
+  "event_sampling": "All episodes: complete windows at1.5..4.8s start/every100ms +last complete window",
+  "train_episodes": 156,
+  "val_episodes": 58,
+  "matched_clip_spans": 57,
+  "physical_new_runs": 0,
+  "fitting_data": "Old train/val partitions +18/6 new box calibration branches; no test reuse",
+  "maximum_fine_horizon_s": {
+    "hierarchy": 0.24,
+    "flat": 0.96
+  },
+  "coarse_horizons_s": [
+    0.48,
+    0.96
+  ],
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_landing_worldmodel_pipeline.py": "b6eccf51aa36e61d5b1ae7e565a6adcf4118da80f84491962616fc8f933a26a1",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_hjepa.py": "92bc601c9080af16f1a30e68d9eaa408fb16543d4e859033a10036cfa3702fb2",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_geometry_decoder.py": "150e739582974803ba68fb26087b55a520c1fa4565d9d3d006d6dcbb22a0d7c3",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/h_jepa/hjepa_utils.py": "779aed1c9e714905f6048de542a8a8c2c3be76e0dfaa915785792244ad323e48",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/stable_worldmodel/data/dataset.py": "9422510fa9c3327a92f03997fae48750e21b1c7780bea4066d72e7c6c2f75dbb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_hierarchy/l3_seed42/last.pt": "c8dd94849cde4333f47fa94cf6f7f337184b090c1aa28e5857b4f927ffe1d076",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_hierarchy/l3_seed42/normalizer.pt": "acf2f8f252b9aab5f8f423414daa284a4e4f730a1ce016c2be72cf5c9858c591",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_hierarchy/l3_seed42/config.yaml": "15c94767f9c5c6108f53831803d5d1f3f018eb112a16fde038a176318b26da82",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_flat/l1_seed42/last.pt": "2b73afccbb6b444c23e66c0adab83bc43d404075ae3177b4cb32a42b88ec0a24",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_flat/l1_seed42/normalizer.pt": "acf2f8f252b9aab5f8f423414daa284a4e4f730a1ce016c2be72cf5c9858c591",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/multistrategy_flat/l1_seed42/config.yaml": "59211832dd9fde96230466bb07b3ca8a7e4c89428b24e39afb9f15804d05567b"
+  },
+  "PPO": false,
+  "hardware": false,
+  "objective": "Improve action-conditional landing dynamics forecasts, not fit another whole-option success head",
+  "no_test_hyperparameter_selection": true,
+  "default_controller_changed": false,
+  "whole_project_complete": false
+}

@@ -1,0 +1,36 @@
+{
+  "epochs": 15,
+  "pretrained_epochs": 50,
+  "levels": 1,
+  "device": "cuda",
+  "parameters": 765951,
+  "train_clips": 6388,
+  "validation_clips": 3442,
+  "span_frames": 21,
+  "level_dt_s": [
+    0.02
+  ],
+  "first_gradient_norms": {
+    "1": 28.636873245239258
+  },
+  "gradient_norm_measured_epoch": 1,
+  "initial_validation": {
+    "level1/persistence_mse": 0.31630377794458076,
+    "level1/target_variance": 0.2152106459701608,
+    "level1/true_action_mse": 0.8579883377854038,
+    "level1/shuffled_action_mse": 0.9118197335364304,
+    "level1/prediction_over_persistence": 2.7125453365142262,
+    "level1/shuffled_over_true": 1.0627414072899561
+  },
+  "final_validation": {
+    "level1/persistence_mse": 0.3566501135501946,
+    "level1/target_variance": 0.27546911294900756,
+    "level1/true_action_mse": 0.022659656669774604,
+    "level1/shuffled_action_mse": 0.23488128884264714,
+    "level1/prediction_over_persistence": 0.0635346963560843,
+    "level1/shuffled_over_true": 10.365615519495137
+  },
+  "physical_robot_qualified": false,
+  "ood_test_performed": false,
+  "independent_test_set": false
+}

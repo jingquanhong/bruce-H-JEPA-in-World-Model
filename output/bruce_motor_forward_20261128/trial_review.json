@@ -1,0 +1,146 @@
+{
+  "method": "native_balance_forward_not_simulation_motor_reference_playback",
+  "simulation_motor_reference_executed": false,
+  "obstacle_present": false,
+  "obstacle_crossing_success": false,
+  "command": {
+    "swing_height_m": 0.03,
+    "forward_velocity_m_s": 0.08,
+    "seconds": 2.5
+  },
+  "motor_off": {
+    "registers": [
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ],
+      [
+        0,
+        128
+      ]
+    ],
+    "all_off": true
+  },
+  "operator_observation": "Forward stepping occurred; motion normal but small amplitude, unlike simulated crossing.",
+  "trials": [
+    {
+      "index": 1,
+      "stepping_begin_monotonic_s": 597.760412061,
+      "last_stepping_record_monotonic_s": 600.209128932,
+      "planned_phases_observed": [
+        0,
+        1,
+        2
+      ],
+      "max_fused_tilt_during_stepping_deg": 3.520154337865739,
+      "state_samples": 8677,
+      "rgb_frames": 579,
+      "state_recording_begin_s": 586.099386995,
+      "state_recording_end_s": 631.066382574,
+      "camera_retrieval_begin_s": 586.8129421030001,
+      "camera_retrieval_end_s": 631.0484398870001,
+      "camera_covers_whole_stepping_interval": true,
+      "fresh_flag_fraction": {
+        "leg": 1.0,
+        "command": 0.0,
+        "sense": 0.9696899850178633,
+        "estimator": 0.9457185663247666
+      },
+      "command_source_timestamp_all_zero": true,
+      "outcome": "small_forward_step_returned_to_balance_not_obstacle_crossing"
+    },
+    {
+      "index": 2,
+      "stepping_begin_monotonic_s": 643.911773872,
+      "last_stepping_record_monotonic_s": 646.388875348,
+      "planned_phases_observed": [
+        0,
+        1,
+        2
+      ],
+      "max_fused_tilt_during_stepping_deg": 3.9839800708927906,
+      "state_samples": 4822,
+      "rgb_frames": 336,
+      "state_recording_begin_s": 644.0464751300001,
+      "state_recording_end_s": 669.011479095,
+      "camera_retrieval_begin_s": 644.706671472,
+      "camera_retrieval_end_s": 668.912354636,
+      "camera_covers_whole_stepping_interval": false,
+      "fresh_flag_fraction": {
+        "leg": 1.0,
+        "command": 0.0,
+        "sense": 1.0,
+        "estimator": 0.9997926171712982
+      },
+      "command_source_timestamp_all_zero": true,
+      "outcome": "small_forward_step_returned_to_balance_not_obstacle_crossing"
+    },
+    {
+      "index": 3,
+      "stepping_begin_monotonic_s": 758.606835505,
+      "last_stepping_record_monotonic_s": 761.040497877,
+      "planned_phases_observed": [
+        0,
+        1,
+        2
+      ],
+      "max_fused_tilt_during_stepping_deg": 4.0761372268233655,
+      "state_samples": 3850,
+      "rgb_frames": 226,
+      "state_recording_begin_s": 758.670268803,
+      "state_recording_end_s": 778.640831089,
+      "camera_retrieval_begin_s": 759.3099654480001,
+      "camera_retrieval_end_s": 778.361167387,
+      "camera_covers_whole_stepping_interval": false,
+      "fresh_flag_fraction": {
+        "leg": 0.9994805194805195,
+        "command": 0.0,
+        "sense": 0.9997402597402597,
+        "estimator": 0.9997402597402597
+      },
+      "command_source_timestamp_all_zero": true,
+      "outcome": "small_forward_step_returned_to_balance_not_obstacle_crossing"
+    }
+  ],
+  "hjepa_ready": false,
+  "files": {},
+  "data_limitations": [
+    "Command source timestamps remained zero; shared-memory command snapshots are retained but their source freshness cannot be proven by that field.",
+    "Second and third camera/state recorders started after the first stepping record; these recordings do not cover the complete motion.",
+    "No external calibrated measurement of physical displacement or foot clearance; state estimator positions are not ground truth.",
+    "Motor currents/torques are not provided as a fully synchronized measured exchange stream.",
+    "These are protected no-obstacle forward-step trials, not autonomous successful 5cm crossing episodes."
+  ]
+}

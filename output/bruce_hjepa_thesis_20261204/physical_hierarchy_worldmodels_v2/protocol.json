@@ -1,0 +1,28 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_physical_hierarchy.py": "e63d31c9c118fe3667607d896af607d0d21e300045f3fb991ab6ea7d4b22f608",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_macro_worldmodels.py": "6d072eb1fbcb9495861a9f7b86cc8bdd101da07bbd1fa2bc21885295e188f3a3",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/physical_skill_forecast.py": "06ecfa50bbecd14bb9eeccab08a66d2f152ccc81ea4ac77cbb5554e3b67a4023",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/observed_geometry_grounding.py": "c0e475e35cd4d2ed53f1931c62663ce8734d6f84796c9cc24004e1adb705be02",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_hjepa.py": "92bc601c9080af16f1a30e68d9eaa408fb16543d4e859033a10036cfa3702fb2",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_worldmodels_v1/hierarchy/l3_seed42/last.pt": "b692e8a773eef31622d87e86b27ffc3318ed6d9a7a22b39b41aaa94bcf60be58",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_worldmodels_v1/flat/l1_seed42/last.pt": "45712f83e17c0ddbc1b018b56d2c40f17eecef15b7305060ffd4b6d34dc5c890"
+  },
+  "epochs": 10,
+  "prior_epoch_provenance": 104,
+  "source_partition": "Unchanged macro156train/58val; never test",
+  "sampling": "Identical8complete109frame windows per episode, repeated existingwindows disclosed",
+  "model_change": "All Hlevels64visual+35identity observations; no learned coarse state decoder",
+  "flat_control": "Same additional10epochs and auxiliary observation/foot losses; architecture unchanged",
+  "future_input": "Known15D skill parameters and elapsed wall time only",
+  "horizon_s": 2.0,
+  "predeclared_validation_gate": {
+    "max_foot_RMSE_first096_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "no_physical_trials_unless_gate_passes": true,
+  "default_promoted": false,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false
+}

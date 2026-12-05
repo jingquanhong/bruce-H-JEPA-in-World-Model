@@ -1,0 +1,169 @@
+{
+  "role": "Posthoc terminal-only control ablation,not independent generalization test",
+  "trials": 4,
+  "successes": 1,
+  "families": {
+    "low_arch": {
+      "trials": 2,
+      "successes": 0
+    },
+    "opposed_wedges": {
+      "trials": 2,
+      "successes": 1
+    }
+  },
+  "results": [
+    {
+      "id": "low_arch_narrow_s43001_dcm",
+      "parent": "low_arch_narrow_s43001",
+      "family": "low_arch",
+      "height": 0.04,
+      "seed": 43001,
+      "method": "measured_feasible_CoP_terminal",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43001_route_rule",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43001_dcm",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43001_dcm_arguments.json",
+      "success": false,
+      "outcome": "tilt_over15",
+      "returncode": 0,
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "full_soles_past_far_at_end": true,
+      "root_force_peak": 0.0,
+      "tilt_peak": 18.176516926364954,
+      "collision": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43001_dcm/execution.mp4",
+      "same_prelift_prefix": {
+        "state": true,
+        "controller_proprio": true,
+        "truth_robot_state": true,
+        "tasks": true,
+        "motor_request": true,
+        "preaction_RGB": true
+      },
+      "same_preterminal_4s_prefix": {
+        "state": true,
+        "tasks": true,
+        "motor_request": true
+      },
+      "baseline_success": true
+    },
+    {
+      "id": "low_arch_narrow_s43002_dcm",
+      "parent": "low_arch_narrow_s43002",
+      "family": "low_arch",
+      "height": 0.04,
+      "seed": 43002,
+      "method": "measured_feasible_CoP_terminal",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43002_route_rule",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43002_dcm",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43002_dcm_arguments.json",
+      "success": false,
+      "outcome": "tilt_over15",
+      "returncode": 0,
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "full_soles_past_far_at_end": true,
+      "root_force_peak": 0.0,
+      "tilt_peak": 16.19495681440254,
+      "collision": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/low_arch_narrow_s43002_dcm/execution.mp4",
+      "same_prelift_prefix": {
+        "state": true,
+        "controller_proprio": true,
+        "truth_robot_state": true,
+        "tasks": true,
+        "motor_request": true,
+        "preaction_RGB": true
+      },
+      "same_preterminal_4s_prefix": {
+        "state": true,
+        "tasks": true,
+        "motor_request": true
+      },
+      "baseline_success": false
+    },
+    {
+      "id": "opposed_wedges_narrow_s43001_dcm",
+      "parent": "opposed_wedges_narrow_s43001",
+      "family": "opposed_wedges",
+      "height": 0.04,
+      "seed": 43001,
+      "method": "measured_feasible_CoP_terminal",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43001_route_rule",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43001_dcm",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43001_dcm_arguments.json",
+      "success": true,
+      "outcome": "crossing_success",
+      "returncode": 0,
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "full_soles_past_far_at_end": true,
+      "root_force_peak": 0.0,
+      "tilt_peak": 7.324543001526233,
+      "collision": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43001_dcm/execution.mp4",
+      "same_prelift_prefix": {
+        "state": true,
+        "controller_proprio": true,
+        "truth_robot_state": true,
+        "tasks": true,
+        "motor_request": true,
+        "preaction_RGB": true
+      },
+      "same_preterminal_4s_prefix": {
+        "state": true,
+        "tasks": true,
+        "motor_request": true
+      },
+      "baseline_success": true
+    },
+    {
+      "id": "opposed_wedges_narrow_s43002_dcm",
+      "parent": "opposed_wedges_narrow_s43002",
+      "family": "opposed_wedges",
+      "height": 0.04,
+      "seed": 43002,
+      "method": "measured_feasible_CoP_terminal",
+      "baseline": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43002_route_rule",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43002_dcm",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43002_dcm_arguments.json",
+      "success": false,
+      "outcome": "tilt_over15",
+      "returncode": 0,
+      "strategy": "bypass",
+      "qualified_bypass": false,
+      "full_soles_past_far_at_end": true,
+      "root_force_peak": 0.0,
+      "tilt_peak": 16.399550533822595,
+      "collision": false,
+      "video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43002_dcm/execution.mp4",
+      "same_prelift_prefix": {
+        "state": true,
+        "controller_proprio": true,
+        "truth_robot_state": true,
+        "tasks": true,
+        "motor_request": true,
+        "preaction_RGB": true
+      },
+      "same_preterminal_4s_prefix": {
+        "state": true,
+        "tasks": true,
+        "motor_request": true
+      },
+      "baseline_success": false
+    }
+  ],
+  "outcomes": {
+    "tilt_over15": 3,
+    "crossing_success": 1
+  },
+  "source_integrity": true,
+  "all_base_forces_zero": true,
+  "learned_model_used": false,
+  "not_HJEPA_success_claim": true,
+  "default_promoted": false,
+  "whole_project_complete": false,
+  "paired_wins": 0,
+  "paired_losses": 1
+}

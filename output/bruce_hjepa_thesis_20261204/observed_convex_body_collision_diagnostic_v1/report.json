@@ -1,0 +1,56 @@
+{
+  "role": "Post-hoc mechanism diagnostic on two already inspected development cases",
+  "records": [
+    {
+      "height_cm": 4,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/crossing_clearance_development_v1/box_h04_s27004",
+      "actual_success": true,
+      "actual_obstacle_contact": false,
+      "actual_contact_links": [],
+      "actual_first_contact_s": null,
+      "observed_body_risk_links": {},
+      "foot_only_flagged_samples": 0,
+      "samples": 360,
+      "body_risk_wall_s": 0.11671665500034578,
+      "body_risk_ms_per_state": 0.32421293055651607,
+      "input": "Stored causal joint/IMU/rolling estimate and recorded pre-motion depth map only",
+      "diagnostic_time": "Contemporaneous observed state, NOT prediction before the motion",
+      "conservative_box_flags_are_contacts": false
+    },
+    {
+      "height_cm": 6,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/crossing_clearance_development_v1/box_h06_s27004",
+      "actual_success": false,
+      "actual_obstacle_contact": true,
+      "actual_contact_links": [
+        "knee_pitch_link_r"
+      ],
+      "actual_first_contact_s": 3.419999999999845,
+      "observed_body_risk_links": {
+        "knee_pitch_link_r": {
+          "first_s": 3.2399999999998648,
+          "flagged_samples": 17,
+          "max_penetration_bound_m": 0.08849653036289144
+        }
+      },
+      "foot_only_flagged_samples": 0,
+      "samples": 700,
+      "body_risk_wall_s": 0.1553778230008902,
+      "body_risk_ms_per_state": 0.2219683185727003,
+      "input": "Stored causal joint/IMU/rolling estimate and recorded pre-motion depth map only",
+      "diagnostic_time": "Contemporaneous observed state, NOT prediction before the motion",
+      "conservative_box_flags_are_contacts": false
+    }
+  ],
+  "source_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_body_collision_convex_audit.py": "81cbb5b03a4b530a1c0abd67ff0669ef7ba7ba1c3b312c6fa33621920873c132",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/observed_convex_body_geometry.py": "d498d8019b4287109c24abf289cbf29d910013904efae3628132d3020a98a0c7",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/observed_body_geometry.py": "0e2148da27ad6bdbba3036f6275d90446a8e280ae26d1ac91029ed108d2dc7f1"
+  },
+  "whole_project_complete": false,
+  "model_fitted": false,
+  "physical_trials": 0,
+  "hardware": false,
+  "PPO": false,
+  "uncertainty": "CAD convex bounds, depth dilation and estimator error can produce false positives; no contact or safety certificate"
+}

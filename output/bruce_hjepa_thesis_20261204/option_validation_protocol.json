@@ -1,0 +1,58 @@
+{
+  "suite": "option_validation_development",
+  "reserved_final_test": false,
+  "cases": [
+    {
+      "family": "box",
+      "seed": 10003,
+      "height": 0.03,
+      "core_depth": 0.05,
+      "method": "hjepa",
+      "geometry_source": "depth",
+      "depth_self_mask": true,
+      "hjepa_controller": "predictive",
+      "hjepa_checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy/l3_seed42/last.pt",
+      "hjepa_experiment": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy",
+      "physics_engine": "mujoco",
+      "initial_native_angles": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_flat_pose.json",
+      "stance_pitch_weight": 0.5,
+      "hjepa_execution_mode": "option",
+      "hjepa_outcome_probe": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy/option_outcome/outcome_probe.pt"
+    },
+    {
+      "family": "box",
+      "seed": 10003,
+      "height": 0.03,
+      "core_depth": 0.05,
+      "method": "flat",
+      "geometry_source": "depth",
+      "depth_self_mask": true,
+      "hjepa_controller": "predictive",
+      "hjepa_checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_flat/l1_seed42/last.pt",
+      "hjepa_experiment": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_flat",
+      "physics_engine": "mujoco",
+      "initial_native_angles": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_flat_pose.json",
+      "stance_pitch_weight": 0.5,
+      "hjepa_execution_mode": "option",
+      "hjepa_outcome_probe": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_flat/option_outcome/outcome_probe.pt"
+    },
+    {
+      "family": "box",
+      "seed": 10003,
+      "height": 0.04,
+      "core_depth": 0.05,
+      "method": "hjepa",
+      "geometry_source": "depth",
+      "depth_self_mask": true,
+      "hjepa_controller": "predictive",
+      "hjepa_checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy/l3_seed42/last.pt",
+      "hjepa_experiment": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy",
+      "physics_engine": "mujoco",
+      "initial_native_angles": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_flat_pose.json",
+      "stance_pitch_weight": 0.5,
+      "hjepa_execution_mode": "option",
+      "hjepa_outcome_probe": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/mujoco_hierarchy/option_outcome/outcome_probe.pt"
+    }
+  ],
+  "scope": "Previously reserved model-validation initial conditions; not final test evidence"
+}

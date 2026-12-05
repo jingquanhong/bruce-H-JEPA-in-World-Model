@@ -1,0 +1,32 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_grounded_worldmodels.py": "fc65b02f4b0768a9acb7b647b5e08fcfefdff8fb73b0dda43e6f9127e1647fd0",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/observed_geometry_grounding.py": "c0e475e35cd4d2ed53f1931c62663ce8734d6f84796c9cc24004e1adb705be02",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_hjepa.py": "92bc601c9080af16f1a30e68d9eaa408fb16543d4e859033a10036cfa3702fb2",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/hierarchy/l3_seed42/last.pt": "6c3204b620f268504a13e4a1a81642d09a1993565fb81aabcea8f116981f0f7d",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/hierarchy/l3_seed42/landing_auxiliary.pt": "4271a055c91017b37a1e368892344dbd32da64c210296c67936b6b485ce1040e",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/flat/l1_seed42/last.pt": "a4aca1af7892bc6457b11aa4c38cee2fb54176945096009138e4fb83b1b54447",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/flat/l1_seed42/landing_auxiliary.pt": "f53a6c1e2114d2701a2e36efaa496e29c1a8e6236440f878c7ed4509c06e5b42"
+  },
+  "epochs": 3,
+  "start_epoch": 91,
+  "end_epoch": 94,
+  "training_data": "Same156train58val partitions and event windows as landing_worldmodels_v1",
+  "auxiliary_loss": "Mean acrosslevels normalized observed-state SmoothL1 +foot center SmoothL1 with2cm scale",
+  "observed_state_weight": 1.0,
+  "observed_foot_weight": 1.0,
+  "observed_state_scale_floor": 0.01,
+  "decoder": "Frozen train-only91 observation decoders; no test refit",
+  "validation_gate": {
+    "min_relative_foot_RMSE_drop": 0.2,
+    "max_foot_RMSE_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "conditional_forecast_audit_only": true,
+  "recorded_future_commands_allowed_in_audit_only": true,
+  "no_new_physical_tests_unless_gate_passes": true,
+  "default_promoted": false,
+  "PPO": false,
+  "hardware": false,
+  "whole_project_complete": false
+}
