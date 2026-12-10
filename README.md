@@ -38,7 +38,9 @@ This repository contains the active simulation, control, world-model training, a
 └── run.sh              # Local CLI entry point
 ```
 
-> **Note on Large Datasets & Full Artifacts**: The full 73 GB offline trajectory dataset (`data/`) and 27 GB raw simulation rollouts (`results/`) exceed GitHub's repository and 100 MB per-file limits and are stored externally.
+> **Datasets & Full Artifacts**:
+> - **Offline Trajectory Dataset (`data/`, 73 GB, 7,812 files)**: Hosted on Hugging Face Datasets at [durandalzip/Bruce_H-JEPA_in_WorldModel_data](https://huggingface.co/datasets/durandalzip/Bruce_H-JEPA_in_WorldModel_data).
+> - **Full Raw Rollouts (`results/`, 27 GB)**: Stored externally due to GitHub's 100 MB per-file and repository size limits; key benchmark reports and representative videos are included in `results_summary/`.
 
 ---
 
