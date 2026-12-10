@@ -1,0 +1,195 @@
+{
+  "control_dt_s": 0.02,
+  "scene_dt_s": 0.005,
+  "scene_substeps": 10,
+  "torque_updates_per_action": 4,
+  "requested_rigid_dt_s": 0.0005,
+  "root_force_limits": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "joint_torque_limit_nm": 10.5,
+  "coupled_motor_torque_limit_nm": 10.46,
+  "motor_torque_constant_nm_per_A": 0.35,
+  "joint_armature_kg_m2": 0.00182,
+  "kp": [
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0
+  ],
+  "kd": [
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5
+  ],
+  "static_wbc_feedforward_nm": [
+    -0.0002865957503672689,
+    0.044204194098711014,
+    0.0009931024396792054,
+    1.8591431379318237,
+    -0.39930260181427,
+    0.00028267272864468396,
+    0.04416966810822487,
+    0.0006431938381865621,
+    1.8597006797790527,
+    -0.39913997054100037
+  ],
+  "action_scale_rad": [
+    0.15000000596046448,
+    0.6499999761581421,
+    0.3499999940395355,
+    0.800000011920929,
+    0.550000011920929,
+    0.15000000596046448,
+    0.6499999761581421,
+    0.3499999940395355,
+    0.800000011920929,
+    0.550000011920929
+  ],
+  "joint_lower": [
+    -1.5707963705062866,
+    -0.4000000059604645,
+    -0.7853981852531433,
+    -2.5,
+    -1.5,
+    -1.5707963705062866,
+    -0.4000000059604645,
+    -0.7853981852531433,
+    -2.5,
+    -1.5
+  ],
+  "joint_upper": [
+    1.5707963705062866,
+    2.5,
+    0.7853981852531433,
+    0.0,
+    1.5,
+    1.5707963705062866,
+    2.5,
+    0.7853981852531433,
+    0.0,
+    1.5
+  ],
+  "action_filter_previous": 0.5,
+  "action_filter_current": 0.5,
+  "motor_matrix_right": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.5,
+      -0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.5,
+      -0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "motor_matrix_left": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.5,
+      -0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.5,
+      -0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0
+    ]
+  ],
+  "root_pose_writes": "episode reset only",
+  "success_dwell_s": 1.0,
+  "success_upright_cos": 0.98,
+  "success_max_base_speed_m_s": 0.1,
+  "success_max_angular_speed_rad_s": 0.35,
+  "foot_geometry": "all collision meshes, conservative transformed AABB corners",
+  "contact_sensors": "two simulated vertical foot contact forces > 3N",
+  "pair_friction_rule": "Genesis max of contacting geoms; floor nominal .85",
+  "reward_components": [
+    "base_progress",
+    "trailing_foot_progress",
+    "velocity",
+    "upright",
+    "height",
+    "clearance",
+    "lateral",
+    "rotation",
+    "action_rate",
+    "effort",
+    "slip",
+    "collision",
+    "fall",
+    "timeout",
+    "success",
+    "time",
+    "waypoint"
+  ],
+  "reward_definition": "source/crossing_verified_env.py"
+}

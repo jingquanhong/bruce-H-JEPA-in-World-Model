@@ -1,0 +1,232 @@
+{
+  "updated_at": "2026-12-05T21:25:11.654106+08:00",
+  "simulation_inventory": {
+    "unique_source_executions": 994,
+    "successes": 494,
+    "failures": 500
+  },
+  "simulation_studies": {
+    "project_matched_demo_v1": {
+      "episodes": 18,
+      "successes": 9,
+      "failures": 9,
+      "data": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_project_matched_demo_v1.h5"
+    },
+    "routed_reference_validation_v1": {
+      "episodes": 9,
+      "successes": 6,
+      "failures": 3,
+      "data": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_routed_reference_validation_v1.h5"
+    },
+    "wide_profile_regression_v1": {
+      "episodes": 2,
+      "successes": 2,
+      "failures": 0,
+      "data": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_profile_regression_v1.h5"
+    },
+    "wide_detour_development_v1": {
+      "episodes": 6,
+      "successes": 0,
+      "failures": 6,
+      "data": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_detour_development_v1.h5"
+    },
+    "public_entry_smoke_v1": {
+      "episodes": 2,
+      "successes": 2,
+      "failures": 0,
+      "data": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_public_entry_smoke_v1.h5"
+    }
+  },
+  "real_sensor_dataset": {
+    "sim_train": {
+      "segments": 45,
+      "frames": 15910,
+      "sessions": 45
+    },
+    "sim_val": {
+      "segments": 15,
+      "frames": 4636,
+      "sessions": 15
+    },
+    "real_train": {
+      "segments": 6,
+      "frames": 1493,
+      "sessions": 6
+    },
+    "real_val": {
+      "segments": 6,
+      "frames": 3165,
+      "sessions": 6
+    }
+  },
+  "motor_jepa_training_arms": 12,
+  "matched_methods": {
+    "rule": {
+      "trials": 6,
+      "successes": 3
+    },
+    "flat": {
+      "trials": 6,
+      "successes": 3
+    },
+    "hjepa": {
+      "trials": 6,
+      "successes": 3
+    }
+  },
+  "routed_methods": {
+    "rule": {
+      "trials": 3,
+      "successes": 2
+    },
+    "flat": {
+      "trials": 3,
+      "successes": 2
+    },
+    "hjepa": {
+      "trials": 3,
+      "successes": 2
+    }
+  },
+  "qualified_success_examples": [
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_rule",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_rule/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_flat",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_flat/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_hjepa",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_hjepa/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_rule",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_rule/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_flat",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_flat/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_hjepa",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_hjepa/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_rule",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_rule/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_flat",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_flat/execution.mp4"
+    },
+    {
+      "suite": "project_matched_demo_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_hjepa",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_hjepa/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_rule",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_rule/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_flat",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_flat/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_hjepa",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/box_s50001_hjepa/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_rule",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_rule/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_flat",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_flat/execution.mp4"
+    },
+    {
+      "suite": "routed_reference_validation_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_hjepa",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_hjepa/execution.mp4"
+    },
+    {
+      "suite": "wide_profile_regression_v1",
+      "run": "output/bruce_hjepa_thesis_20261204/wide_profile_regression_v1/original_s48001",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "output/bruce_hjepa_thesis_20261204/wide_profile_regression_v1/original_s48001/execution.mp4"
+    },
+    {
+      "suite": "wide_profile_regression_v1",
+      "run": "output/bruce_hjepa_thesis_20261204/wide_profile_regression_v1/original_s48002",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "output/bruce_hjepa_thesis_20261204/wide_profile_regression_v1/original_s48002/execution.mp4"
+    },
+    {
+      "suite": "public_entry_smoke_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/entry_smoke_crossing_v1",
+      "strategy": "cross",
+      "qualified_bypass": false,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/entry_smoke_crossing_v1/execution.mp4"
+    },
+    {
+      "suite": "public_entry_smoke_v1",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/entry_smoke_bypass_v1",
+      "strategy": "bypass",
+      "qualified_bypass": true,
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/entry_smoke_bypass_v1/execution.mp4"
+    }
+  ],
+  "auxiliary_model_not_online_macro_planner": true,
+  "original_default_unchanged": true,
+  "proposed_landing_fix_rejected_for_wide_crossing": true,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false
+}

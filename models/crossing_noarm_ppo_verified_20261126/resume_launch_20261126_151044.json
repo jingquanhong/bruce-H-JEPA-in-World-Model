@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-26T15:10:44.988280+08:00",
+  "pid": 11539,
+  "launch_log": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/resume_launch_20261126_151044.log",
+  "command": [
+    "/home/user/miniconda3/envs/nudt/bin/python",
+    "-u",
+    "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/resume_safe.py",
+    "--envs",
+    "256",
+    "--iterations",
+    "200"
+  ],
+  "resume_checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/recovery_snapshot_20261126_025820/latest.pt",
+  "resume_checkpoint_iteration": 120,
+  "requested_new_iterations": 200,
+  "envs": 256,
+  "mode": "simulation_only",
+  "status": "running_verified",
+  "checked_at": "2026-11-26T15:12:24.495706+08:00",
+  "process_alive": true,
+  "output_dir": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/recovery_256_single_gpu_20261126_151045",
+  "checkpoint_new_iteration": 17,
+  "checkpoint_weights_finite": true,
+  "checkpoint_optimizer_present": true,
+  "progress_new_iteration": 17,
+  "new_environment_steps": 139264,
+  "strict_screen_successes": 0,
+  "trace_checks": {
+    "trace_file": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/recovery_256_single_gpu_20261126_151045/traces/rollout_000017.h5",
+    "qpos_shape": [
+      32,
+      256,
+      17
+    ],
+    "qpos_finite": true,
+    "next_qpos_finite": true,
+    "root_control_force_zero": true
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "nominal_gain01",
+    "seed": 13,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0.0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "nominal_gain0",
+    "seed": 13,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 0,
+      "first_capture_bias": 0.0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "combined_gain01",
+    "seed": 101,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0.0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "combined_gain0",
+    "seed": 101,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 0,
+      "first_capture_bias": 0.0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "combined_strong_capture",
+    "seed": 101,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 1,
+      "first_capture_bias": -0.011,
+      "capture_adapt_start": 0.65,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "contact_estimator_nominal",
+    "seed": 13,
+    "overrides": {
+      "body_height": 0.38,
+      "swing": 0.5,
+      "second_swing": 0.55,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0.0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0,
+      "contact_estimator": true
+    }
+  }
+]

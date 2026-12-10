@@ -1,0 +1,25 @@
+{
+  "topdown_and_unknown_horizon_checks": [
+    {
+      "mode": "hierarchy",
+      "short_prefix": false,
+      "coarse_to_fine_effect": true,
+      "expected": true
+    },
+    {
+      "mode": "hierarchy",
+      "short_prefix": true,
+      "coarse_to_fine_effect": false,
+      "expected": false
+    },
+    {
+      "mode": "no_topdown",
+      "short_prefix": false,
+      "coarse_to_fine_effect": false,
+      "expected": false
+    }
+  ],
+  "late_or_single_support_cost_falls_back_to_fixed": true,
+  "software_preflight_only": true,
+  "updates": 3
+}

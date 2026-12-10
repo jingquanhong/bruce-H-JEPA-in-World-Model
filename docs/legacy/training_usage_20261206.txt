@@ -1,0 +1,139 @@
+BRUCE H-JEPA：自行运行、采集、训练和验证
+2026-12-06；只做本地仿真，不连接真机，不训练 PPO。
+
+一、打开终端并进入正确目录
+
+cd '/home/user/桌面/H-JEPA/H-JEPA-main'
+
+入口自动使用 /home/user/miniconda3/envs/nudt/bin/python 及匹配的进程内 CUDA 库。
+RTX3060 已实际运行训练；无需修改电脑内核、全局驱动或重新安装依赖。
+所有输出要使用新的文件夹，命令重复执行时请换 _01/_02 等名称，旧结果不会覆盖。
+
+二、最简单：先亲自运行已经成功的示例
+
+./运行成功示例.sh output/my_demo_01
+
+它等价于：
+./运行毕业设计.sh simulate-steps --models output/bruce_hjepa_completion_20261206/robust_event_worldmodels_v1 --method hierarchy --objective robust-event --family low_arch --width 0.5 --height 0.04 --seed 72001 --out output/my_demo_01
+
+这是已知成功条件的重现，不是新增独立测试；执行的是自主侧向绕行，不是从横梁上跨过。
+low_arch 为低拱组合形，左右宽50cm、前后厚5cm、高4cm。三秒末端保持也必须完成。
+当前建议显式保留 --objective robust-event 与对应 robust_event_worldmodels_v1 权重。
+入口还保留旧 endpoint/budgeted/capture-margin 方案供复查；不要混用旧模型和新动作协议。
+
+运行完成后打开：
+xdg-open output/my_demo_01/execution/execution.mp4
+
+原始证据位于：
+  output/my_demo_01/execution/result.json
+  output/my_demo_01/execution/trace.npz
+  output/my_demo_01/execution/step_decisions.jsonl
+  output/my_demo_01/execution/event_capture_replanning.jsonl
+  output/my_demo_01/execution/route_replanning.jsonl
+success=true 才是通过统一物理条件。生成视频、迈出一只脚、走到一半均不算成功。
+绕行还需整个脚底以1ms步长检查水平净空，不能把抬脚跨过算绕行。
+
+三、最快重新训练：直接使用保存的数据
+
+./训练当前版本.sh output/my_models_01 600
+
+参数1是新输出文件夹，参数2是每组更新次数。默认600次即可先复现当前结果。
+这条命令自动使用保存的六批共48个物理执行目录，分32个训练、16个验证；包含成功和失败。
+注意：48是执行目录数量，随机窗口数量不是独立机器人实验数量。
+三个旧步长批次、捕获偏置批次、中途事件批次和居中事件批次按24维已知任务动作对齐。
+原始历史控制器的数据不会未经协议对齐自动混入此模型。
+
+实际执行的是：
+./运行毕业设计.sh train-steps --candidate-family robust-event --collection output/bruce_hjepa_completion_20261206/step_collection_v1 output/bruce_hjepa_completion_20261206/step_expert_collection_v1 output/bruce_hjepa_completion_20261206/step_cross_collection_v1 output/bruce_hjepa_completion_20261206/capture_margin_collection_v1 output/bruce_hjepa_completion_20261206/event_capture_collection_v1 output/bruce_hjepa_completion_20261206/robust_event_collection_v1 --updates 600 --seeds 42 43 44 --out output/my_models_01
+
+它训练12组：分层/平坦 × 已存真机辅助/纯仿真辅助 × 3个读出层初始化种子。
+原视觉编码器固定，训练未来潜变量/可观测状态预测头和共享传感编码器；不是从零重训整个视觉模型。
+两种架构的新训练模块容量和预算匹配；冻结父模型结构不同，不能声称整网总参数完全相等。
+学习目标来自已记录的未来观测，不使用成功/失败标签做预测损失，没有 PPO。
+原视觉父模型种子都是42，三个读出层种子不能说成三个完全独立的视觉模型训练。
+
+每组示例产物：
+  output/my_models_01/mixed_hierarchy_s42/last.pt
+  output/my_models_01/mixed_hierarchy_s42/metrics.jsonl
+  output/my_models_01/mixed_hierarchy_s42/result.json
+最终 output/my_models_01/summary.json 应有 all_arms_complete=true、frozen_input_integrity=true。
+当前运行器会集成42、43、44三个读出层；不要只训练 --seeds 42 后尝试直接加载该目录。
+训练次数并不能弥补缺少独立场景；先用600，不必为展示盲目增到几万次。
+
+之前已保存的真实机器人数据自动从此处读取：
+  output/bruce_hjepa_thesis_20261204/offline_motor_sensor_v1/motor_sensor.h5
+使用604个旧实机训练窗口辅助共享关节/陀螺仪/接触编码器；验证会话与训练会话分开。
+没有新采集真机数据，没有虚构实机图像、世界位置、越障标签，也不自动连接Khadas。
+纯仿真对照不读取实机辅助训练窗口；有同预算对照可检查辅助数据的效果。
+
+四、用自己重新训练的模型运行
+
+./运行毕业设计.sh simulate-steps --models output/my_models_01 --method hierarchy --objective robust-event --family low_arch --width 0.5 --height 0.04 --seed 72001 --out output/my_retrained_demo_01
+
+要测试新噪声，另换种子和输出目录：
+./运行毕业设计.sh simulate-steps --models output/my_models_01 --method hierarchy --objective robust-event --family chamfered --width 0.5 --height 0.04 --seed 81001 --out output/my_new_condition_01
+
+--method rule / flat / hierarchy 分别为共享同一执行器的强规则、平坦 JEPA、分层 JEPA。
+新条件可能失败，已知成功视频不等于通用高成功率保证。
+可用形状包括 box、round、triangular、double、skew、trapezoid、stair_pair、round_triangle、roof_offset、triple、chamfered、split_bar、staggered_bar、pyramid_beam，另有 low_arch 和 opposed_wedges。
+low_arch/opposed_wedges 目前固定4cm高，其余可用 --height。全新形状应先检查几何是否可通行。
+
+五、自己再采集，再训练
+
+./运行毕业设计.sh collect-steps --candidate-family robust-event --count 12 --workers 3 --seed-start 80001 --out output/my_collection_01
+
+采集只用训练形状box（20cm/50cm宽、高4cm），初始6.5cm居中捕获参考，中途在可行范围探索。
+成功和失败都保存；每第3个种子进入验证，其余训练；不按成败筛选划分。
+--count 至少3，推荐12或更多，才能同时拥有训练和验证组。
+16GB内存建议 --workers 3，桌面卡顿改2。不要同时打开几批物理仿真。
+采集结束并出现 summary.json 后，将新目录追加到训练列表。例如：
+
+./运行毕业设计.sh train-steps --candidate-family robust-event --collection output/bruce_hjepa_completion_20261206/step_collection_v1 output/bruce_hjepa_completion_20261206/step_expert_collection_v1 output/bruce_hjepa_completion_20261206/step_cross_collection_v1 output/bruce_hjepa_completion_20261206/capture_margin_collection_v1 output/bruce_hjepa_completion_20261206/event_capture_collection_v1 output/bruce_hjepa_completion_20261206/robust_event_collection_v1 output/my_collection_01 --updates 600 --seeds 42 43 44 --out output/my_models_02
+
+不要把 frozen/test 目录追加进训练。不要删失败数据来提高表面成功率。
+
+六、冻结三方法评估和标准数据导出
+
+./运行毕业设计.sh evaluate-steps --models output/my_models_01 --objective robust-event --count 8 --workers 3 --seed-start 82001 --out output/my_evaluation_01
+
+8个条件，每个分别执行rule、flat、hierarchy，共24次物理仿真。
+测试种子必须与训练/验证不同。默认4个形状各2个噪声种子：low_arch、opposed_wedges、chamfered、round。
+这些形状未进入本轮拟合，但此前在研究中探索过，不能称为整个研究全过程从未见过的形状。
+评估开始后勿修改worker、控制器、模型或场景，来源哈希会验证这些输入没有变化。
+
+./运行毕业设计.sh report-steps --models output/my_models_01 --study output/my_evaluation_01 --collection output/bruce_hjepa_completion_20261206/step_collection_v1 output/bruce_hjepa_completion_20261206/step_expert_collection_v1 output/bruce_hjepa_completion_20261206/step_cross_collection_v1 output/bruce_hjepa_completion_20261206/capture_margin_collection_v1 output/bruce_hjepa_completion_20261206/event_capture_collection_v1 output/bruce_hjepa_completion_20261206/robust_event_collection_v1 --export --out output/my_report_01
+
+若训练加入 my_collection_01，也要把它追加进报告的 --collection 列表。
+输出研究结果、配对精确统计、成功率图、train/val/test HDF5及哈希清单。
+有合格的分层模型成功时，还会生成实际仿真3倍速预览，不额外合成演示动作。
+所有方法共享同一原始电机限制、接触/倾角保护、物理成功条件和解析可行性筛选。
+解析筛选改善执行不能全部归因于JEPA；是否优于强规则必须看完整配对结果，不能预设结论。
+
+还可单独验证两类决策的预测误差：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_event_capture_validation.py --models output/my_models_01 --out output/my_prediction_check_01
+
+初始周期使用3.2秒预测；中途剩余摆脚使用0.96秒预测，已完成阶段时长编码为零。
+未来在下一未知动作/失败/记录结束处截断，不把缺失未来填成站稳；损失和预测误差按有效掩码计算。
+0.96秒误差通过2cm/90%接触门槛不等于整个长程任务可靠；中途验证只有少量独立种子，须保留这个限制。
+
+七、进度和停止
+
+训练时在第二个终端：
+tail -f output/my_models_01/mixed_hierarchy_s42/metrics.jsonl
+
+仿真逐条完成会生成 *_status.json，整批结束后生成 summary.json。
+模型训练几秒的优化循环之外，还包括图像编码和数据准备；总耗时以自己的日志为准。
+物理仿真以1ms积分并生成视频，通常比单纯预测训练更耗时，批量评估请预留时间。
+主终端 Ctrl+C 停止，原始证据保留。当前批处理不支持从旧输出目录续跑，请换新目录。
+软件异常、中断和未完成任务不能当成正常物理失败统计。
+需要排错看输出 *.log 与原始 result.json；不要关闭保护来追求成功率。
+
+八、这次交付的边界
+
+本轮结果总览：output/bruce_hjepa_completion_20261206/交付总览_20261206.txt
+最终模型：output/bruce_hjepa_completion_20261206/robust_event_worldmodels_v1
+最终冻结原始实验：output/bruce_hjepa_completion_20261206/robust_event_frozen_v1
+最终研究报告/数据：output/bruce_hjepa_completion_20261206/robust_event_report_v1
+全部新增数据库存：output/bruce_hjepa_completion_20261206/final_archive_v1/manifest.json
+旧版本与负结果继续保存，不能把多个开发修订混成一次预注册对照。
+本地仿真交付不代表真机部署通过，也不代表已证明H-JEPA在所有未见形状上优于规则。

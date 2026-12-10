@@ -1,0 +1,80 @@
+【最新范围调整：聚焦H-JEPA比较，连续控制器额外调试已停止】
+用户指出当前目标是比较H-JEPA是否更可靠，不应继续纠缠脚距等低层细节。v11父子进程均已结束，不自动接续v8-v11，不再追加低层控制搜索；全部旧数据、失败和中断记录保留。范围停止记录：output/bruce_hjepa_finish_20261206/continuous_width_v11/范围调整_停止记录.json。
+核心比较已完成64组配对条件×3方法=192回合：H63/64、规则59/64、flat58/64；跨越三者均32/32，绕行分别31/32、27/32、26/32。可报告本组测试成功率提高，配对检验尚未达到0.05，不写普遍或显著优越。
+后续聚焦已有实验的结论、曲线、成功失败数据与复现说明，不把连续两障碍工程完善当成比较实验交付前提。不训练PPO，不连接真机。自主宏选路独立小样本H8/8、规则8/8、flat7/8，与原192回合分开报告。
+以下为历史记录，以本条为准。
+
+连续跨越与侧绕自动批次v8
+
+任务：同一物理回合先跨4cm高、5cm前后厚的障碍，再侧绕6cm高障碍。
+原有H-JEPA/规则/平坦模型64组比较保持不变，不把新开发回合混入旧统计。
+不训练PPO，不连接或控制真机，不加外部支撑，不在两障碍之间重置物理状态。
+
+本次新增任务上限396回合，最多3个仿真并行，执行和汇总不需要聊天保持思考：
+1. 48个有界控制参数组合×3开发种子，共144次。
+   只在第一段跨越完成后应用：站姿高度、转移/摆腿时长、COM反馈方式、落脚前后对齐。
+2. 前4个候选×6个新验证种子×规则/H-JEPA微观控制，共48次。
+3. 若未达到资格，再自动执行24个预声明时序组合×3种子，共72次；
+   再选4个候选×6个新种子，以H-JEPA微观控制验证，共24次。
+4. 达到6次H微观验证中至少4次完整成功后，冻结一个候选。
+   32个全新测试种子×规则/平坦JEPA/H-JEPA宏微组合，共96次。
+   障碍使用此前探索过的组成形状的新组合，30cm/50cm宽各半，不声称全新形状族。
+5. 最后追加12次摩擦、质量、IMU/编码器及电机噪声扰动测试。
+
+若第2步合格，总计300次；需要第3步且合格时最多396次。
+若仍未合格，停止在开发结果，保存失败，不把未跑的最终验证写成通过。
+程序无法自行设计任意新控制算法；本批自动搜索仅覆盖上述预声明范围。
+相同程序错误累计3次、单回合超过30分钟、输入源码/权重变动、磁盘剩余不足10GiB时会记录并停下，不删除已有数据。
+
+工作目录：
+/home/user/桌面/H-JEPA/H-JEPA-main
+
+当前后台输出：
+output/bruce_hjepa_finish_20261206/continuous_autorun_v8
+主要状态：后台状态.json
+计划：plan.json
+每阶段进度：screen/progress.json、refine/progress.json等
+每阶段结果：对应目录的summary.json和每回合result.json
+全部数据索引：report/数据集索引.jsonl
+汇总报告：report/report.json
+独立最终对比：report/冻结比较.json（只有达到资格并实际执行后才有）
+视频：每回合目录的execution.mp4；trace.npz、step_observations.npz为原始控制和观测数据。
+最终测试/扰动测试另导出完整HDF5；大量开发回合保留原始NPZ与视频，避免重复占用磁盘。
+
+通常无需操作，也无需重复启动。要查看状态：
+cd '/home/user/桌面/H-JEPA/H-JEPA-main'
+cat output/bruce_hjepa_finish_20261206/continuous_autorun_v8/后台状态.json
+
+断电重启后，先确认没有同一批次仍在运行，再接续：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_continuous_autorun_v8.py --resume
+
+该命令在终端前台运行；当前由Codex启动的批次使用独立后台进程。
+--resume会核对冻结输入，跳过已结束的回合；未完成输出会保留为_interrupted目录，再重新执行该回合。
+若源码已经修改或同类错误触发停止，需要定位错误并建立新版本；不要手工改旧摘要冒充可接续。
+
+自行启动一个完全独立的新批次：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_continuous_autorun_v8.py --out output/my_continuous_campaign_001
+
+不要与当前批次同时启动，避免超过3个物理仿真并行。
+单独重现某回合：对应阶段目录里的<回合名>_executed_command.json保存了精确命令数组。
+把--out后的目录换成新的空目录，再运行。原视频、数据、成功与失败记录保持原样。
+
+新任务参数可能超出冻结模型原训练覆盖范围，实际性能只依据本批实测；不能沿用原63/64成功率。
+有录屏、批次正常结束、开发筛选成功，均不等于全部毕业项目完成或真机可部署。
+
+最新接续v9：
+v8保留221次结果（0完整成功），其中5次近侧脚位异常触发停机。v9修复目标投影与耗能时序，输出改为output/bruce_hjepa_finish_20261206/continuous_energy_v9。
+已后台运行，最多168新增，合计389次；详见该目录plan.json、v8_failure_diagnosis.json、后台状态.json。
+断电后相同代码接续新批次：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_continuous_energy_v9_pipeline.py --resume
+如果最终采用宏规划比较，实际低层微观执行可能统一为规则；以qualification.json中execution_mode和每回合execution_micro_method为准，不能冒充H微执行成功。
+
+最新v10：v9已60次结束，其中1次规则完整成功，H微观未成功，新种子复核未合格。成功录屏：output/bruce_hjepa_finish_20261206/continuous_energy_v9/development/s04_fast_rule_s95702/execution.mp4。
+已开启匹配连续观测的自监督读出训练：168个合格源回合，1116个动作决策，分离原种子train/val、成功失败均保留，旧real电机辅助仍参与。新known profile10/11区分连续侧移，原模型不改。
+状态：output/bruce_hjepa_finish_20261206/continuous_relearn_v10/后台状态.json。训练后自动18新回合，合格才96冻结回合，新增最多114，合计395。
+接续命令：python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_continuous_relearn_v10_pipeline.py --resume。若训练进程中断留下不完整weights目录，会保留并报错，需要检查；不要覆盖旧文件。
+
+最新v11：v10的12组自监督读出训练已完成，但18新仿真全失败，已结束。新v11改为实测脚距、每脚最多5mm逐步缩距，避免旧动作名义4cm实际单脚走6.7cm。
+状态目录：output/bruce_hjepa_finish_20261206/continuous_width_v11；最多84新增，旧299+新84总383，三进程后台自动36开发/24验证/条件性24冻结。冻结模型不改，不PPO不真机。
+断电后同源码接续命令：python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_continuous_width_v11_pipeline.py --resume
+仍未完成整个项目；当前唯一完整连续成功来自v9规则控制，已保留视频，不可标为H成功。

@@ -1,0 +1,139 @@
+{
+  "changed_at": "2026-11-26T16:31:47.086533+08:00",
+  "task": "model_based_crossing_dataset_and_cpu_candidate",
+  "obstacle_m": {
+    "width_y": 0.5,
+    "thickness_x": 0.02,
+    "height_z": 0.01
+  },
+  "obstacle_center_m": 0.1,
+  "hardware_user_confirmed": "original Koala BEAR, linkage, battery",
+  "pid": null,
+  "requested_new_iterations": 400,
+  "envs": 256,
+  "live_viewer": true,
+  "resume_checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_guided_v8_h1cm_t2cm_64_single_gpu_20261126_162941/latest.pt",
+  "resume_semantics": "warm start model weights; new optimizer; fresh physical episodes",
+  "motor_realism": true,
+  "motor_model_status": "nominal specifications; approximate torque-speed envelope and exposure proxy, not identified hardware dynamics",
+  "reference_scope": "retimed joint IK hint; actual support, contact and balance checked in physics; hint does not certify sole flatness or dynamic feasibility",
+  "strict_successes": 7,
+  "success_rule": "both complete feet beyond obstacle, no hit, no bypass, upright settled 1 s",
+  "hardware_qualified": false,
+  "hardware_control": false,
+  "deployment_candidate": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/deployment_candidate_v8_20261126_1631",
+  "launch_log": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/guided_motor_training_20261126_163147.log",
+  "command": [
+    "/home/user/miniconda3/envs/nudt/bin/python",
+    "-u",
+    "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/resume_safe.py",
+    "--envs",
+    "256",
+    "--iterations",
+    "400",
+    "--height",
+    ".01",
+    "--thickness",
+    ".02",
+    "--center",
+    ".10",
+    "--max-steps",
+    "1000",
+    "--motor-realism",
+    "--guided-reference",
+    "--resume",
+    "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_guided_v8_h1cm_t2cm_64_single_gpu_20261126_162941/latest.pt",
+    "--live-viewer",
+    "--residual-scale",
+    ".35"
+  ],
+  "status": "success_dataset_delivered_model_demo_paused",
+  "checked_at": "2026-11-26T17:38:19.743310+08:00",
+  "output_dir": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_guided_v8_h1cm_t2cm_256_single_gpu_20261126_163147",
+  "new_iteration": 400,
+  "new_environment_steps": 3276800,
+  "live_first_frame_verified": true,
+  "baseline_integrity_verified_transitions": 65536,
+  "baseline_integrity_verified_terminal_transitions": 1154,
+  "failure_analysis": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/failure_analysis_v8_20261126.json",
+  "further_long_training_enabled": false,
+  "training_status": "completed_400_rounds_zero_success",
+  "training_pid": null,
+  "control_pid": 31905,
+  "control_output": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_model_crossing_20261126_173716",
+  "control_launcher": "/home/user/桌面/越障调试控制台.desktop",
+  "control_self_test": {
+    "paused_start": true,
+    "single_step_exact": true,
+    "pause_holds_state": true,
+    "automatic_stop": true,
+    "steps": 216,
+    "final_phase": 0,
+    "message": "自动停止：阶段 0 超时未推进，请查看未通过的支撑条件。",
+    "strict_success": false
+  },
+  "known_remaining_problem": "COM transfer controller not validated; reward still favors standing; no new bulk training until stage feasibility demonstrated",
+  "implemented_fixes": [
+    "sole normal in actual CAD frame",
+    "support gate diagnostics recorded per step",
+    "default 20-round stagnation stop for guided PPO",
+    "training live pause/single-step/save-stop",
+    "interactive bounded single-environment trials"
+  ],
+  "controller": "LIP_preview_and_point_contact_WBC",
+  "training_used_for_new_success": false,
+  "dataset_episodes": 5,
+  "dataset_transitions": 696,
+  "model_based_report": {
+    "simulation_success": true,
+    "dataset_episodes": 5,
+    "transitions": 696,
+    "training_used": false,
+    "successful_obstacles_m": [
+      {
+        "width": 0.5,
+        "thickness": 0.01,
+        "height": 0.01
+      },
+      {
+        "width": 0.5,
+        "thickness": 0.02,
+        "height": 0.01
+      }
+    ],
+    "success_screen": "Both entire feet clear, no obstacle contacts, no bypass, free root, stable 1 s",
+    "failed_heights_m": [
+      0.02,
+      0.03,
+      0.05
+    ],
+    "hardware_qualified": false,
+    "hardware_connection": "SSH timed out; no motor commands sent",
+    "cpu_offline_check": {
+      "passed": true,
+      "recorded_200Hz_updates": 572,
+      "maximum_torque_replay_error_Nm": 2.3742345955923838e-07,
+      "controller_cpu_p95_ms": 1.1201555499610545,
+      "controller_cpu_max_ms": 1.4759329988009995,
+      "timing_scope": "this machine only; not Khadas timing",
+      "hardware_io": false,
+      "hardware_qualified": false
+    },
+    "cpu_guard_check": {
+      "passed": true,
+      "steps": 572,
+      "peak_requested_current_A": 18.426823509798417,
+      "max_dose_proxy_Nm2s": 19.258132344398717,
+      "hardware_io": false
+    },
+    "delivery": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/delivery_model_based_20261126",
+    "desktop_demo": "/home/user/桌面/已成功越障演示.desktop",
+    "candidate_scope": "CPU integration and offline replay; no hardware driver or physical crossing validation",
+    "reproducible_success_run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/model_based_capture_20261126_15",
+    "reference_sources": [
+      "https://www.seas.ucla.edu/~junjie/publication/Implementation%20of%20a%20Robust%20Dynamic%20Walking%20Controller%20on%20a%20Miniature%20Bipedal%20Robot%20with%20Proprioceptive%20Actuation.pdf",
+      "https://github.com/Westwood-Robotics/BRUCE-OP"
+    ]
+  },
+  "control_mode": "validated_model_based_simulation"
+}

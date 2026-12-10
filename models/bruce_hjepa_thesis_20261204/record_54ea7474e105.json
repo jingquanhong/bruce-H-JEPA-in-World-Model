@@ -1,0 +1,58 @@
+{
+  "status": "not_implemented_not_trained",
+  "reason": "New continuous analytic gait has a different action/controller profile from the frozen15D one-shot skill model; direct reuse would be an unqualified distribution shift.",
+  "scope": {
+    "PPO": false,
+    "hardware": false,
+    "archived_real_auxiliary_required": true
+  },
+  "current_achievements": [
+    "full wide-beam analytic bypass trajectories, original guards and horizontal whole-sole audit",
+    "measured-state replanning at each stabilized foot-pair cycle",
+    "real/sim shared25D state encoder feeds main macro forecasts",
+    "corrected matched H/flat/strong-rule comparison with negative superiority finding"
+  ],
+  "causal_step_action": {
+    "required": [
+      "planned right/left ankle targets in measured local launch frame",
+      "COM height target",
+      "transfer,first_swing,middle,second_swing durations",
+      "foot clearance",
+      "forward/lateral capture margins",
+      "known controller configuration flags"
+    ],
+    "forbidden": [
+      "future closed-loop motor requests",
+      "future measured poses",
+      "success/failure label as a planning input",
+      "hidden mass/friction",
+      "simulator contact forces"
+    ]
+  },
+  "dataset_requirements": {
+    "new_fitting_seeds_must_not_reuse_frozen_evaluations": true,
+    "group_by": "original noise seed and physical condition, all candidate branches together",
+    "retain_success_failure_and_censored_windows": true,
+    "no_terminal_padding": true,
+    "calibration_support_and_model_version_recorded": true,
+    "archived_real_has_no_macro_or_visual_label": true
+  },
+  "online_replanning": {
+    "trigger": "stabilized observed support after each executed cycle",
+    "candidates": "reachable next footholds/routes with explicit action fields",
+    "worldmodel": "matched fine/coarse action-conditioned latent predictions",
+    "constraints": "existing actuator,contact,tilt,full-sole route constraints remain authoritative",
+    "uncertainty": "model ensemble score is not a calibrated safety probability"
+  },
+  "comparison": {
+    "baselines": [
+      "strong geometry planner with same map and kinematic limits",
+      "flat world model with same data,updates,capacity and readout seeds",
+      "hierarchical world model"
+    ],
+    "predeclare_new_shape_or_combo_and_noise_before_execution": true,
+    "superiority_required_to_be_observed_not_assumed": true,
+    "keep_negative_results": true
+  },
+  "whole_project_complete": false
+}

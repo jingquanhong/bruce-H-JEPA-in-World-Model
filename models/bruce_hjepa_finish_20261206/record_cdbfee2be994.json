@@ -1,0 +1,9 @@
+{
+  "stage": "failed",
+  "whole_project_complete": false,
+  "PPO": false,
+  "hardware": false,
+  "user_operation_required": false,
+  "error": "Source/software failure",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_sequence_pipeline.py\", line 133, in <module>\n    try:report() if '--report' in sys.argv else main()\n  File \"/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_sequence_pipeline.py\", line 59, in main\n    development=batch.cohort(P/'sequence_development_v1',cases,'development',dict(\n  File \"/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_posture_transition_pipeline.py\", line 52, in cohort\n    if changed or summary['software_errors']:raise RuntimeError('Source/software failure')\nRuntimeError: Source/software failure\n"
+}

@@ -1,0 +1,98 @@
+最新可运行成果（2026-12-05T23:13:41.877049+08:00）
+工作目录：/home/user/桌面/H-JEPA/H-JEPA-main
+
+以下仅本地仿真，不连接真机，不训练PPO。每次自动建立新输出目录。
+
+1. 从终端进入项目：
+cd '/home/user/桌面/H-JEPA/H-JEPA-main'
+./运行毕业设计.sh status
+./运行毕业设计.sh verify
+
+2. 复现本次冻结验证成功的宽横梁完整侧向绕行（约52秒仿真时间）：
+./运行毕业设计.sh experimental-wide-bypass --variant receding-prepared --seed 58001
+这是解析逐周期重规划；已知成功条件的复现，不是新的独立鲁棒性证据。
+尚未建立跨所有条件高成功率；55003旧参数失败记录保留。
+
+3. 运行已经验证加载正确模型的新共享真机辅助模型：
+./运行毕业设计.sh simulate --scenario bypass --family low_arch --controller flat --model shared-real --seed 54001
+该已知条件实际选择bypass并成功。会输出execution.mp4、result.json、trace.npz、causal_rgb.h5和决策记录。
+把flat改成hjepa可比较分层模型；改成rule使用强几何基线。
+同一几何下模型可以选择cross或bypass；以result中的实际策略与绕行审计为准。
+--scenario指定场景布局，不强制模型成功或强制策略；所有长度参数单位米。
+新分层模型仍未过原2cm预测门槛，只作研究评价，不是可靠性资格声明。
+
+4. 查看完整对照报告与数据总清单：
+./运行毕业设计.sh report
+/home/user/miniconda3/envs/nudt/bin/python scripts/bruce_followup_delivery.py
+/home/user/miniconda3/envs/nudt/bin/python scripts/bruce_research_inventory.py
+报告：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/宽横梁侧向绕行与连续重规划_20261205.txt
+共享模型报告：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/共享真机辅助模型与修正对照_20261205.txt
+数据：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset
+视频索引：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/evaluation_video_index.json
+
+5. 如需自行重新训练本轮共享模型，使用全新输出目录：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_shared_macro_jepa.py --out output/my_shared_macro_training
+默认mixed/sim_only×H/flat×3个预测头种子，每组1960更新；mixed自动使用已保存真机数据。
+这会重新训练预测头和共享状态编码器，不是PPO；不修改系统内核、全局驱动或原视觉父模型。
+训练后单独验证（同样使用新目录）：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_shared_macro_validation.py --models output/my_shared_macro_training --out output/my_shared_macro_validation
+
+新结果均保留失败；旧flat目录匹配错误的分支作为错误证据保留，正确对照见shared_ensemble_architecture_corrected_v2。
+新冻结噪声复核 2/3；55003是已知失败的事后重访，必须与新种子分开。
+校准窗口扩展没有改善已知失败，不推广；最新成功控制使用4cm短前进量。
+4cm前进量的全新噪声冻结验证2/3；一条通过统一CLI执行。仅限这一障碍与所声明噪声/动力学条件，样本少，不能称总体高成功率。
+准备站立2.7s的最终候选新噪声冻结验证3/3；校准样本和实际启用状态逐条检查，仍仅是小样本有限条件验证。
+整体研究尚未完成，当前不声称H-JEPA超过强规则或学得可靠持续高层MPC。
+
+以下为此前版本的使用说明（新共享模型以本节命令为准）：
+
+BRUCE毕业设计运行说明（当前机器）
+实际目录：/home/user/桌面/H-JEPA/H-JEPA-main
+以下命令只读旧数据或运行仿真，不连接真机、不训练PPO。
+
+0. 打开终端，进入实际项目目录：
+cd '/home/user/桌面/H-JEPA/H-JEPA-main'
+./运行毕业设计.sh verify
+./运行毕业设计.sh status
+
+1. 运行50cm宽×前后厚5cm×高4cm横梁的跨越场景：
+./运行毕业设计.sh simulate --scenario crossing --family box --controller hjepa --profile original --seed 48001
+这是使用已训练H-JEPA进行策略选择的仿真；能否成功按每次物理结果判断。该宽场景仅cross可行，不能用它证明H-JEPA选择优于规则。
+
+2. 运行一个有成功记录的窄障碍绕行配置：
+./运行毕业设计.sh simulate --scenario bypass --family chamfered --controller rule --profile balanced --seed 48002
+该场景宽10cm、侧偏13.5cm，厚5cm、高4cm；不是50cm宽梁绕行。这里rule是较强深度几何规则。
+把 --controller rule 改成 --controller hjepa 或 --controller flat 可比较学习方法。
+
+3. 新的按实际策略配置落地参考的版本：
+./运行毕业设计.sh simulate --scenario crossing --controller hjepa --profile routed --seed 50001
+./运行毕业设计.sh simulate --scenario bypass --family round_triangle --controller hjepa --profile routed --seed 50001
+这个版本仍是有限验证，不能保证任何seed或新地形都成功。
+
+4. 同一候选/同一WBC下跑rule、flat、H-JEPA对照，自动保存全部成功失败：
+./运行毕业设计.sh compare --profile routed --seeds 51001 51002
+每个种子3场景×3方法，共18次；需要几分钟，完成后查看新目录summary.json、protocol.json和各子目录execution.mp4。需要更小批可只填一个seed。
+
+5. 重新训练已加入旧真机数据的辅助电机/传感器JEPA与同预算纯sim对照：
+./运行毕业设计.sh train-motor --seeds 42 43 44 --updates 1200
+共12组权重，自动调用任务专用CUDA库；终端显示更新次数，结束后新目录有summary.json、每组last.pt和result.json。它不是PPO，也尚未接入主视觉规划器。
+
+6. 重新从本地原始记录导出真机/仿真电机数据：
+./运行毕业设计.sh prepare-real
+不会连接机器人。新目录含motor_sensor.h5、dataset_card.json。现有数据及所有旧评价集均保留。
+
+7. 查看/重建本次报告：
+./运行毕业设计.sh report
+报告：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/毕业设计当前成果与限制_20261205.txt
+机器可读核验：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_delivery_verification.json
+图：/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mixed_motor_jepa_v1/comparison.png
+原视频与成功/失败列表：上述verification中的qualified_success_examples及各suite的summary.json。
+
+参数控制：simulate支持--height、--depth、--width、--offset-y、--seed、--family、--profile；全部长度单位米。
+例如高3cm、厚4cm、宽50cm：--height .03 --depth .04 --width .5。
+./运行毕业设计.sh simulate --help
+./运行毕业设计.sh simulate --scenario crossing --dry-run
+--dry-run只打印计划；去掉它才真正仿真。可用--out指定新的项目内输出目录，已存在目录一律拒绝覆盖。默认只生成MP4与数据，不弹实时GUI；双击终端给出的视频文件即可播放。
+
+尚未成功的50cm宽梁侧向多步绕行仅供研究：./运行毕业设计.sh experimental-wide-bypass
+不要把该命令当成功演示。

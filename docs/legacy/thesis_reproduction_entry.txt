@@ -1,0 +1,141 @@
+BRUCE H-JEPA：当前成果、剩余任务与自行复现入口
+
+工作目录：/home/user/桌面/H-JEPA/H-JEPA-main
+范围：离线数据、JEPA预测、物理仿真和对比实验。不训练PPO，不连接真机。
+本文件是运行入口；最新批次是否成功以各报告的实际结果为准。
+
+一、已经保留的主要成果
+
+固定方案三方法比较：64组配对噪声条件×3方法，共192回合。
+H-JEPA63/64，强规则59/64，平坦模型58/64。
+H-JEPA跨越32/32、绕行31/32。所有失败保留。
+可写“在本次测试中成功率最高”；原配对统计检验未达到0.05显著性，不改写成统计显著或真机保证。
+这64组是既定形状/噪声组合，不是64种从未见过的障碍形状。
+
+该方案：路线用三方法共用的观测高度规则；JEPA重复选择侧移与落脚捕获参数。
+训练使用冻结的原JEPA编码器，拟合真实未来潜变量/可观测状态；含已有实机运动传感辅助和同预算纯仿真对照。
+已有实机辅助不是自主真机越障专家标签，不需要现在重新采集真机数据。
+
+统计、数据、视频：
+output/bruce_hjepa_finish_20261206/reliability64_report_v1/report.json
+output/bruce_hjepa_finish_20261206/reliability64_visuals_v1/可视化与数据入口.txt
+output/bruce_hjepa_finish_20261206/reliability64_visuals_v1/全部192次实验索引.csv
+output/bruce_hjepa_finish_20261206/remaining_completion_v1/保留数据清单.json
+
+三方法清晰曲线（同一个配对示例，不是192回合平均）：
+output/bruce_hjepa_finish_20261206/reliability64_curve_views_v2/paired_curves_overlay.png
+output/bruce_hjepa_finish_20261206/reliability64_curve_views_v2/paired_curves_separated.png
+同目录包含SVG/PDF，适合放大和论文排版。
+
+二、当前交付范围与探索性工作
+
+主线是固定执行器与测试条件下比较H-JEPA、平坦模型和强规则的可靠性。
+原192回合比较、成功失败数据、统计与图表已保留；后续聚焦结论整理与复现说明。
+成功率差异主要来自绕行，跨越子集三者均32/32。不能把这组测试说成所有新障碍上的普遍优势。
+自主宏选路作为单独的功能实验报告：H8/8、规则8/8、平坦模型7/8，详见第六节。
+
+连续两障碍是额外的工程探索，现已停止，不再作为上述比较交付的前提。
+v9仅有1次规则完整成功；v10新18次均未完整成功；v11按用户范围调整停止。
+所有成功、失败与中断数据保留，不混入原192回合统计。未经新的明确要求，不自动接续v8-v11或新增脚距/步态调参。
+
+三、自己运行一个已验证方案的仿真
+
+额外连续调试批次已停止；以下命令供自行复现，当前不自动重新启动。
+每次--out必须是尚不存在的新目录；第二次运行将001改成002。
+先进入工作目录：
+
+cd '/home/user/桌面/H-JEPA/H-JEPA-main'
+
+H-JEPA直接跨越示例：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_common_capture_model_sim.py --arguments output/bruce_hjepa_finish_20261206/common_capture_frozen_v1/auto_s91401_rule_arguments.json --out output/my_cross_demo_001 --method hierarchy --models output/bruce_hjepa_finish_20261206/common_capture_worldmodels_v1
+
+H-JEPA侧向绕行示例：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_common_capture_model_sim.py --arguments output/bruce_hjepa_finish_20261206/common_capture_frozen_v1/auto_s91402_rule_arguments.json --out output/my_bypass_demo_001 --method hierarchy --models output/bruce_hjepa_finish_20261206/common_capture_worldmodels_v1
+
+对照方法：把--method hierarchy改为flat或rule，同时换新的--out。
+flat保留--models；rule可保留该参数，实际按规则选参数。
+输出目录：execution.mp4为视频，result.json为实际结果，trace.npz为控制/物理日志，step_observations.npz为观测序列。
+有视频不等于成功，查看result.json的success、outcome以及独立审计结果。
+
+四、自己重新训练主预测模型
+
+不是训练PPO，不是重新训练整套原始JEPA编码器；此命令拟合匹配当前技能执行器的预测读出。
+12臂=2种结构×混合/纯仿真2种辅助域×3个读出随机种子，每臂600步。
+仅开发/训练数据进入拟合，不把192回合测试数据加入--collection。
+
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_common_capture_worldmodel.py --out output/my_models_001 --updates 600 --collection output/bruce_hjepa_completion_20261206/step_collection_v1 output/bruce_hjepa_completion_20261206/step_expert_collection_v1 output/bruce_hjepa_completion_20261206/step_cross_collection_v1 output/bruce_hjepa_completion_20261206/capture_margin_collection_v1 output/bruce_hjepa_completion_20261206/event_capture_collection_v1 output/bruce_hjepa_completion_20261206/robust_event_collection_v1 output/bruce_hjepa_finish_20261206/feedback_cross_collection_v1 output/bruce_hjepa_finish_20261206/clearance_model_collection_v1 output/bruce_hjepa_finish_20261206/common_capture_fit_collection_v1
+
+训练后新种子配对比较，8种子×3方法共24回合：
+/home/user/miniconda3/envs/nudt/bin/python scripts/bruce_common_capture_study.py --stage evaluate --models output/my_models_001 --out output/my_test_001 --count 8 --seed-start 150001
+
+五、自己新增专家数据
+
+以下为确定性控制器探索采集，不是PPO；6种子×2路线共12回合，所有结果保留：
+/home/user/miniconda3/envs/nudt/bin/python scripts/bruce_common_capture_study.py --stage collect --out output/my_collection_001 --count 6 --seed-start 151001
+
+之后把该目录加入训练命令--collection列表，并按完整源种子划分训练/验证；另外使用全新的测试种子。
+不要通过重复同一份文件宣称数据增加。
+
+六、自主宏选路（v3路线条件残差校准已完成小样本验证）
+
+拟合新增的未来前缀峰值读出：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_route_envelope_v2.py --collection output/bruce_hjepa_finish_20261206/macro_route_collection_v1 output/bruce_hjepa_finish_20261206/macro_route_collection_v2 --out output/my_route_envelope_001
+
+运行一个自主选路回合，沿用当前宏预测器与新读出：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_macro_route_v2_sim.py --arguments output/bruce_hjepa_finish_20261206/macro_route_frozen_v3/auto_s95002_rule_arguments.json --out output/my_macro_demo_001 --route-method hierarchy --route-models output/bruce_hjepa_finish_20261206/macro_route_worldmodels_v1 --route-envelope output/bruce_hjepa_finish_20261206/macro_route_envelope_v3
+
+v3独立8组比较：H8/8，规则8/8，平坦模型7/8。H包含4次跨越、4次绕行。
+实际结果看macro_route_report_v3/report.json；不能把它与原方案63/64合并，也不能据此说优于规则。
+上面的拟合命令训练v2峰值读出，可将示例--route-envelope换成新目录测试该新模型。
+v3示例使用已保存的路线条件校准结果。现有bruce_macro_route_conditional_v3.py是固定历史批次入口，不能把它当作支持自定义--source/--out的命令，也不要重新覆盖原目录。
+
+连续两障碍的探索代码与精确命令留存在历史目录中，当前停止接续，不把它当作已完成的H-JEPA功能。
+
+七、计算环境说明
+
+科学计算Python为/home/user/miniconda3/envs/nudt/bin/python。
+普通python3缺少部分科学计算依赖，仿真/训练不要自行改为普通python3直接运行。
+bruce_gpu_exec.py只为本任务加载已有的匹配计算库，不需要更换系统内核或全局显卡驱动。
+新输出使用新目录，保留现有模型、失败记录和原始统计；运行后查看完整日志，不只看视频。
+
+八、历史连续任务批次
+
+v8-v11原始结果与后台运行说明均保留，但当前已按用户要求停止额外低层调试。
+不执行历史说明中的--resume；最新范围与停止证据见continuous_width_v11/范围调整_停止记录.json。
+
+九、接触事件机制新研究
+当前30回合有限批次在contact_event_study_v1，详见该目录本轮方案与运行说明.txt。低层控制器不改，不恢复v8-v11脚距调参。此批是研究机制开发，独立于原192次主比较。
+
+十、事件机制独占计时与消融
+结果：output/bruce_hjepa_finish_20261206/contact_event_verification_v1/验证结果说明.txt。
+重新运行独立验证（新输出目录，不要与GPU训练/仿真同时启动）：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_contact_event_verification.py --study output/bruce_hjepa_finish_20261206/contact_event_study_v1 --out output/my_event_verification_001
+这个入口做同步计时和同骨干表征消融，不训练PPO、不跑真机。
+尺度与打乱对照、共享编码物理等价检查见contact_event_followup_v1；它们不是新独立形状泛化评价。
+
+11. 本轮补充验证结果与图表（已完成）
+结果说明：output/bruce_hjepa_finish_20261206/contact_event_followup_v1/验证完成说明.txt
+图：同目录feature_scale_comparison.png/pdf；逐项指标与路线审计：verification_summary.json。
+仅重新生成汇总和图表（不训练、不仿真、不连接真机）：
+/home/user/miniconda3/envs/nudt/bin/python scripts/bruce_contact_event_followup_report.py --followup output/bruce_hjepa_finish_20261206/contact_event_followup_v1 --verification output/bruce_hjepa_finish_20261206/contact_event_verification_v1
+新读出训练的尺度/打乱对照单独复现（使用新的输出目录）：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_contact_event_scale_check.py --study output/bruce_hjepa_finish_20261206/contact_event_study_v1 --out output/my_event_scale_check_001
+这些是开发集机制诊断，不是独立形状测试，不与原192回合混统计。
+
+12. 分层表征缺口与56回合冻结验证（后台自动执行）
+缺口定位：output/bruce_hjepa_finish_20261206/event_representation_v3/缺口定位与验证安排.txt。
+状态：output/bruce_hjepa_finish_20261206/event_mechanism_frozen_v2/后台状态.json。
+完成后结果：同目录report/结果说明.txt、report.json、prediction_test.json、control_comparison.png、independent_event_prediction.png，以及test_frozen_event_mechanism.h5。原始视频与NPZ在paired各运行目录。
+正常运行无需手动操作。断电重启后，先确认原任务父子进程已退出，再使用：
+cd /home/user/桌面/H-JEPA/H-JEPA-main
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_event_mechanism_frozen.py --out output/bruce_hjepa_finish_20261206/event_mechanism_frozen_v2 --representation output/bruce_hjepa_finish_20261206/event_representation_v3 --resume
+脚本检查冻结源码与权重；已完成回合跳过，中断目录原样留存另名；已记录软件失败则停下分析，避免悄悄重试到成功。报告导出中断的情况需先检查report目录，不能直接覆盖。
+另起全新批次需要新的--out；不要与现有批次同时跑。训练新事件读出：
+python3 scripts/bruce_gpu_exec.py /home/user/miniconda3/envs/nudt/bin/python scripts/bruce_event_representation_check.py --study output/bruce_hjepa_finish_20261206/contact_event_study_v1 --out output/my_event_representation_001
+这是冻结骨干上的自监督事件读出拟合与机制诊断，不是训练PPO，也不是完整H-JEPA骨干重新训练。新目录用于独立复现，不替换本次冻结模型。
+
+14. 分层机制修正与数百次后台仿真
+详见output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/本轮方案与自行运行.txt，含算法身份、训练与验证划分、数量上限、状态查看、断电接续及自行训练完整命令。当前自动推进，无需手动操作。
+
+15. 144回合结果与路径评分接口修正
+原结果：output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/report/批次结束与评分接口诊断.txt。新后台与接续命令：output/bruce_hjepa_finish_20261206/event_path_study_v1/方案与运行.txt。

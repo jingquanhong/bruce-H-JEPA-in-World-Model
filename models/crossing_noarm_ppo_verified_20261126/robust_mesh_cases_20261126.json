@@ -1,0 +1,114 @@
+[
+  {
+    "name": "mesh_nominal",
+    "seed": 13,
+    "overrides": {
+      "mesh_contacts": true,
+      "stance_orientation_weight": 50,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "mesh_yaw_nominal",
+    "seed": 13,
+    "overrides": {
+      "mesh_contacts": true,
+      "stance_orientation_weight": 50,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0,
+      "hip_yaw_weight": 50,
+      "posture_weight": 0.1
+    }
+  },
+  {
+    "name": "mesh_yaw_combined",
+    "seed": 101,
+    "overrides": {
+      "mesh_contacts": true,
+      "stance_orientation_weight": 50,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "hip_yaw_weight": 50,
+      "posture_weight": 0.1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "mesh_yaw_noise_no_delay",
+    "seed": 101,
+    "overrides": {
+      "mesh_contacts": true,
+      "stance_orientation_weight": 50,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 0,
+      "hip_yaw_weight": 50,
+      "posture_weight": 0.1
+    }
+  },
+  {
+    "name": "mesh_yaw_estimator",
+    "seed": 13,
+    "overrides": {
+      "mesh_contacts": true,
+      "stance_orientation_weight": 50,
+      "capture_gain": 0.1,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0,
+      "hip_yaw_weight": 50,
+      "posture_weight": 0.1,
+      "contact_estimator": true
+    }
+  },
+  {
+    "name": "legacy_regression",
+    "seed": 13,
+    "overrides": {
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "capture_gain": 0.2,
+      "first_capture_bias": 0,
+      "capture_adapt_start": 0.45,
+      "foot_attitude_weight": 1,
+      "predictive_speed_limit": 0,
+      "landing_priority": false,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "pid": 33609,
+  "command": [
+    "python3",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_gpu_exec.py",
+    "/home/user/miniconda3/envs/nudt/bin/python",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_event_repair_sim.py",
+    "--arguments",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/software_physics_preflight_arguments.json",
+    "--out",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/software_physics_preflight",
+    "--method",
+    "hierarchy",
+    "--policy",
+    "event_gate",
+    "--repair-mode",
+    "hierarchy",
+    "--repair-models",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/preflight_runtime",
+    "--models",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/common_capture_worldmodels_v1",
+    "--event-models",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_representation_v3/models/scaled_h",
+    "--route-models",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_worldmodels_v1",
+    "--route-envelope",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_envelope_v3"
+  ],
+  "role": "Single interface smoke,3-update unqualified model;never reliability/performance evidence",
+  "additional_physical_executions": 1
+}

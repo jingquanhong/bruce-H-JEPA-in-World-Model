@@ -1,0 +1,12 @@
+{
+  "stage": "failed",
+  "pid": 33826,
+  "maximum_physics_budget": 384,
+  "normal_physics_budget": 336,
+  "PPO": false,
+  "hardware": false,
+  "whole_project_complete": false,
+  "error": "Command '['python3', '/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_gpu_exec.py', '/home/user/miniconda3/envs/nudt/bin/python', '/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_event_repair_model.py', '--stage', 'prepare', '--collection', '/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/collection', '--out', '/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/fit_data']' returned non-zero exit status 1.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_event_repair_campaign.py\", line 241, in main\n    launch_job(cmd,out/'prepare_fit_data.log')\n  File \"/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_event_repair_campaign.py\", line 116, in launch_job\n    subprocess.run(cmd,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,\n  File \"/home/user/miniconda3/envs/nudt/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_gpu_exec.py', '/home/user/miniconda3/envs/nudt/bin/python', '/home/user/桌面/H-JEPA/H-JEPA-main/scripts/bruce_event_repair_model.py', '--stage', 'prepare', '--collection', '/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/collection', '--out', '/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/event_repair_campaign_v1/fit_data']' returned non-zero exit status 1.\n",
+  "raw_data_retained": true
+}

@@ -1,0 +1,80 @@
+{
+  "updated_at": "2026-12-06T05:34:13.874917+08:00",
+  "engineering_delivery_complete": true,
+  "whole_project_complete": false,
+  "scope": "NoPPO; nohardware; archived real auxiliary only",
+  "active_jobs": [],
+  "final_models": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_worldmodels_v1",
+  "frozen_evaluation": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1",
+  "overview": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/交付总览_20261206.txt",
+  "runbook": "/home/user/桌面/H-JEPA/H-JEPA-main/自行训练与运行_20261206.txt",
+  "groups": {
+    "rule": {
+      "successes": 8,
+      "trials": 8,
+      "qualified_event_replanning_successes": 8,
+      "qualified_continuous_replanning_successes": 0
+    },
+    "flat": {
+      "successes": 7,
+      "trials": 8,
+      "qualified_event_replanning_successes": 7,
+      "qualified_continuous_replanning_successes": 7
+    },
+    "hierarchy": {
+      "successes": 7,
+      "trials": 8,
+      "qualified_event_replanning_successes": 7,
+      "qualified_continuous_replanning_successes": 7
+    }
+  },
+  "paired_comparisons": {
+    "rule": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 7,
+      "independent_seed_clusters": 8,
+      "exact_two_sided_p": 1.0,
+      "positive_success_advantage_proven": false,
+      "jointly_successful_duration_deltas_s": [
+        -0.22000000000026887,
+        -0.2400000000002933,
+        -0.30000000000036664,
+        -0.26000000000031775,
+        -0.22000000000026887,
+        -0.22000000000026887,
+        -0.40000000000048885
+      ],
+      "duration_comparison_excludes_all_failures": true
+    },
+    "flat": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 8,
+      "independent_seed_clusters": 8,
+      "exact_two_sided_p": 1.0,
+      "positive_success_advantage_proven": false,
+      "jointly_successful_duration_deltas_s": [
+        -0.08000000000009777,
+        0.1400000000001711,
+        -0.8200000000010021,
+        0.08000000000009777,
+        -0.12000000000014666,
+        -0.22000000000026887,
+        -0.16000000000019554
+      ],
+      "duration_comparison_excludes_all_failures": true
+    }
+  },
+  "all_verification_passed": true,
+  "public_training_reproduced_all_twelve_weights": true,
+  "unresolved_research": [
+    "尚未证明H-JEPA优于共享执行器和可行性筛选的强规则基线；不得为得到优势删失败或削弱基线。",
+    "新模型的直接跨越分支尚无稳定自主成功；已完成的自主绕行不能冒充跨越。",
+    "本轮拟合未用的四种形状曾在研究开发中出现；没有证明全研究过程真正未见形状的普遍泛化。",
+    "长期预测、COM/DCM误差和模型不确定性的风险标定仍不足，足端/接触精度合格不等于长程任务可靠。",
+    "多策略仅初始cross/bypass选择和绕行周期/事件重规划；未证明任意跨越与绕行之间反复切换的稳定性。"
+  ],
+  "source_integrity": "Frozen workers/trainers/controller files unchanged throughout final study",
+  "next_action": "Runnable bounded version delivered; do not relaunch old batches automatically or claim the remaining hypotheses proven"
+}

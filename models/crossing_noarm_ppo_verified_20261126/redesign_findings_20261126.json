@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-11-26T16:22:20.069908+08:00",
+  "hardware_user_confirmed": "original BEAR motors, original linkage, original battery",
+  "old_run": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_h5cm_t4cm_256_single_gpu_20261126_154406",
+  "old_run_finished_iterations": 200,
+  "old_run_strict_successes": 0,
+  "old_run_last_15_blocks_phase_counts": {
+    "0": 108761,
+    "6": 14119
+  },
+  "old_run_last_15_blocks_joint_speed_peak_rad_s": 26.60613441467285,
+  "findings": [
+    "Full-crossing starts stalled in phase 0; phase 6 records include goal-side curriculum",
+    "Initial ankle lift goal .045 m is only about .020 m above nominal ankle height",
+    "URDF velocity=1000 is not a calibrated actuator speed limit",
+    "Old fixed 10.5 Nm clamp ignored speed dependence and short-duration rating",
+    "Static torso orientation and simultaneous transfer/lift reference caused side falls in the first guided smoke"
+  ],
+  "new_candidate_dimensions_m": {
+    "width_y": 0.5,
+    "thickness_x": 0.02,
+    "height_z": 0.01
+  },
+  "new_model_status": "Motor operating constraints and online support-gated feedback baseline running; balance and autonomous crossing NOT solved",
+  "motor_model_assumptions": [
+    "linear motoring torque-speed envelope",
+    "14.8 V nominal with randomized trial voltage",
+    "torque-squared exposure proxy; no measured temperature",
+    "motor output command ceilings 4 rad/s,5 rad/s2; actual-speed guard10 rad/s is operating guard, not no-load physical maximum"
+  ],
+  "manufacturer_sources": [
+    "https://www.westwoodrobotics.io/wp-content/uploads/2023/10/BEAR_SDK_Manual_EN_0.3.2.pdf",
+    "https://wiki.bruce-op.com/index.php/Main_Page"
+  ],
+  "hardware_commands_executed": false,
+  "latest_training": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/live_guided_v8_h1cm_t2cm_256_single_gpu_20261126_163147",
+  "rejected_reference_designs": "Hard full-body flat-foot IK variants failed checks; not used as successful evidence",
+  "active_reference": "Retimed positional joint hint, not a dynamically feasible whole-body plan",
+  "offline_deployment_export": "/home/user/桌面/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/deployment_candidate_v8_20261126_1631",
+  "deployment_hardware_qualified": false
+}
