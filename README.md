@@ -39,8 +39,8 @@ This repository contains the active simulation, control, world-model training, a
 ```
 
 > **Datasets & Full Artifacts**:
-> - **Offline Trajectory Dataset (`data/`, 73 GB, 7,812 files)**:
->   - ModelScope (sync in progress): [CodexLovers/Bruce_H-JEPA_in_WorldModel_data](https://modelscope.cn/datasets/CodexLovers/Bruce_H-JEPA_in_WorldModel_data)
+> - **Offline Trajectory & Benchmark Dataset (`data/`, ~77.5 GB)**:
+>   - ModelScope (sync in progress): [CodexLovers/Bruce_H-JEPA_in_WorldModel_data](https://modelscope.cn/datasets/CodexLovers/Bruce_H-JEPA_in_WorldModel_data) — includes the original 73 GB (`7,812` files) offline trajectory collections plus the newly added `raw/autonomous_bench96_v1` (3.9 GB, `8,377` files) and `raw/zeroshot_ood_v1` (559 MB, `1,069` files) benchmark rollouts.
 >   - Hugging Face (partial upload): [durandalzip/Bruce_H-JEPA_in_WorldModel_data](https://huggingface.co/datasets/durandalzip/Bruce_H-JEPA_in_WorldModel_data)
 > - **Full Raw Rollouts (`results/`, 27 GB)**: Stored externally due to GitHub's 100 MB per-file and repository size limits; key benchmark reports and representative videos are included in `results_summary/`.
 
@@ -119,7 +119,37 @@ Summary from `results_summary/autonomous_bench96_v1/report.md` (32 paired condit
 | **`flat` (End-to-End Flat-JEPA)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `30 / 32 (93.8%)` | 9.17° |
 | **`rule` (Height-Threshold Rule)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `32 / 32 (100.0%)` | 9.32° |
 
-Zero-shot OOD diagnostic runs (`ood_shape_pyramid_low`, `ood_shape_skew_high`, `ood_low_friction_cross`, `ood_push_disturbance_cross`) are recorded in `results_summary/zeroshot_ood_v1/report.md`.
+#### Breakdown by Obstacle Height Group
+
+| Method | Group | Successes | Autonomous Route Match | Mean Time (s) | Failures |
+|---|---|---|---|---|---|
+| **`hierarchy`** | Low (expected `cross`) | **16 / 16 (100.0%)** | `16 / 16 (100.0%)` | 9.06 | None |
+| **`hierarchy`** | High (expected `bypass`) | **16 / 16 (100.0%)** | `15 / 16 (93.8%)` | 38.81 | None |
+| **`flat`** | Low (expected `cross`) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.06 | None |
+| **`flat`** | High (expected `bypass`) | 14 / 16 (87.5%) | `14 / 16 (87.5%)` | 37.34 | `actuator_guard`: 1, `tilt_over15`: 1 |
+| **`rule`** | Low (expected `cross`) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.05 | None |
+| **`rule`** | High (expected `bypass`) | 14 / 16 (87.5%) | `16 / 16 (100.0%)` | 40.15 | `tilt_over15`: 2 |
+
+### Zero-Shot OOD Generalization Diagnostic (12 runs, Method A)
+
+Diagnostic evaluation of frozen weights (`results_summary/zeroshot_ood_v1/report.md`, prior to adding `bypass_time_cost` calibration) on unseen shapes, reduced friction, and lateral push disturbances:
+
+| Scenario | Method | Success | Outcome | Route Selected | Max Tilt (deg) | Collision |
+|---|---|---|---|---|---|---|
+| `ood_shape_pyramid_low` | `hierarchy` | False | `detour_route_not_satisfied` | `bypass` | 7.87 | False |
+| `ood_shape_pyramid_low` | `flat` | False | `detour_route_not_satisfied` | `bypass` | 7.89 | False |
+| `ood_shape_pyramid_low` | `rule` | True | `crossing_success` | `cross` | 9.19 | False |
+| `ood_shape_skew_high` | `hierarchy` | False | `actuator_guard` | `bypass` | 12.35 | False |
+| `ood_shape_skew_high` | `flat` | False | `actuator_guard` | `bypass` | 11.31 | False |
+| `ood_shape_skew_high` | `rule` | False | `actuator_guard` | `bypass` | 12.26 | False |
+| `ood_low_friction_cross` | `hierarchy` | True | `crossing_success` | `bypass` | 7.74 | False |
+| `ood_low_friction_cross` | `flat` | True | `crossing_success` | `bypass` | 7.71 | False |
+| `ood_low_friction_cross` | `rule` | True | `crossing_success` | `cross` | 9.49 | False |
+| `ood_push_disturbance_cross` | `hierarchy` | False | `tilt_over15` | `bypass` | 17.21 | False |
+| `ood_push_disturbance_cross` | `flat` | False | `tilt_over15` | `bypass` | 17.21 | False |
+| `ood_push_disturbance_cross` | `rule` | True | `crossing_success` | `cross` | 9.55 | False |
+
+*Note: Without `bypass_time_cost`, the uncalibrated macro prefix risk readout conservatively chose `bypass` on all low-obstacle OOD trials, achieving lower tilt under low friction (`7.74°` vs. `9.49°`) while exposing lateral-envelope sensitivity on thicker `0.06 m` `pyramid_beam` geometries and single-support vulnerability during the `t = 4.5 s` lateral push.*
 
 ### Frozen Paired Micro-Control Benchmark (192 runs)
 
