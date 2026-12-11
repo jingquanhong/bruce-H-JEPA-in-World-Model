@@ -14,6 +14,8 @@ from layout_runtime import project_roots, archive_run_logs, result_relative
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT.parent/'results/experiments/bruce_hjepa_finish_20261206'
 MODELS = ROOT.parent/'models/bruce_hjepa_finish_20261206/common_capture_worldmodels_v1'
+MACRO_MODELS = ROOT.parent/'models/bruce_hjepa_finish_20261206/macro_route_worldmodels_v1'
+MACRO_ENVELOPE = ROOT.parent/'models/bruce_hjepa_finish_20261206/macro_route_envelope_v2'
 REPORT = P/'reliability64_report_v1/report.json'
 from project_paths import relocate
 
@@ -104,6 +106,32 @@ def main():
     train.add_argument('--updates', type=int, default=600)
     train.add_argument('--out', type=Path)
     train.add_argument('--dry-run', action='store_true')
+    auto = commands.add_parser('autonomous', help='End-to-end autonomous macro route + micro step H-JEPA (Method B)')
+    auto.add_argument('--scenario', choices=['low', 'high'], default='low')
+    auto.add_argument('--method', choices=['hierarchy', 'flat', 'rule'], default='hierarchy')
+    auto.add_argument('--models', type=Path, default=MODELS)
+    auto.add_argument('--route-models', type=Path, default=MACRO_MODELS)
+    auto.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
+    auto.add_argument('--bypass-time-cost', type=float, default=3.5)
+    auto.add_argument('--out', type=Path)
+    auto.add_argument('--dry-run', action='store_true')
+    bench = commands.add_parser('autonomous-bench', help='Paired 96-run end-to-end autonomous benchmark (Method B)')
+    bench.add_argument('--n-per-route', type=int, default=16)
+    bench.add_argument('--workers', type=int, default=2)
+    bench.add_argument('--bypass-time-cost', type=float, default=3.5)
+    bench.add_argument('--models', type=Path, default=MODELS)
+    bench.add_argument('--route-models', type=Path, default=MACRO_MODELS)
+    bench.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
+    bench.add_argument('--out', type=Path)
+    bench.add_argument('--dry-run', action='store_true')
+    zs = commands.add_parser('zeroshot', help='Zero-shot OOD generalization benchmark across unseen scenarios (Method A)')
+    zs.add_argument('--scenarios', nargs='+')
+    zs.add_argument('--methods', nargs='+', choices=['hierarchy', 'flat', 'rule'], default=['hierarchy', 'flat', 'rule'])
+    zs.add_argument('--models', type=Path, default=MODELS)
+    zs.add_argument('--route-models', type=Path, default=MACRO_MODELS)
+    zs.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
+    zs.add_argument('--out', type=Path)
+    zs.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.action is None:
         parser.print_help()
@@ -146,6 +174,62 @@ def main():
         return launch('bruce_common_capture_worldmodel.py', [
             '--collection', *collections, '--updates', args.updates,
             '--seeds', 42, 43, 44, '--out', result], args.dry_run)
+    if args.action == 'autonomous':
+        base_route = 'cross' if args.scenario == 'low' else 'bypass'
+        rows = read(REPORT)['cumulative_results']
+        row = next(r for r in rows if r['method'] == 'hierarchy' and r['success'] and r['route'] == base_route)
+        original = Path(relocate(row['arguments']))
+        payload = relocate(read(original))
+        result = output_path(args.out, f'autonomous_{args.scenario}_{args.method}')
+        scenario = result.parent/(result.name + '_arguments.json')
+        if scenario.exists():
+            raise FileExistsError(scenario)
+        payload['out'] = str(result)
+        payload['step_route'] = 'auto'
+        if not args.dry_run:
+            result.parent.mkdir(parents=True, exist_ok=True)
+            scenario.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps({'scenario': args.scenario, 'method': args.method,
+                          'end_to_end_autonomous_route': True,
+                          'original_arguments': str(original),
+                          'dry_run_writes_no_files': args.dry_run}, ensure_ascii=False, indent=2), flush=True)
+        return launch('bruce_autonomous_hjepa_sim.py', [
+            '--arguments', scenario, '--out', result, '--method', args.method,
+            '--models', storage_path(args.models),
+            '--route-models', storage_path(args.route_models),
+            '--route-envelope', storage_path(args.route_envelope),
+            '--bypass-time-cost', args.bypass_time_cost], args.dry_run)
+    if args.action == 'autonomous-bench':
+        result = output_path(args.out, 'autonomous_bench96')
+        cmd = [sys.executable, str(ROOT/'simulation/bruce_autonomous_benchmark96.py'),
+               '--out', str(result),
+               '--n-per-route', str(args.n_per_route),
+               '--workers', str(args.workers),
+               '--bypass-time-cost', str(args.bypass_time_cost),
+               '--models', str(storage_path(args.models)),
+               '--route-models', str(storage_path(args.route_models)),
+               '--route-envelope', str(storage_path(args.route_envelope))]
+        print(json.dumps({'command': cmd, 'cwd': str(ROOT)}, ensure_ascii=False, indent=2), flush=True)
+        if args.dry_run:
+            return 0
+        env = dict(os.environ, BRUCE_PYTHON=sys.executable, PYTHONHASHSEED='0',
+                   OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+        return subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    if args.action == 'zeroshot':
+        result = output_path(args.out, 'zeroshot_ood')
+        options = ['--out', str(result), '--methods', *args.methods,
+                   '--models', str(storage_path(args.models)),
+                   '--route-models', str(storage_path(args.route_models)),
+                   '--route-envelope', str(storage_path(args.route_envelope))]
+        if args.scenarios:
+            options.extend(['--scenarios', *args.scenarios])
+        cmd = [sys.executable, str(ROOT/'simulation/bruce_zeroshot_benchmark.py'), *options]
+        print(json.dumps({'command': cmd, 'cwd': str(ROOT)}, ensure_ascii=False, indent=2), flush=True)
+        if args.dry_run:
+            return 0
+        env = dict(os.environ, BRUCE_PYTHON=sys.executable, PYTHONHASHSEED='0',
+                   OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+        return subprocess.run(cmd, cwd=ROOT, env=env).returncode
     return 1
 
 

@@ -285,6 +285,7 @@ def train(out,architecture,mode,seed,updates):
 class StepRuntime:
     def __init__(self,folder,architecture,seeds=(42,43,44),mode='mixed'):
         self.folder=Path(folder);self.architecture=architecture
+        self.times={level:np.array(times,copy=True) for level,times in TIMES.items()}
         self.parent,self.artifact,self.device,metadata=load_parent(architecture)
         self.parent_metadata=metadata
         self.models=[]
@@ -301,12 +302,12 @@ class StepRuntime:
     def forecast(self,context,proprio,pixels,actions):
         latent=encode(self.parent,self.artifact,self.device,pixels,proprio,self.architecture)
         n=len(actions);result={}
-        for level in TIMES:
+        for level,times in self.times.items():
             d=dict(context=torch.as_tensor(context,device=self.device)[None].expand(n,-1,-1),
                 latent=latent[level][None].expand(n,-1,-1),action=torch.as_tensor(actions,device=self.device))
             values=[]
             for model in self.models:
-                p=model(d,level,torch.as_tensor(TIMES[level],device=self.device))
+                p=model(d,level,torch.as_tensor(times,device=self.device))
                 values.append((p[...,-40:]*model.std+model.mean).cpu().numpy())
             result[level]=np.stack(values)
         return result

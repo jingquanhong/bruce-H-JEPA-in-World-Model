@@ -52,10 +52,14 @@ def route_score(predictions, option_actions):
 
 class Runtime:
     def __init__(self, folder, architecture):
+        orig_schema, orig_times = w.SCHEMA, w.TIMES
         w.SCHEMA = SCHEMA; w.TIMES = TIMES
-        protocol = relocate_recorded_paths(json.loads((Path(folder)/'protocol.json').read_text()))
-        if protocol.get('schema') != SCHEMA: raise ValueError('Wrong route model schema')
-        self.model = w.StepRuntime(folder, architecture)
+        try:
+            protocol = relocate_recorded_paths(json.loads((Path(folder)/'protocol.json').read_text()))
+            if protocol.get('schema') != SCHEMA: raise ValueError('Wrong route model schema')
+            self.model = w.StepRuntime(folder, architecture)
+        finally:
+            w.SCHEMA, w.TIMES = orig_schema, orig_times
 
     def forecast(self, context, proprio, pixels, candidates):
         return self.model.forecast(context, proprio, pixels, candidates)

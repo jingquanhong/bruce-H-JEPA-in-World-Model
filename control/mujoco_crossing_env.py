@@ -168,6 +168,10 @@ class MujocoCrossingEnv:
             from bypass_route_audit import BypassRouteAudit
             self.detour_route_audit=BypassRouteAudit(spec)
         self.hold=torch.zeros(1,dtype=torch.long);self.elapsed=0;self.last={};self.force_command=torch.zeros((1,30))
+        self.push_time=float(os.environ.get('BRUCE_PUSH_TIME_S','0'))
+        self.push_duration=float(os.environ.get('BRUCE_PUSH_DURATION_S','.15'))
+        self.push_fx=float(os.environ.get('BRUCE_PUSH_FX','0'))
+        self.push_fy=float(os.environ.get('BRUCE_PUSH_FY','0'))
         self.viewer=None
         if os.environ.get('BRUCE_LIVE_VIEW')=='1':
             import importlib
@@ -217,6 +221,10 @@ class MujocoCrossingEnv:
             tau=(vm.transpose(-1,-2)@requested[...,None]).squeeze(-1).clamp(-10.5,10.5)
             applied,speed,torque,envelope=self.actuators.apply(tau,dq,.001,q)
             self.data.qfrc_applied[:]=0;self.data.qfrc_applied[self.robot.vidx]=applied[0].numpy()
+            if self.push_time>0 and self.push_time<=self.data.time<self.push_time+self.push_duration:
+                self.data.xfrc_applied[1,0]=self.push_fx;self.data.xfrc_applied[1,1]=self.push_fy
+            else:
+                self.data.xfrc_applied[1,:3]=0.
             mujoco.mj_step(self.model,self.data,nstep=2)
             if self.detour_route_audit is not None:self.detour_route_audit.observe(*self.bounds_numpy())
             hit,now=self.update_contacts();self.hit|=hit;links|=now

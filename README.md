@@ -39,7 +39,9 @@ This repository contains the active simulation, control, world-model training, a
 ```
 
 > **Datasets & Full Artifacts**:
-> - **Offline Trajectory Dataset (`data/`, 73 GB, 7,812 files)**: Hosted on Hugging Face Datasets at [durandalzip/Bruce_H-JEPA_in_WorldModel_data](https://huggingface.co/datasets/durandalzip/Bruce_H-JEPA_in_WorldModel_data).
+> - **Offline Trajectory Dataset (`data/`, 73 GB, 7,812 files)**:
+>   - ModelScope (sync in progress): [CodexLovers/Bruce_H-JEPA_in_WorldModel_data](https://modelscope.cn/datasets/CodexLovers/Bruce_H-JEPA_in_WorldModel_data)
+>   - Hugging Face (partial upload): [durandalzip/Bruce_H-JEPA_in_WorldModel_data](https://huggingface.co/datasets/durandalzip/Bruce_H-JEPA_in_WorldModel_data)
 > - **Full Raw Rollouts (`results/`, 27 GB)**: Stored externally due to GitHub's 100 MB per-file and repository size limits; key benchmark reports and representative videos are included in `results_summary/`.
 
 ---
@@ -65,6 +67,16 @@ Dependencies include `torch`, `mujoco`, `numpy`, `h5py`, `scipy`, `osqp`, `cv2`,
 
 # Lateral bypass around obstacle
 ./run.sh demo --route bypass --method hierarchy --out results/runs/bypass_h_01
+
+# End-to-end autonomous macro route + micro step selection (no height threshold)
+./run.sh autonomous --scenario low  --method hierarchy --out results/runs/auto_low_h
+./run.sh autonomous --scenario high --method hierarchy --out results/runs/auto_high_h
+
+# 96-run paired autonomous benchmark (32 conditions x 3 methods)
+./run.sh autonomous-bench --out results/runs/autonomous_bench96_v1 --workers 2
+
+# Zero-shot OOD generalization suite (unseen shapes, low friction, lateral push)
+./run.sh zeroshot --out results/runs/zeroshot_01
 ```
 
 Each run saves `execution.mp4`, `result.json`, `step_decisions.jsonl`, and `trace.npz`.
@@ -96,6 +108,20 @@ PYTHONPATH=simulation:control:tools python -m unittest discover -s tests -p "tes
 ---
 
 ## Key Benchmark Results
+
+### End-to-End Autonomous Macro + Micro Paired Benchmark (96 runs, Method B)
+
+Summary from `results_summary/autonomous_bench96_v1/report.md` (32 paired conditions: 16 low + 16 high × 3 methods, `bypass_time_cost=3.5`, no hardcoded height threshold for learned methods):
+
+| Method | Successes / Trials | Success Rate | Wilson 95% CI | Autonomous Route Match | Mean Max Tilt |
+|---|---|---|---|---|---|
+| **`hierarchy` (End-to-End H-JEPA)** | **32 / 32** | **100.0%** | `[89.3%, 100.0%]` | `31 / 32 (96.9%)` | **8.92°** |
+| **`flat` (End-to-End Flat-JEPA)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `30 / 32 (93.8%)` | 9.17° |
+| **`rule` (Height-Threshold Rule)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `32 / 32 (100.0%)` | 9.32° |
+
+Zero-shot OOD diagnostic runs (`ood_shape_pyramid_low`, `ood_shape_skew_high`, `ood_low_friction_cross`, `ood_push_disturbance_cross`) are recorded in `results_summary/zeroshot_ood_v1/report.md`.
+
+### Frozen Paired Micro-Control Benchmark (192 runs)
 
 Summary from the 192-run paired evaluation (`results_summary/reliability64_report_v1/report.json`):
 
