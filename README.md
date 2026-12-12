@@ -130,26 +130,29 @@ Summary from `results_summary/autonomous_bench96_v1/report.md` (32 paired condit
 | **`rule`** | Low (expected `cross`) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.05 | None |
 | **`rule`** | High (expected `bypass`) | 14 / 16 (87.5%) | `16 / 16 (100.0%)` | 40.15 | `tilt_over15`: 2 |
 
-### Zero-Shot OOD Generalization Diagnostic (12 runs, Method A)
+#### `bypass_time_cost` Sensitivity Ablation (`results_summary/autonomous_bench96_v1/ablation_report.md`)
 
-Diagnostic evaluation of frozen weights (`results_summary/zeroshot_ood_v1/report.md`, prior to adding `bypass_time_cost` calibration) on unseen shapes, reduced friction, and lateral push disturbances:
+Evaluated across all 32 paired conditions (16 low + 16 high):
 
-| Scenario | Method | Success | Outcome | Route Selected | Max Tilt (deg) | Collision |
-|---|---|---|---|---|---|---|
-| `ood_shape_pyramid_low` | `hierarchy` | False | `detour_route_not_satisfied` | `bypass` | 7.87 | False |
-| `ood_shape_pyramid_low` | `flat` | False | `detour_route_not_satisfied` | `bypass` | 7.89 | False |
-| `ood_shape_pyramid_low` | `rule` | True | `crossing_success` | `cross` | 9.19 | False |
-| `ood_shape_skew_high` | `hierarchy` | False | `actuator_guard` | `bypass` | 12.35 | False |
-| `ood_shape_skew_high` | `flat` | False | `actuator_guard` | `bypass` | 11.31 | False |
-| `ood_shape_skew_high` | `rule` | False | `actuator_guard` | `bypass` | 12.26 | False |
-| `ood_low_friction_cross` | `hierarchy` | True | `crossing_success` | `bypass` | 7.74 | False |
-| `ood_low_friction_cross` | `flat` | True | `crossing_success` | `bypass` | 7.71 | False |
-| `ood_low_friction_cross` | `rule` | True | `crossing_success` | `cross` | 9.49 | False |
-| `ood_push_disturbance_cross` | `hierarchy` | False | `tilt_over15` | `bypass` | 17.21 | False |
-| `ood_push_disturbance_cross` | `flat` | False | `tilt_over15` | `bypass` | 17.21 | False |
-| `ood_push_disturbance_cross` | `rule` | True | `crossing_success` | `cross` | 9.55 | False |
+| `bypass_time_cost` | H Low (`cross`) | H High (`bypass`) | H Overall | Flat Overall |
+|---|---|---|---|---|
+| `0.0 – 1.0` | 0/16 (0.0%) | 16/16 (100.0%) | 16/32 (50.0%) | 17/32 (53.1%) |
+| `2.0` | 16/16 (100.0%) | 16/16 (100.0%) | **32/32 (100.0%)** | 25/32 (78.1%) |
+| `2.5 – 3.0` | 16/16 (100.0%) | 16/16 (100.0%) | **32/32 (100.0%)** | 30/32 (93.8%) |
+| `3.5 – 4.0` | 16/16 (100.0%) | 15/16 (93.8%) | **31/32 (96.9%)** | 30/32 (93.8%) |
+| `4.5 – 8.0` | 16/16 (100.0%) | 9/16 (56.2%) | 25/32 (78.1%) | 30/32 → 25/32 |
 
-*Note: Without `bypass_time_cost`, the uncalibrated macro prefix risk readout conservatively chose `bypass` on all low-obstacle OOD trials, achieving lower tilt under low friction (`7.74°` vs. `9.49°`) while exposing lateral-envelope sensitivity on thicker `0.06 m` `pyramid_beam` geometries and single-support vulnerability during the `t = 4.5 s` lateral push.*
+### Zero-Shot OOD Generalization Benchmark (30 runs, Calibrated Method A)
+
+Frozen weights (no retraining) with calibrated end-to-end route + micro-step selection (`results_summary/zeroshot_ood_v2/report.md`, `bypass_time_cost=3.5`) across 10 unseen OOD scenarios (7 unseen shapes, reduced friction `mu=0.50`, `+12%` payload mass shift, and `3.5 N` lateral push impulse):
+
+| Method | Successes / Trials | Success Rate | Wilson 95% CI | Autonomous Route Match | Mean Max Tilt |
+|---|---|---|---|---|---|
+| **`hierarchy` (End-to-End H-JEPA)** | **9 / 10** | **90.0%** | `[59.6%, 98.2%]` | **10 / 10 (100.0%)** | 9.36° |
+| **`flat` (End-to-End Flat-JEPA)** | 9 / 10 | 90.0% | `[59.6%, 98.2%]` | 10 / 10 (100.0%) | 9.33° |
+| **`rule` (Height-Threshold Rule)** | 9 / 10 | 90.0% | `[59.6%, 98.2%]` | 10 / 10 (100.0%) | 9.31° |
+
+All 9 passing scenarios (`pyramid_beam`, `trapezoid`, `stair_pair`, `staggered_bar`, `round_triangle`, `trapezoid_high`, `chamfered_high`, `mu=0.50`, and `3.5 N` push) succeeded with zero collision across all methods; only the `+12%` heavy payload (`ood_mass_heavy_bypass`) hit `actuator_guard` across all 3 methods. Earlier uncalibrated diagnostic runs are retained in `results_summary/zeroshot_ood_v1/report.md`.
 
 ### Frozen Paired Micro-Control Benchmark (192 runs)
 

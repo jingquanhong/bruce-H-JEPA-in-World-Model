@@ -127,6 +127,8 @@ def main():
     zs = commands.add_parser('zeroshot', help='Zero-shot OOD generalization benchmark across unseen scenarios (Method A)')
     zs.add_argument('--scenarios', nargs='+')
     zs.add_argument('--methods', nargs='+', choices=['hierarchy', 'flat', 'rule'], default=['hierarchy', 'flat', 'rule'])
+    zs.add_argument('--workers', type=int, default=2)
+    zs.add_argument('--bypass-time-cost', type=float, default=3.5)
     zs.add_argument('--models', type=Path, default=MODELS)
     zs.add_argument('--route-models', type=Path, default=MACRO_MODELS)
     zs.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
@@ -218,6 +220,8 @@ def main():
     if args.action == 'zeroshot':
         result = output_path(args.out, 'zeroshot_ood')
         options = ['--out', str(result), '--methods', *args.methods,
+                   '--workers', str(args.workers),
+                   '--bypass-time-cost', str(args.bypass_time_cost),
                    '--models', str(storage_path(args.models)),
                    '--route-models', str(storage_path(args.route_models)),
                    '--route-envelope', str(storage_path(args.route_envelope))]

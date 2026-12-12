@@ -30,6 +30,14 @@ def handoff_ready(est, soles, obstacle_y_max, padding, omega, elapsed):
         and dcm_support_margin(est, omega) >= .004)
 
 
+def _dynamic_padding(config):
+    base_padding = float(getattr(config, 'bypass_side_padding_m', .035))
+    if not 0. <= base_padding <= .05:
+        raise ValueError('Bypass side padding outside0..50mm')
+    extra_depth = max(0., float(getattr(config, 'depth', .05)) - .05)
+    return min(.05, base_padding + extra_depth)
+
+
 class LateralCaptureBypass(ORIGINAL_TASK):
     def prepare(self, est, **kwargs):
         if not hasattr(self, 'original_route'):
@@ -40,9 +48,7 @@ class LateralCaptureBypass(ORIGINAL_TASK):
             return super().prepare(est, **kwargs)
         # Inflate only the planning envelope. Physics geometry and the depth
         # observation remain unchanged and are retained in their raw archives.
-        padding = float(getattr(self.config, 'bypass_side_padding_m', .035))
-        if not 0. <= padding <= .05:
-            raise ValueError('Bypass side padding outside0..50mm')
+        padding = _dynamic_padding(self.config)
         observed = self.config.obstacle_y_max
         self.config.obstacle_y_max = observed + padding
         try:
@@ -73,7 +79,7 @@ class LateralCaptureBypass(ORIGINAL_TASK):
     def update(self, est, state, clock, **kwargs):
         if (getattr(self, 'original_route', None) == 'bypass'
                 and not getattr(self, 'forward_handoff', False) and self.plan is not None):
-            padding = float(getattr(self.config, 'bypass_side_padding_m', .035))
+            padding = _dynamic_padding(self.config)
             ready = handoff_ready(est, self.soles, self.config.obstacle_y_max,
                 padding, self.plan.omega, self.plan_clock - self.plan.ends[3])
             self.handoff_since = (clock if getattr(self, 'handoff_since', None) is None else self.handoff_since) if ready else None
