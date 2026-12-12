@@ -125,6 +125,8 @@ def main():
     bench.add_argument('--out', type=Path)
     bench.add_argument('--dry-run', action='store_true')
     zs = commands.add_parser('zeroshot', help='Zero-shot OOD generalization benchmark across unseen scenarios (Method A)')
+    zs.add_argument('--suite', choices=['quick10', 'paired192'], default='paired192')
+    zs.add_argument('--seeds-per-scenario', type=int, default=8)
     zs.add_argument('--scenarios', nargs='+')
     zs.add_argument('--methods', nargs='+', choices=['hierarchy', 'flat', 'rule'], default=['hierarchy', 'flat', 'rule'])
     zs.add_argument('--workers', type=int, default=2)
@@ -229,7 +231,9 @@ def main():
         return subprocess.run(cmd, cwd=ROOT, env=env).returncode
     if args.action == 'zeroshot':
         result = output_path(args.out, 'zeroshot_ood')
-        options = ['--out', str(result), '--methods', *args.methods,
+        options = ['--out', str(result), '--suite', args.suite,
+                   '--seeds-per-scenario', str(args.seeds_per_scenario),
+                   '--methods', *args.methods,
                    '--workers', str(args.workers),
                    '--bypass-time-cost', str(args.bypass_time_cost),
                    '--models', str(storage_path(args.models)),

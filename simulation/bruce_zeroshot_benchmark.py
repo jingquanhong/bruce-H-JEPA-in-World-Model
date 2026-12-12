@@ -1,12 +1,13 @@
 """Zero-shot OOD generalization benchmark for frozen H-JEPA vs. Flat-JEPA vs. Rule (Method A).
 
-Evaluates frozen weights (zero retraining) under unseen obstacle shapes,
-reduced ground friction, payload mass shift, and external lateral push
-disturbances using calibrated end-to-end autonomous route + micro-step selection.
+Supports both the 10-scenario quick suite (`--suite quick10`) and the full
+192-run paired multi-seed OOD suite (`--suite paired192`, 8 OOD scenarios x 8 fresh
+seeds = 64 paired conditions x 3 methods = 192 runs, zero retraining).
 """
 
 from tools.project_paths import relocate as relocate_recorded_paths
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import math
@@ -21,6 +22,7 @@ for sub in ('simulation', 'control', 'tools'):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from bruce_stress_benchmark import paired_tests
 from obstacle_shapes import shape_spec
 
 REPORT = ROOT.parent / 'results/experiments/bruce_hjepa_finish_20261206/reliability64_report_v1/report.json'
@@ -147,6 +149,102 @@ SCENARIOS = [
     },
 ]
 
+PAIRED192_SCENARIOS = [
+    {
+        'name': 'ood_pyramid_low',
+        'base_route': 'cross',
+        'family': 'pyramid_beam',
+        'height': 0.041,
+        'depth': 0.06,
+        'near': 0.075,
+        'friction': 0.8,
+        'env': {},
+        'description': 'Unseen pyramid_beam geometry (low, h=0.041m, d=0.06m)',
+    },
+    {
+        'name': 'ood_stair_pair_low',
+        'base_route': 'cross',
+        'family': 'stair_pair',
+        'height': 0.041,
+        'depth': 0.06,
+        'near': 0.08,
+        'friction': 0.8,
+        'env': {},
+        'description': 'Unseen stair_pair stepped geometry (low, h=0.041m, d=0.06m)',
+    },
+    {
+        'name': 'ood_trapezoid_low_friction',
+        'base_route': 'cross',
+        'family': 'trapezoid',
+        'height': 0.041,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.50,
+        'env': {},
+        'description': 'Unseen trapezoid + low friction (mu=0.50, h=0.041m)',
+    },
+    {
+        'name': 'ood_round_tri_push_low',
+        'base_route': 'cross',
+        'family': 'round_triangle',
+        'height': 0.040,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.8,
+        'push_fy_alternating': 3.5,
+        'env': {
+            'BRUCE_PUSH_TIME_S': '4.5',
+            'BRUCE_PUSH_DURATION_S': '0.15',
+            'BRUCE_PUSH_FX': '0.0',
+        },
+        'description': 'Unseen round_triangle + alternating ±3.5N push at t=4.5s',
+    },
+    {
+        'name': 'ood_trapezoid_high',
+        'base_route': 'bypass',
+        'family': 'trapezoid',
+        'height': 0.060,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.8,
+        'env': {},
+        'description': 'Unseen trapezoid geometry (high, h=0.060m, d=0.055m)',
+    },
+    {
+        'name': 'ood_chamfered_high',
+        'base_route': 'bypass',
+        'family': 'chamfered',
+        'height': 0.060,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.8,
+        'env': {},
+        'description': 'Unseen chamfered geometry (high, h=0.060m, d=0.055m)',
+    },
+    {
+        'name': 'ood_roof_offset_high',
+        'base_route': 'bypass',
+        'family': 'roof_offset',
+        'height': 0.060,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.8,
+        'env': {},
+        'description': 'Unseen asymmetric roof_offset geometry (high, h=0.060m)',
+    },
+    {
+        'name': 'ood_double_low_friction_high',
+        'base_route': 'bypass',
+        'family': 'double',
+        'height': 0.060,
+        'depth': 0.055,
+        'near': 0.08,
+        'friction': 0.65,
+        'env': {},
+        'description': 'Unseen double-bar + reduced friction (mu=0.65, h=0.060m)',
+    },
+]
+
 
 def wilson_ci(successes, trials, z=1.959963984540054):
     if trials <= 0:
@@ -183,7 +281,7 @@ def _run_one(task):
             PYTHONHASHSEED='0',
             OMP_NUM_THREADS='1',
             OPENBLAS_NUM_THREADS='1',
-            **scenario['env'],
+            **task['env'],
         )
         cmd = [
             sys.executable,
@@ -208,7 +306,9 @@ def _run_one(task):
     route_info = _read_route_decision(run_dir)
     expected_route = scenario['base_route']
     return {
+        'condition_id': task['condition_id'],
         'scenario': scenario['name'],
+        'seed': task['seed'],
         'description': scenario['description'],
         'expected_route': expected_route,
         'method': method,
@@ -226,12 +326,35 @@ def _run_one(task):
     }
 
 
+def _summarize_subset(subset):
+    trials = len(subset)
+    ok = sum(1 for r in subset if r['success'])
+    matched = sum(1 for r in subset if r['route_matched'])
+    lo, hi = wilson_ci(ok, trials)
+    tilts = [r['max_tilt_deg'] for r in subset if isinstance(r['max_tilt_deg'], (int, float))]
+    failures = dict(Counter(r['outcome'] for r in subset if not r['success']))
+    return {
+        'successes': ok,
+        'trials': trials,
+        'success_rate': ok / trials if trials else 0.0,
+        'wilson95_lower': lo,
+        'wilson95_upper': hi,
+        'route_match_count': matched,
+        'route_match_rate': matched / trials if trials else 0.0,
+        'tilt_over15_count': failures.get('tilt_over15', 0),
+        'mean_max_tilt_deg': sum(tilts) / len(tilts) if tilts else None,
+        'failure_outcomes': failures,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--suite', choices=('quick10', 'paired192'), default='paired192')
+    parser.add_argument('--seeds-per-scenario', type=int, default=8)
     parser.add_argument('--methods', nargs='+', choices=('hierarchy', 'flat', 'rule'),
                         default=['hierarchy', 'flat', 'rule'])
-    parser.add_argument('--scenarios', nargs='+', default=[s['name'] for s in SCENARIOS])
+    parser.add_argument('--scenarios', nargs='+')
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--bypass-time-cost', type=float, default=3.5)
     parser.add_argument('--models', type=Path, default=DEFAULT_MODELS)
@@ -241,13 +364,15 @@ def main():
 
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    selected = [s for s in SCENARIOS if s['name'] in args.scenarios]
+    pool_scenarios = SCENARIOS if args.suite == 'quick10' else PAIRED192_SCENARIOS
+    selected = [s for s in pool_scenarios if not args.scenarios or s['name'] in args.scenarios]
     if not selected:
         raise ValueError('No matching OOD scenarios selected')
 
+    n_seeds = 1 if (args.suite == 'quick10' and args.seeds_per_scenario == 8 and '--seeds-per-scenario' not in sys.argv) else args.seeds_per_scenario
     base_cache = {}
     tasks = []
-    for scenario in selected:
+    for s_idx, scenario in enumerate(selected):
         if scenario['base_route'] not in base_cache:
             base_cache[scenario['base_route']] = _load_base_args(scenario['base_route'])
         base_payload = base_cache[scenario['base_route']]
@@ -261,35 +386,46 @@ def main():
         spec_path = out / f"{scenario['name']}_obstacle_spec.json"
         spec_path.write_text(json.dumps(spec, indent=2) + '\n')
 
-        for method in args.methods:
-            run_dir = out / f"{scenario['name']}__{method}"
-            arg_path = out / f"{scenario['name']}__{method}_arguments.json"
-            payload = dict(base_payload)
-            payload.update(
-                out=str(run_dir),
-                height=scenario['height'],
-                depth=scenario['depth'],
-                near=scenario['near'],
-                friction=scenario['friction'],
-                obstacle_spec=str(spec_path),
-                step_route='auto',
-                video=True,
-            )
-            if 'mass_scale' in scenario:
-                payload['mass_scale'] = scenario['mass_scale']
-            if not (run_dir / 'result.json').is_file():
-                arg_path.write_text(json.dumps(payload, indent=2) + '\n')
-            tasks.append({
-                'scenario': scenario,
-                'method': method,
-                'run_dir': run_dir,
-                'arg_path': arg_path,
-                'log_path': out / f"{scenario['name']}__{method}.log",
-                'models': args.models,
-                'route_models': args.route_models,
-                'route_envelope': args.route_envelope,
-                'bypass_time_cost': args.bypass_time_cost,
-            })
+        for k in range(n_seeds):
+            seed = int(base_payload['seed']) if n_seeds == 1 else (96001 + s_idx * 20 + k)
+            cond_id = scenario['name'] if n_seeds == 1 else f"{scenario['name']}_s{seed}"
+            env = dict(scenario.get('env', {}))
+            if 'push_fy_alternating' in scenario:
+                amp = float(scenario['push_fy_alternating'])
+                env['BRUCE_PUSH_FY'] = str(amp if (k % 2 == 0) else -amp)
+            for method in args.methods:
+                run_dir = out / f"{cond_id}__{method}"
+                arg_path = out / f"{cond_id}__{method}_arguments.json"
+                payload = dict(base_payload)
+                payload.update(
+                    out=str(run_dir),
+                    seed=seed,
+                    height=scenario['height'],
+                    depth=scenario['depth'],
+                    near=scenario['near'],
+                    friction=scenario['friction'],
+                    obstacle_spec=str(spec_path),
+                    step_route='auto',
+                    video=True,
+                )
+                if 'mass_scale' in scenario:
+                    payload['mass_scale'] = scenario['mass_scale']
+                if not (run_dir / 'result.json').is_file():
+                    arg_path.write_text(json.dumps(payload, indent=2) + '\n')
+                tasks.append({
+                    'condition_id': cond_id,
+                    'seed': seed,
+                    'scenario': scenario,
+                    'method': method,
+                    'run_dir': run_dir,
+                    'arg_path': arg_path,
+                    'log_path': out / f"{cond_id}__{method}.log",
+                    'env': env,
+                    'models': args.models,
+                    'route_models': args.route_models,
+                    'route_envelope': args.route_envelope,
+                    'bypass_time_cost': args.bypass_time_cost,
+                })
 
     records = []
     total = len(tasks)
@@ -299,52 +435,63 @@ def main():
             rec = fut.result()
             records.append(rec)
             print(
-                f"[zeroshot {idx}/{total}] {rec['scenario']} | {rec['method']} -> "
+                f"[zeroshot {idx}/{total}] {rec['condition_id']} | {rec['method']} -> "
                 f"success={rec['success']} ({rec['outcome']}) | route={rec['route_selected']}",
                 flush=True,
             )
 
     order = {s['name']: i for i, s in enumerate(selected)}
     m_order = {m: i for i, m in enumerate(args.methods)}
-    records.sort(key=lambda r: (order[r['scenario']], m_order[r['method']]))
+    records.sort(key=lambda r: (order[r['scenario']], r['seed'], m_order[r['method']]))
 
-    by_method = {}
-    for method in args.methods:
-        subset = [r for r in records if r['method'] == method]
-        ok = sum(1 for r in subset if r['success'])
-        matched = sum(1 for r in subset if r['route_matched'])
-        lo, hi = wilson_ci(ok, len(subset))
-        tilts = [r['max_tilt_deg'] for r in subset if isinstance(r['max_tilt_deg'], (int, float))]
-        by_method[method] = {
-            'successes': ok,
-            'trials': len(subset),
-            'success_rate': ok / len(subset) if subset else 0.0,
-            'wilson95_lower': lo,
-            'wilson95_upper': hi,
-            'route_match_count': matched,
-            'route_match_rate': matched / len(subset) if subset else 0.0,
-            'mean_max_tilt_deg': sum(tilts) / len(tilts) if tilts else None,
+    by_method = {m: _summarize_subset([r for r in records if r['method'] == m]) for m in args.methods}
+    by_method_and_route = {
+        m: {
+            'low_cross': _summarize_subset([r for r in records if r['method'] == m and r['expected_route'] == 'cross']),
+            'high_bypass': _summarize_subset([r for r in records if r['method'] == m and r['expected_route'] == 'bypass']),
+        }
+        for m in args.methods
+    }
+    by_scenario = {
+        s['name']: {m: _summarize_subset([r for r in records if r['scenario'] == s['name'] and r['method'] == m])
+                    for m in args.methods}
+        for s in selected
+    }
+    paired_stats = {}
+    if set(args.methods) == {'hierarchy', 'flat', 'rule'}:
+        paired_stats = {
+            'overall': paired_tests(records),
+            'low_cross': paired_tests([r for r in records if r['expected_route'] == 'cross']),
+            'high_bypass': paired_tests([r for r in records if r['expected_route'] == 'bypass']),
         }
 
     summary = {
-        'benchmark': 'zero_shot_ood_generalization_v2',
+        'benchmark': f'zero_shot_ood_{args.suite}_v1',
+        'suite': args.suite,
+        'seeds_per_scenario': n_seeds,
+        'conditions': len(selected) * n_seeds,
+        'total_runs': len(records),
         'retrained': False,
         'end_to_end_autonomous': True,
         'bypass_time_cost': args.bypass_time_cost,
         'by_method': by_method,
+        'by_method_and_route': by_method_and_route,
+        'by_scenario': by_scenario,
+        'paired_statistics': paired_stats,
         'records': records,
     }
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
 
     lines = [
-        '# Zero-Shot OOD Generalization Benchmark (Calibrated)',
+        f'# Zero-Shot OOD Generalization Benchmark ({args.suite}, {len(records)} runs)',
         '',
-        f'Frozen weights (no retraining); end-to-end autonomous macro route + micro step selection (`bypass_time_cost={args.bypass_time_cost}`).',
+        f'- Paired OOD conditions: {len(selected)} scenarios × {n_seeds} fresh seeds = {len(selected) * n_seeds} conditions × {len(args.methods)} methods = {len(records)} runs',
+        f'- Frozen weights (zero retraining); `bypass_time_cost={args.bypass_time_cost}`',
         '',
-        '## Summary by Method',
+        '## Overall Summary',
         '',
-        '| Method | Successes | Trials | Success Rate | Wilson 95% CI | Route Match | Mean Max Tilt (deg) |',
-        '|---|---|---|---|---|---|---|',
+        '| Method | Successes | Trials | Success Rate | Wilson 95% CI | Route Match | `tilt_over15` | Mean Max Tilt (deg) |',
+        '|---|---|---|---|---|---|---|---|',
     ]
     for method in args.methods:
         m = by_method[method]
@@ -352,23 +499,41 @@ def main():
         tilt = f"{m['mean_max_tilt_deg']:.2f}" if m['mean_max_tilt_deg'] is not None else 'N/A'
         lines.append(
             f"| `{method}` | {m['successes']} | {m['trials']} | {m['success_rate']:.1%} | {ci} | "
-            f"{m['route_match_count']}/{m['trials']} ({m['route_match_rate']:.1%}) | {tilt} |"
+            f"{m['route_match_count']}/{m['trials']} ({m['route_match_rate']:.1%}) | {m['tilt_over15_count']} | {tilt} |"
         )
     lines.extend([
         '',
-        '## Per-Scenario Details',
+        '## Breakdown by Unseen OOD Scenario',
         '',
-        '| Scenario | Method | Success | Outcome | Route Selected | Max Tilt (deg) | Collision |',
-        '|---|---|---|---|---|---|---|',
+        '| Scenario | Expected Route | H-JEPA | Flat-JEPA | Rule |',
+        '|---|---|---|---|---|',
     ])
-    for r in records:
-        tilt = f"{r['max_tilt_deg']:.2f}" if isinstance(r['max_tilt_deg'], (int, float)) else 'N/A'
-        lines.append(
-            f"| `{r['scenario']}` | `{r['method']}` | {r['success']} | `{r['outcome']}` | "
-            f"`{r['route_selected']}` | {tilt} | {r['obstacle_contact']} |"
-        )
+    for s in selected:
+        row_cells = []
+        for m in args.methods:
+            g = by_scenario[s['name']][m]
+            row_cells.append(f"{g['successes']}/{g['trials']} ({g['success_rate']:.1%})")
+        lines.append(f"| `{s['name']}` | `{s['base_route']}` | " + " | ".join(row_cells) + " |")
+    if paired_stats:
+        lines.extend([
+            '',
+            '## Paired Statistical Hypothesis Tests',
+            '',
+            '| Scope | Comparison | Discordant (H+/M- vs H-/M+) | McNemar p (2-sided / 1-sided) | `tilt_over15` Avoidance p (2-sided / 1-sided) | Mean Tilt (deg) | Paired-t p (1-sided) |',
+            '|---|---|---|---|---|---|---|',
+        ])
+        for scope in ('overall', 'low_cross', 'high_bypass'):
+            for key, st in paired_stats[scope].items():
+                mt_h = f"{st['mean_tilt_hierarchy_deg']:.2f}" if st['mean_tilt_hierarchy_deg'] is not None else 'N/A'
+                mt_b = f"{st['mean_tilt_baseline_deg']:.2f}" if st['mean_tilt_baseline_deg'] is not None else 'N/A'
+                lines.append(
+                    f"| `{scope}` | `{key}` | {st['discordant_h_win']} vs {st['discordant_baseline_win']} | "
+                    f"{st['mcnemar_two_sided_p']:.4f} / {st['mcnemar_one_sided_p']:.4f} | "
+                    f"{st['tilt_avoidance_mcnemar_two_sided_p']:.4f} / {st['tilt_avoidance_mcnemar_one_sided_p']:.4f} | "
+                    f"{mt_h} vs {mt_b} | {st['paired_t_tilt_one_sided_p']:.4f} |"
+                )
     (out / 'report.md').write_text('\n'.join(lines) + '\n')
-    print(json.dumps(summary['by_method'], indent=2), flush=True)
+    print(json.dumps({'by_method': by_method, 'paired_statistics': paired_stats}, indent=2), flush=True)
 
 
 if __name__ == '__main__':

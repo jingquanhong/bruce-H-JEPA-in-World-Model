@@ -44,7 +44,7 @@ def make_fig1(rel, auto, zs):
     studies = [
         ('Micro-Control\n(192 runs)', rel['pooled64']),
         ('End-to-End Auto\n(144 runs)', auto['by_method']),
-        ('Zero-Shot OOD\n(30 runs)', zs['by_method']),
+        ('Zero-Shot OOD\n(192 runs)', zs['by_method']),
     ]
     methods = [('hierarchy', 'H-JEPA (Ours)', '#1f77b4'),
                ('flat', 'Flat-JEPA', '#ff7f0e'),
@@ -81,19 +81,20 @@ def make_fig1(rel, auto, zs):
                         if r['method'] == m and not r['success'] and r['outcome'] == 'tilt_over15')
                  for m, _, _ in methods}
     auto_tilts = {m: auto['by_method'][m]['failure_outcomes'].get('tilt_over15', 0) for m, _, _ in methods}
-    x2 = np.arange(2)
+    zs_tilts = {m: zs['by_method'][m]['failure_outcomes'].get('tilt_over15', 0) for m, _, _ in methods}
+    x2 = np.arange(3)
     w2 = 0.24
     for idx, (m_key, label, color) in enumerate(methods):
-        vals = [rel_tilts[m_key], auto_tilts[m_key]]
+        vals = [rel_tilts[m_key], auto_tilts[m_key], zs_tilts[m_key]]
         bars = ax2.bar(x2 + (idx - 1) * w2, vals, width=w2, label=label, color=color, alpha=0.9)
         for b, v in zip(bars, vals):
             ax2.text(b.get_x() + b.get_width() / 2, v + 0.12, str(v),
                      ha='center', va='bottom', fontsize=9)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(['192-Run Micro\n(32 high pairs)', '144-Run Auto\n(32 high pairs)'])
+    ax2.set_xticklabels(['192-Run Micro\n(32 high)', '144-Run Auto\n(32 high)', '192-Run OOD\n(64 pairs)'])
     ax2.set_ylim(0, 6.2)
     ax2.set_ylabel('Fall Count (tilt_over15)')
-    ax2.set_title('(b) High-Obstacle Fall Reduction')
+    ax2.set_title('(b) Fall Reduction Across Benchmarks')
     ax2.grid(axis='y', linestyle='--', alpha=0.35)
 
     fig.tight_layout()
@@ -173,7 +174,9 @@ def write_latex_tables(auto, zs, ablation):
     b_m = auto['by_method']
     lt = auto['inference_latency_ms']
     zm = zs['by_method']
-    ps_high = auto['paired_statistics']['high_bypass']
+    z_hi = zs['by_method_and_route']
+    z_ps = zs['paired_statistics']['overall']
+    z_ps_hi = zs['paired_statistics']['high_bypass']
 
     tex = rf"""% Auto-generated publication tables for BRUCE H-JEPA
 % Requires \usepackage{{booktabs}}
@@ -195,15 +198,17 @@ Rule Baseline & {b_m['rule']['successes']}/48 ({b_m['rule']['success_rate']*100:
 
 \begin{{table}}[t]
 \centering
-\caption{{Zero-Shot OOD Generalization (10 unseen scenarios $\times$ 3 methods = 30 runs) and Online Inference Latency (50\,Hz budget = 20\,ms).}}
-\label{{tab:ood_latency}}
-\begin{{tabular}}{{lcccc}}
+\caption{{Zero-Shot OOD Generalization (8 unseen scenarios $\times$ 8 fresh seeds = 64 pairs, 192 runs) and Online Inference Latency (50\,Hz budget = 20\,ms).}}
+\label{{tab:ood192_latency}}
+\begin{{tabular}}{{lccccc}}
 \toprule
-Method & OOD Success & OOD Route Match & Latency Mean / P95 (ms) & High-Obstacle $p$ vs.\ Ours \\
+Method & OOD Overall (64) & OOD High (32) & Falls (\texttt{{tilt\_over15}}) & Mean Tilt ($^\circ$) & Latency Mean / P95 (ms) \\
 \midrule
-H-JEPA (Ours) & {zm['hierarchy']['successes']}/10 ({zm['hierarchy']['success_rate']*100:.1f}\%) & 10/10 (100.0\%) & {lt['hierarchy']['steady_mean_ms']:.2f} / {lt['hierarchy']['steady_p95_ms']:.2f} & --- \\
-Flat-JEPA & {zm['flat']['successes']}/10 ({zm['flat']['success_rate']*100:.1f}\%) & 10/10 (100.0\%) & {lt['flat']['steady_mean_ms']:.2f} / {lt['flat']['steady_p95_ms']:.2f} & McNemar $p={ps_high['hierarchy_vs_flat']['mcnemar_two_sided_p']:.3f}$ \\
-Rule Baseline & {zm['rule']['successes']}/10 ({zm['rule']['success_rate']*100:.1f}\%) & 10/10 (100.0\%) & --- & Tilt $t$-test $p={ps_high['hierarchy_vs_rule']['paired_t_tilt_one_sided_p']:.3f}$ \\
+H-JEPA (Ours) & {zm['hierarchy']['successes']}/64 ({zm['hierarchy']['success_rate']*100:.1f}\%) & \textbf{{{z_hi['hierarchy']['high_bypass']['successes']}/32 ({z_hi['hierarchy']['high_bypass']['success_rate']*100:.1f}\%)}} & \textbf{{{zm['hierarchy']['tilt_over15_count']}}} & \textbf{{{zm['hierarchy']['mean_max_tilt_deg']:.2f}}} & {lt['hierarchy']['steady_mean_ms']:.2f} / {lt['hierarchy']['steady_p95_ms']:.2f} \\
+Flat-JEPA & {zm['flat']['successes']}/64 ({zm['flat']['success_rate']*100:.1f}\%) & {z_hi['flat']['high_bypass']['successes']}/32 ({z_hi['flat']['high_bypass']['success_rate']*100:.1f}\%) & {zm['flat']['tilt_over15_count']} & {zm['flat']['mean_max_tilt_deg']:.2f} & {lt['flat']['steady_mean_ms']:.2f} / {lt['flat']['steady_p95_ms']:.2f} \\
+Rule Baseline & {zm['rule']['successes']}/64 ({zm['rule']['success_rate']*100:.1f}\%) & {z_hi['rule']['high_bypass']['successes']}/32 ({z_hi['rule']['high_bypass']['success_rate']*100:.1f}\%) & {zm['rule']['tilt_over15_count']} & {zm['rule']['mean_max_tilt_deg']:.2f} & --- \\
+\midrule
+\multicolumn{{6}}{{l}}{{\small Paired $t$-test on OOD max tilt (H-JEPA vs.\ Rule): $p={z_ps['hierarchy_vs_rule']['paired_t_tilt_one_sided_p']:.4f}$ (overall), $p={z_ps_hi['hierarchy_vs_rule']['paired_t_tilt_one_sided_p']:.4f}$ (high-obstacle).}} \\
 \bottomrule
 \end{{tabular}}
 \end{{table}}
@@ -215,7 +220,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rel = _load_json(SUMMARY / 'reliability64_report_v1/report.json')
     auto = _load_json(SUMMARY / 'autonomous_bench96_v1/summary.json')
-    zs = _load_json(SUMMARY / 'zeroshot_ood_v2/summary.json')
+    zs = _load_json(SUMMARY / 'zeroshot_ood192_v1/summary.json')
     ablation = _load_json(SUMMARY / 'autonomous_bench96_v1/ablation_summary.json')
 
     make_fig1(rel, auto, zs)

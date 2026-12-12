@@ -18,15 +18,17 @@ Rule Baseline & 44/48 (91.7\%) & 28/32 (87.5\%) & 48/48 (100.0\%) & 9.19 \\
 
 \begin{table}[t]
 \centering
-\caption{Zero-Shot OOD Generalization (10 unseen scenarios $\times$ 3 methods = 30 runs) and Online Inference Latency (50\,Hz budget = 20\,ms).}
-\label{tab:ood_latency}
-\begin{tabular}{lcccc}
+\caption{Zero-Shot OOD Generalization (8 unseen scenarios $\times$ 8 fresh seeds = 64 pairs, 192 runs) and Online Inference Latency (50\,Hz budget = 20\,ms).}
+\label{tab:ood192_latency}
+\begin{tabular}{lccccc}
 \toprule
-Method & OOD Success & OOD Route Match & Latency Mean / P95 (ms) & High-Obstacle $p$ vs.\ Ours \\
+Method & OOD Overall (64) & OOD High (32) & Falls (\texttt{tilt\_over15}) & Mean Tilt ($^\circ$) & Latency Mean / P95 (ms) \\
 \midrule
-H-JEPA (Ours) & 9/10 (90.0\%) & 10/10 (100.0\%) & 5.00 / 6.51 & --- \\
-Flat-JEPA & 9/10 (90.0\%) & 10/10 (100.0\%) & 3.95 / 5.42 & McNemar $p=0.625$ \\
-Rule Baseline & 9/10 (90.0\%) & 10/10 (100.0\%) & --- & Tilt $t$-test $p=0.075$ \\
+H-JEPA (Ours) & 58/64 (90.6\%) & \textbf{32/32 (100.0\%)} & \textbf{0} & \textbf{8.91} & 5.00 / 6.51 \\
+Flat-JEPA & 57/64 (89.1\%) & 31/32 (96.9\%) & 1 & 9.02 & 3.95 / 5.42 \\
+Rule Baseline & 60/64 (93.8\%) & 28/32 (87.5\%) & 4 & 9.43 & --- \\
+\midrule
+\multicolumn{6}{l}{\small Paired $t$-test on OOD max tilt (H-JEPA vs.\ Rule): $p=0.0340$ (overall), $p=0.0360$ (high-obstacle).} \\
 \bottomrule
 \end{tabular}
 \end{table}
