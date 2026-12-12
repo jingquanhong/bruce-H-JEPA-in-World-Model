@@ -8,6 +8,7 @@ reproduction. Sensor futures provide self-supervision; success labels are unused
 from tools.project_paths import relocate as relocate_recorded_paths
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -327,6 +328,14 @@ class StepRuntime:
         final=feet.mean(-1)+.25*speed+.1*tilt+support
         swing_tilt=np.maximum(.98-fine[...,39],0).mean(-1)/.02
         per_seed=final+.2*swing_tilt
+        w_peak=float(os.environ.get('BRUCE_MICRO_PEAK_TILT_WEIGHT','0'))
+        w_speed=float(os.environ.get('BRUCE_MICRO_SPEED_WEIGHT','0'))
+        if w_peak>0.:
+            peak_tilt=np.maximum(.985-fine[...,39],0.).max(-1)/.015
+            per_seed=per_seed+w_peak*peak_tilt
+        if w_speed>0.:
+            peak_speed=np.maximum(np.abs(fine[...,10:20]).max((-1,-2))-8.,0.)/2.
+            per_seed=per_seed+w_speed*peak_speed
         mean=per_seed.mean(0);uncertainty=per_seed.std(0)
         return mean+uncertainty,uncertainty
 

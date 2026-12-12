@@ -1,0 +1,32 @@
+% Auto-generated publication tables for BRUCE H-JEPA
+% Requires \usepackage{booktabs}
+
+\begin{table}[t]
+\centering
+\caption{End-to-End Autonomous Macro+Micro Paired Benchmark (48 paired conditions: 16 low + 32 high, 144 runs; \texttt{bypass\_time\_cost}=3.5).}
+\label{tab:autonomous_144}
+\begin{tabular}{lcccc}
+\toprule
+Method & Success (48) & High Bypass (32) & Route Match & Mean Tilt ($^\circ$) \\
+\midrule
+H-JEPA (Ours) & \textbf{46/48 (95.8\%)} & \textbf{30/32 (93.8\%)} & 47/48 (97.9\%) & \textbf{8.57} \\
+Flat-JEPA & 44/48 (91.7\%) & 28/32 (87.5\%) & 44/48 (91.7\%) & 8.76 \\
+Rule Baseline & 44/48 (91.7\%) & 28/32 (87.5\%) & 48/48 (100.0\%) & 9.19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Zero-Shot OOD Generalization (10 unseen scenarios $\times$ 3 methods = 30 runs) and Online Inference Latency (50\,Hz budget = 20\,ms).}
+\label{tab:ood_latency}
+\begin{tabular}{lcccc}
+\toprule
+Method & OOD Success & OOD Route Match & Latency Mean / P95 (ms) & High-Obstacle $p$ vs.\ Ours \\
+\midrule
+H-JEPA (Ours) & 9/10 (90.0\%) & 10/10 (100.0\%) & 5.00 / 6.51 & --- \\
+Flat-JEPA & 9/10 (90.0\%) & 10/10 (100.0\%) & 3.95 / 5.42 & McNemar $p=0.625$ \\
+Rule Baseline & 9/10 (90.0\%) & 10/10 (100.0\%) & --- & Tilt $t$-test $p=0.075$ \\
+\bottomrule
+\end{tabular}
+\end{table}
