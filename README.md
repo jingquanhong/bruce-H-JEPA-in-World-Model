@@ -72,8 +72,8 @@ Dependencies include `torch`, `mujoco`, `numpy`, `h5py`, `scipy`, `osqp`, `cv2`,
 ./run.sh autonomous --scenario low  --method hierarchy --out results/runs/auto_low_h
 ./run.sh autonomous --scenario high --method hierarchy --out results/runs/auto_high_h
 
-# 96-run paired autonomous benchmark (32 conditions x 3 methods)
-./run.sh autonomous-bench --out results/runs/autonomous_bench96_v1 --workers 2
+# End-to-end autonomous paired benchmark (16 low + 32 high conditions x 3 methods = 144 runs)
+./run.sh autonomous-bench --n-low 16 --n-high 32 --out results/runs/autonomous_bench96_v1 --workers 2
 
 # Zero-shot OOD generalization suite (unseen shapes, low friction, lateral push)
 ./run.sh zeroshot --out results/runs/zeroshot_01
@@ -109,26 +109,31 @@ PYTHONPATH=simulation:control:tools python -m unittest discover -s tests -p "tes
 
 ## Key Benchmark Results
 
-### End-to-End Autonomous Macro + Micro Paired Benchmark (96 runs, Method B)
+### End-to-End Autonomous Macro + Micro Paired Benchmark (144 runs, Method B)
 
-Summary from `results_summary/autonomous_bench96_v1/report.md` (32 paired conditions: 16 low + 16 high × 3 methods, `bypass_time_cost=3.5`, no hardcoded height threshold for learned methods):
+Summary from `results_summary/autonomous_bench96_v1/report.md` (48 paired conditions: 16 low + all 32 high-obstacle conditions × 3 methods, `bypass_time_cost=3.5`, no hardcoded height threshold for learned methods):
 
 | Method | Successes / Trials | Success Rate | Wilson 95% CI | Autonomous Route Match | Mean Max Tilt |
 |---|---|---|---|---|---|
-| **`hierarchy` (End-to-End H-JEPA)** | **32 / 32** | **100.0%** | `[89.3%, 100.0%]` | `31 / 32 (96.9%)` | **8.92°** |
-| **`flat` (End-to-End Flat-JEPA)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `30 / 32 (93.8%)` | 9.17° |
-| **`rule` (Height-Threshold Rule)** | 30 / 32 | 93.8% | `[79.9%, 98.3%]` | `32 / 32 (100.0%)` | 9.32° |
+| **`hierarchy` (End-to-End H-JEPA)** | **46 / 48** | **95.8%** | `[86.0%, 98.8%]` | `47 / 48 (97.9%)` | **8.57°** |
+| **`flat` (End-to-End Flat-JEPA)** | 44 / 48 | 91.7% | `[80.4%, 96.7%]` | `44 / 48 (91.7%)` | 8.76° |
+| **`rule` (Height-Threshold Rule)** | 44 / 48 | 91.7% | `[80.4%, 96.7%]` | `48 / 48 (100.0%)` | 9.19° |
 
 #### Breakdown by Obstacle Height Group
 
 | Method | Group | Successes | Autonomous Route Match | Mean Time (s) | Failures |
 |---|---|---|---|---|---|
-| **`hierarchy`** | Low (expected `cross`) | **16 / 16 (100.0%)** | `16 / 16 (100.0%)` | 9.06 | None |
-| **`hierarchy`** | High (expected `bypass`) | **16 / 16 (100.0%)** | `15 / 16 (93.8%)` | 38.81 | None |
-| **`flat`** | Low (expected `cross`) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.06 | None |
-| **`flat`** | High (expected `bypass`) | 14 / 16 (87.5%) | `14 / 16 (87.5%)` | 37.34 | `actuator_guard`: 1, `tilt_over15`: 1 |
-| **`rule`** | Low (expected `cross`) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.05 | None |
-| **`rule`** | High (expected `bypass`) | 14 / 16 (87.5%) | `16 / 16 (100.0%)` | 40.15 | `tilt_over15`: 2 |
+| **`hierarchy`** | Low (expected `cross`, 16 pairs) | **16 / 16 (100.0%)** | `16 / 16 (100.0%)` | 9.06 | None |
+| **`hierarchy`** | High (expected `bypass`, all 32 pairs) | **30 / 32 (93.8%)** | `31 / 32 (96.9%)` | 38.84 | `support_gate_timeout`: 1, `tilt_over15`: 1 |
+| **`flat`** | Low (expected `cross`, 16 pairs) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.06 | None |
+| **`flat`** | High (expected `bypass`, all 32 pairs) | 28 / 32 (87.5%) | `28 / 32 (87.5%)` | 36.49 | `actuator_guard`: 1, `tilt_over15`: 2, `support_gate_timeout`: 1 |
+| **`rule`** | Low (expected `cross`, 16 pairs) | 16 / 16 (100.0%) | `16 / 16 (100.0%)` | 9.05 | None |
+| **`rule`** | High (expected `bypass`, all 32 pairs) | 28 / 32 (87.5%) | `32 / 32 (100.0%)` | 40.53 | `tilt_over15`: 4 |
+
+- **Paired Hypothesis Tests** (`results_summary/autonomous_bench96_v1/summary.json`):
+  - `hierarchy` vs `rule` (high-obstacle 32 pairs): `4` vs `2` discordant pairs (McNemar 2-sided $p = 0.6875$), `tilt_over15` avoidance `4` vs `1` (1-sided $p = 0.1875$), mean max tilt `8.03°` vs `8.99°` (1-sided paired-$t$ $p = 0.0748$).
+  - `hierarchy` vs `flat` (high-obstacle 32 pairs): `3` vs `1` discordant pairs (McNemar 2-sided $p = 0.6250$), mean max tilt `8.03°` vs `8.33°` (1-sided paired-$t$ $p = 0.2480$).
+- **Online Replanning Inference Latency** (296 steady-state `hierarchy` calls within the 20 ms / 50 Hz control loop budget): **5.00 ms mean / 3.79 ms median / 6.51 ms P95** (cold-start first call: 10.6 ms).
 
 #### `bypass_time_cost` Sensitivity Ablation (`results_summary/autonomous_bench96_v1/ablation_report.md`)
 

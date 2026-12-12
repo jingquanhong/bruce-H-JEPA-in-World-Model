@@ -134,6 +134,16 @@ def main():
     zs.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
     zs.add_argument('--out', type=Path)
     zs.add_argument('--dry-run', action='store_true')
+    stress = commands.add_parser('stress-bench', help='Paired multi-step bypass stress-test benchmark with McNemar tests')
+    stress.add_argument('--n-noise', type=int, default=16)
+    stress.add_argument('--n-push', type=int, default=8)
+    stress.add_argument('--workers', type=int, default=2)
+    stress.add_argument('--bypass-time-cost', type=float, default=3.5)
+    stress.add_argument('--models', type=Path, default=MODELS)
+    stress.add_argument('--route-models', type=Path, default=MACRO_MODELS)
+    stress.add_argument('--route-envelope', type=Path, default=MACRO_ENVELOPE)
+    stress.add_argument('--out', type=Path)
+    stress.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.action is None:
         parser.print_help()
@@ -228,6 +238,23 @@ def main():
         if args.scenarios:
             options.extend(['--scenarios', *args.scenarios])
         cmd = [sys.executable, str(ROOT/'simulation/bruce_zeroshot_benchmark.py'), *options]
+        print(json.dumps({'command': cmd, 'cwd': str(ROOT)}, ensure_ascii=False, indent=2), flush=True)
+        if args.dry_run:
+            return 0
+        env = dict(os.environ, BRUCE_PYTHON=sys.executable, PYTHONHASHSEED='0',
+                   OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+        return subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    if args.action == 'stress-bench':
+        result = output_path(args.out, 'stress_bench')
+        cmd = [sys.executable, str(ROOT/'simulation/bruce_stress_benchmark.py'),
+               '--out', str(result),
+               '--n-noise', str(args.n_noise),
+               '--n-push', str(args.n_push),
+               '--workers', str(args.workers),
+               '--bypass-time-cost', str(args.bypass_time_cost),
+               '--models', str(storage_path(args.models)),
+               '--route-models', str(storage_path(args.route_models)),
+               '--route-envelope', str(storage_path(args.route_envelope))]
         print(json.dumps({'command': cmd, 'cwd': str(ROOT)}, ensure_ascii=False, indent=2), flush=True)
         if args.dry_run:
             return 0

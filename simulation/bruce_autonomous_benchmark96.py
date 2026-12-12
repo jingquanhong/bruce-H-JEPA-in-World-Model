@@ -15,6 +15,9 @@ from pathlib import Path
 import subprocess
 import sys
 
+import numpy as np
+from bruce_stress_benchmark import paired_tests
+
 ROOT = Path(__file__).resolve().parents[1]
 for sub in ('simulation', 'control', 'tools'):
     p = str(ROOT / sub)
@@ -136,10 +139,45 @@ def summarize_group(rows):
     }
 
 
+def latency_stats(records):
+    out = {}
+    for method in ('hierarchy', 'flat'):
+        cold, steady = [], []
+        for r in records:
+            if r['method'] != method:
+                continue
+            jsonl = Path(r['run_dir']) / 'step_decisions.jsonl'
+            if not jsonl.is_file():
+                continue
+            for line in jsonl.read_text().splitlines():
+                if not line.strip():
+                    continue
+                ev = json.loads(line)
+                ms = ev.get('inference_wall_s', 0.0) * 1000.0
+                if ms <= 0.0:
+                    continue
+                if ev.get('stage') == 0:
+                    cold.append(ms)
+                else:
+                    steady.append(ms)
+        out[method] = {
+            'cold_start_count': len(cold),
+            'cold_start_mean_ms': float(np.mean(cold)) if cold else None,
+            'steady_count': len(steady),
+            'steady_mean_ms': float(np.mean(steady)) if steady else None,
+            'steady_median_ms': float(np.median(steady)) if steady else None,
+            'steady_p95_ms': float(np.percentile(steady, 95)) if steady else None,
+            'steady_max_ms': float(np.max(steady)) if steady else None,
+        }
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--n-per-route', type=int, default=16)
+    parser.add_argument('--n-low', type=int, default=None)
+    parser.add_argument('--n-high', type=int, default=None)
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--bypass-time-cost', type=float, default=3.5)
     parser.add_argument('--models', type=Path, default=DEFAULT_MODELS)
@@ -151,8 +189,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     report = relocate_recorded_paths(json.loads(REPORT.read_text()))
     h_rows = [r for r in report['cumulative_results'] if r['method'] == 'hierarchy']
-    low_conds = select_balanced([r for r in h_rows if r['route'] == 'cross'], args.n_per_route)
-    high_conds = select_balanced([r for r in h_rows if r['route'] == 'bypass'], args.n_per_route)
+    n_low = args.n_per_route if args.n_low is None else args.n_low
+    n_high = args.n_per_route if args.n_high is None else args.n_high
+    low_conds = select_balanced([r for r in h_rows if r['route'] == 'cross'], n_low)
+    high_conds = select_balanced([r for r in h_rows if r['route'] == 'bypass'], n_high)
     conditions = low_conds + high_conds
 
     tasks = []
@@ -209,13 +249,23 @@ def main():
             'high_bypass': summarize_group([r for r in m_rows if r['expected_route'] == 'bypass']),
         }
 
+    paired_stats = {
+        'overall': paired_tests(records),
+        'high_bypass': paired_tests([r for r in records if r['expected_route'] == 'bypass']),
+    }
+    latency = latency_stats(records)
+
     summary = {
-        'benchmark': 'end_to_end_autonomous_paired96_v1',
+        'benchmark': 'end_to_end_autonomous_paired_v2',
         'conditions': len(conditions),
+        'n_low': len(low_conds),
+        'n_high': len(high_conds),
         'total_runs': len(records),
         'bypass_time_cost': args.bypass_time_cost,
         'by_method': by_method,
         'by_method_and_route': by_method_route,
+        'paired_statistics': paired_stats,
+        'inference_latency_ms': latency,
         'records': records,
     }
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
@@ -254,8 +304,40 @@ def main():
                 f"| `{method}` | {label} | {g['successes']}/{g['trials']} ({g['success_rate']:.1%}) | "
                 f"{g['route_match_count']}/{g['trials']} ({g['route_match_rate']:.1%}) | {t_str} | {g['failure_outcomes']} |"
             )
+    lines.extend([
+        '',
+        '## Paired Statistical Hypothesis Tests',
+        '',
+        '| Scope | Comparison | Discordant (H+/M- vs H-/M+) | McNemar p (2-sided / 1-sided) | `tilt_over15` Avoidance p (2-sided / 1-sided) | Mean Tilt (deg) | Paired-t p (1-sided) |',
+        '|---|---|---|---|---|---|---|',
+    ])
+    for scope in ('overall', 'high_bypass'):
+        for key, st in paired_stats[scope].items():
+            mt_h = f"{st['mean_tilt_hierarchy_deg']:.2f}" if st['mean_tilt_hierarchy_deg'] is not None else 'N/A'
+            mt_b = f"{st['mean_tilt_baseline_deg']:.2f}" if st['mean_tilt_baseline_deg'] is not None else 'N/A'
+            lines.append(
+                f"| `{scope}` | `{key}` | {st['discordant_h_win']} vs {st['discordant_baseline_win']} | "
+                f"{st['mcnemar_two_sided_p']:.4f} / {st['mcnemar_one_sided_p']:.4f} | "
+                f"{st['tilt_avoidance_mcnemar_two_sided_p']:.4f} / {st['tilt_avoidance_mcnemar_one_sided_p']:.4f} | "
+                f"{mt_h} vs {mt_b} | {st['paired_t_tilt_one_sided_p']:.4f} |"
+            )
+    lines.extend([
+        '',
+        '## Online Replanning Inference Latency (50 Hz control loop = 20 ms budget)',
+        '',
+        '| Method | Steady Calls | Mean (ms) | Median (ms) | P95 (ms) | Max (ms) | Cold-Start Mean (ms) |',
+        '|---|---|---|---|---|---|---|',
+    ])
+    for method in ('hierarchy', 'flat'):
+        lt = latency[method]
+        if lt['steady_count']:
+            lines.append(
+                f"| `{method}` | {lt['steady_count']} | {lt['steady_mean_ms']:.2f} | "
+                f"{lt['steady_median_ms']:.2f} | {lt['steady_p95_ms']:.2f} | {lt['steady_max_ms']:.2f} | "
+                f"{lt['cold_start_mean_ms']:.1f} |"
+            )
     (out / 'report.md').write_text('\n'.join(lines) + '\n')
-    print(json.dumps({'by_method': by_method, 'by_method_and_route': by_method_route}, indent=2), flush=True)
+    print(json.dumps({'by_method': by_method, 'paired_statistics': paired_stats, 'inference_latency_ms': latency}, indent=2), flush=True)
 
 
 if __name__ == '__main__':
