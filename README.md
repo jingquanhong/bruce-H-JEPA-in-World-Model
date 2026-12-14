@@ -160,6 +160,34 @@ Frozen weights (no retraining) evaluated on 8 unseen OOD scenarios × 8 fresh se
 - **Per-Scenario Highlights**: On 7 of 8 unseen scenarios (`56 / 56` trials), `hierarchy` achieved **100.0%** success (`ood_pyramid_low`, `ood_trapezoid_low_friction`, `ood_round_tri_push_low`, `ood_trapezoid_high`, `ood_chamfered_high`, `ood_roof_offset_high`, `ood_double_low_friction_high`). Across all **32 high-obstacle OOD** trials (`trapezoid`, `chamfered`, `roof_offset`, `double_low_friction`), `hierarchy` achieved **32 / 32 (100.0%)** with **0 falls**, whereas `rule` dropped to **28 / 32 (87.5%)** with **4 `tilt_over15` falls** (`ood_trapezoid_high` `6/8`, `ood_roof_offset_high` `6/8`). The single weakness of both learned world models (`hierarchy` and `flat`) occurred on `ood_stair_pair_low` (`2 / 8` vs `rule` `8 / 8`, 6 `actuator_guard` trips), where unseen multi-step geometry triggered torque limits (`low_cross` McNemar 2-sided $p = 0.0312$).
 - **Paired Statistical Tests (`hierarchy` vs `rule`)**: On matched seed pairs, `hierarchy` significantly lowers peak torso tilt compared to `rule` — **overall paired $t$-test $p = 0.0340$** ($p < 0.05$) and **high-obstacle paired $t$-test $p = 0.0360$** ($p < 0.05$). Overall success rate McNemar 2-sided $p = 0.7539$; high-obstacle success rate McNemar 1-sided $p = 0.0625$ (2-sided $p = 0.1250$); `tilt_over15` fall avoidance (0 vs 4) 1-sided $p = 0.0625$. Earlier 30-run calibrated diagnostic results remain archived in `results_summary/zeroshot_ood_v2/report.md`.
 
+#### Zero-Shot Unseen Obstacle Shape Rollout Videos (Frozen H-JEPA)
+
+Representative rollouts of frozen **H-JEPA (`hierarchy`)** encountering **unseen obstacle geometries and physical perturbations** (no retraining or weight fine-tuning). Inline previews are animated GIFs (`2×` speed for `cross`, `5×` speed for `bypass`), with direct links to full-resolution `.mp4` recordings under [`results_summary/zeroshot_ood192_v1/videos/`](results_summary/zeroshot_ood192_v1/videos/):
+
+**Unseen Low-Obstacle Crossing (`cross`, 2× GIF preview)**
+
+| Pyramid (`ood_pyramid_low`, `s96001`) | Double-Step Stair Pair (`ood_stair_pair_low`, `s96023`) |
+|---|---|
+| ![Pyramid OOD Crossing](results_summary/zeroshot_ood192_v1/videos/ood_pyramid_low_hjepa.gif) | ![Double-Step Stair OOD Crossing](results_summary/zeroshot_ood192_v1/videos/ood_stair_pair_low_hjepa.gif) |
+| Route: `cross` · `9.1 s` · Max tilt `8.8°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_pyramid_low_hjepa.mp4) | Route: `cross` · `9.1 s` · Max tilt `10.1°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_stair_pair_low_hjepa.mp4) |
+
+| Trapezoid + Low Friction `mu=0.50` (`s96041`) | Rounded Triangle + `3.5 N` Push (`s96061`) |
+|---|---|
+| ![Trapezoid Low Friction OOD Crossing](results_summary/zeroshot_ood192_v1/videos/ood_trapezoid_low_friction_hjepa.gif) | ![Rounded Triangle Lateral Push OOD Crossing](results_summary/zeroshot_ood192_v1/videos/ood_round_tri_push_low_hjepa.gif) |
+| Route: `cross` · `9.1 s` · Max tilt `8.78°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_trapezoid_low_friction_hjepa.mp4) | Route: `cross` · `9.0 s` · Max tilt `9.97°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_round_tri_push_low_hjepa.mp4) |
+
+**Unseen High-Obstacle Autonomous Bypass (`bypass`, 5× GIF preview)**
+
+| High Trapezoid (`s96085`, `Rule` failed `tilt_over15`) | Chamfered High Obstacle (`s96101`) |
+|---|---|
+| ![High Trapezoid OOD Bypass](results_summary/zeroshot_ood192_v1/videos/ood_trapezoid_high_hjepa.gif) | ![Chamfered High OOD Bypass](results_summary/zeroshot_ood192_v1/videos/ood_chamfered_high_hjepa.gif) |
+| Route: `bypass` · `48.2 s` · Max tilt `7.82°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_trapezoid_high_hjepa.mp4) | Route: `bypass` · `43.6 s` · Max tilt `8.0°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_chamfered_high_hjepa.mp4) |
+
+| Offset Pitched Roof (`s96123`, `Rule` failed `tilt_over15`) | Double-Step High + Low Friction `mu=0.50` (`s96141`) |
+|---|---|
+| ![Offset Roof OOD Bypass](results_summary/zeroshot_ood192_v1/videos/ood_roof_offset_high_hjepa.gif) | ![Double-Step Low Friction High OOD Bypass](results_summary/zeroshot_ood192_v1/videos/ood_double_low_friction_high_hjepa.gif) |
+| Route: `bypass` · `44.3 s` · Max tilt `8.13°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_roof_offset_high_hjepa.mp4) | Route: `bypass` · `43.8 s` · Max tilt `8.84°` · [Full MP4](results_summary/zeroshot_ood192_v1/videos/ood_double_low_friction_high_hjepa.mp4) |
+
 ### Frozen Paired Micro-Control Benchmark (192 runs)
 
 Summary from the 192-run paired evaluation (`results_summary/reliability64_report_v1/report.json`):
