@@ -10,6 +10,7 @@ from tools.project_paths import relocate as relocate_recorded_paths
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import numpy as np
@@ -28,9 +29,13 @@ def _install_envelope(envelope_folder, bypass_time_cost=3.5):
             super().__init__(folder, architecture, envelope_folder)
 
     def risk_score(predictions, actions):
+        ablation = os.environ.get('BRUCE_HJEPA_ABLATION', 'none')
         base, uncertainty = original_score(predictions, actions)
         p = predictions['prefix_envelope']
-        upper = p.mean(0) + p.std(0) + predictions['prefix_calibration']
+        if ablation == 'no_uncertainty':
+            upper = p.mean(0) + predictions['prefix_calibration']
+        else:
+            upper = p.mean(0) + p.std(0) + predictions['prefix_calibration']
         speed = np.maximum(upper[:, 0] - 8., 0.) / .5
         tilt = np.maximum(upper[:, 1] - 10., 0.) / 5.
         bypass_mask = (np.asarray(actions)[:, 14] > 0.5).astype(np.float64)
@@ -43,13 +48,22 @@ def _install_envelope(envelope_folder, bypass_time_cost=3.5):
 
 def main():
     parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument('--method', choices=('rule', 'flat', 'hierarchy'), default='hierarchy')
+    parser.add_argument('--method', choices=('rule', 'flat', 'hierarchy', 'ppo'), default='hierarchy')
     parser.add_argument('--models', type=Path, required=True)
     parser.add_argument('--route-models', type=Path, required=True)
     parser.add_argument('--route-envelope', type=Path, required=True)
     parser.add_argument('--bypass-time-cost', type=float, default=3.5)
     parser.add_argument('--minimum-duration', type=float, default=0.)
+    parser.add_argument('--ppo-policy', type=Path, default=None)
     args, rest = parser.parse_known_args()
+
+    if args.method == 'ppo':
+        from bruce_ppo_highlevel import DEFAULT_PPO_MODEL, run_ppo_sim_episode
+        arg_path = Path(rest[rest.index('--arguments') + 1])
+        out_path = Path(rest[rest.index('--out') + 1])
+        policy_path = args.ppo_policy or DEFAULT_PPO_MODEL
+        run_ppo_sim_episode(arg_path, out_path, policy_path, stochastic=False)
+        return
 
     original_runtime, original_score = _install_envelope(args.route_envelope, args.bypass_time_cost)
     original_bypass_cls = common.executor.LateralCaptureBypass

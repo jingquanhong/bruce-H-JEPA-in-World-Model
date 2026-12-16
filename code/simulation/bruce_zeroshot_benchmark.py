@@ -296,6 +296,8 @@ def _run_one(task):
             '--route-envelope', str(task['route_envelope']),
             '--bypass-time-cost', str(task['bypass_time_cost']),
         ]
+        if task.get('ppo_policy') is not None:
+            cmd.extend(['--ppo-policy', str(task['ppo_policy'])])
         proc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         task['log_path'].write_text(proc.stdout)
         returncode = proc.returncode
@@ -352,8 +354,9 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--suite', choices=('quick10', 'paired192'), default='paired192')
     parser.add_argument('--seeds-per-scenario', type=int, default=8)
-    parser.add_argument('--methods', nargs='+', choices=('hierarchy', 'flat', 'rule'),
+    parser.add_argument('--methods', nargs='+', choices=('hierarchy', 'flat', 'rule', 'ppo'),
                         default=['hierarchy', 'flat', 'rule'])
+    parser.add_argument('--ppo-policy', type=Path, default=None)
     parser.add_argument('--scenarios', nargs='+')
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--bypass-time-cost', type=float, default=3.5)
@@ -425,6 +428,7 @@ def main():
                     'route_models': args.route_models,
                     'route_envelope': args.route_envelope,
                     'bypass_time_cost': args.bypass_time_cost,
+                    'ppo_policy': args.ppo_policy,
                 })
 
     records = []
@@ -458,7 +462,7 @@ def main():
         for s in selected
     }
     paired_stats = {}
-    if set(args.methods) == {'hierarchy', 'flat', 'rule'}:
+    if {'hierarchy', 'flat', 'rule'}.issubset(set(args.methods)):
         paired_stats = {
             'overall': paired_tests(records),
             'low_cross': paired_tests([r for r in records if r['expected_route'] == 'cross']),
@@ -501,12 +505,14 @@ def main():
             f"| `{method}` | {m['successes']} | {m['trials']} | {m['success_rate']:.1%} | {ci} | "
             f"{m['route_match_count']}/{m['trials']} ({m['route_match_rate']:.1%}) | {m['tilt_over15_count']} | {tilt} |"
         )
+    m_headers = ' | '.join(f'`{m}`' for m in args.methods)
+    m_sep = ' | '.join(['---'] * len(args.methods))
     lines.extend([
         '',
         '## Breakdown by Unseen OOD Scenario',
         '',
-        '| Scenario | Expected Route | H-JEPA | Flat-JEPA | Rule |',
-        '|---|---|---|---|---|',
+        f'| Scenario | Expected Route | {m_headers} |',
+        f'|---|---|{m_sep}|',
     ])
     for s in selected:
         row_cells = []

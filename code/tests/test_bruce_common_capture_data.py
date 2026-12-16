@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 import bruce_common_capture_skill_data as data
 
-P = Path(__file__).resolve().parents[1] / 'output/bruce_hjepa_finish_20261206'
+P = Path(__file__).resolve().parents[2] / 'results/experiments/bruce_hjepa_finish_20261206'
 
 
 class CommonCaptureDataTests(unittest.TestCase):

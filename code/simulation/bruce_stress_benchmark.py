@@ -137,7 +137,8 @@ def paired_tests(records):
         by_cond.setdefault(r['condition_id'], {})[r['method']] = r
     cond_ids = sorted(by_cond)
     results = {}
-    for baseline in ('rule', 'flat'):
+    baselines = [b for b in ('rule', 'flat', 'ppo') if all(b in by_cond[c] for c in cond_ids)]
+    for baseline in baselines:
         h_ok = [by_cond[c]['hierarchy']['success'] for c in cond_ids]
         b_ok = [by_cond[c][baseline]['success'] for c in cond_ids]
         disc_h_win = sum(1 for h, b in zip(h_ok, b_ok) if h and not b)

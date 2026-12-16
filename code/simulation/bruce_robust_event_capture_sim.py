@@ -7,7 +7,7 @@ offered terminal DCM lies in the future support set and satisfies the original
 """
 
 from tools.project_paths import relocate as relocate_recorded_paths
-import copy,json
+import copy,json,os
 from pathlib import Path
 import sys
 import numpy as np
@@ -38,7 +38,15 @@ class PhaseAwareRuntime(margin.MarginRuntime):
         tilt=np.where(remaining[None],fine_tilt,coarse_tilt)
         tracking=np.mean(((end[...,31:37]-actions[None,:,:6])/.02)**2,-1)
         contacts=np.maximum(.8-end[...,23:25],0).sum(-1)
-        cost=capture+.15*speed+.2*tilt+.1*tracking+contacts
+        dur=np.maximum(actions[:,10],.20)
+        init_y=np.stack([fine[:,:,0,32],fine[:,:,0,35]],axis=-1)
+        targ_y=np.stack([actions[:,1],actions[:,4]],axis=-1)[None,:,:]
+        v_lat=np.linalg.norm(targ_y-init_y,axis=-1)/dur[None,:]
+        swing_effort=np.where(remaining[None]&(actions[None,:,15]>.5),(v_lat/.08)**2,0.)
+        dq_excess=np.maximum(np.abs(fine[...,10:20]).max((-1,-2))-6.5,0.)/1.5
+        act_pen=dq_excess**2
+        w_eff=float(os.environ.get('BRUCE_REMAINING_SWING_EFFORT_W','0.35'))
+        cost=capture+.15*speed+.2*tilt+.1*tracking+contacts+w_eff*swing_effort+.15*act_pen
         uncertainty=cost.std(0)
         return cost.mean(0)+uncertainty,uncertainty
 
