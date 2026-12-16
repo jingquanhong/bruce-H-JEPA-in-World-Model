@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+  "tolerances": {
+    "max_observed_foot_x_rmse_m": 0.01,
+    "max_observed_foot_z_rmse_m": 0.005,
+    "max_rollout_tilt_rmse_deg": 3.0,
+    "max_rollout_foot_x_rmse_m": 0.015,
+    "max_rollout_foot_z_rmse_m": 0.01
+  },
+  "checks": {
+    "observed_foot_x": true,
+    "observed_foot_z": true,
+    "rollout_tilt": true,
+    "rollout_foot_x": true,
+    "foot_prediction_beats_constant_velocity": true,
+    "rollout_foot_z": true
+  },
+  "allow_offline_selection": true,
+  "validation_horizon_s": 0.24,
+  "hardware_execution_approved": false,
+  "ood_test_performed": false
+}

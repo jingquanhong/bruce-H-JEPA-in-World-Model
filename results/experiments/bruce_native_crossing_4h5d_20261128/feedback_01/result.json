@@ -1,0 +1,44 @@
+{
+  "mode": "cross",
+  "outcome": "physical_termination",
+  "success": false,
+  "time_s": 3.7799999999998053,
+  "max_tilt_deg": 11.496254920959473,
+  "trial_complete": false,
+  "obstacle": {
+    "width_y_m": 0.5,
+    "depth_x_m": 0.05,
+    "height_z_m": 0.04,
+    "near_face_x_m": 0.08
+  },
+  "planner": {
+    "clearance_m": 0.03,
+    "landing_margin_m": 0.065,
+    "transfer_s": 1.0,
+    "swing_s": 0.6,
+    "middle_s": 0.2,
+    "profile": "plateau"
+  },
+  "preview_feedback_gain": 1.0,
+  "backend": "cpu",
+  "metrics": {
+    "max_motor_speed_rad_s": 9.417445182800293,
+    "max_motor_current_A": 15.599570274353027,
+    "max_root_control_force": 0.0,
+    "obstacle_contact": false,
+    "final_foot_rear_x_m": [
+      -0.021141476929187775,
+      0.1756293773651123
+    ],
+    "required_foot_rear_x_m": 0.135
+  },
+  "qp_status_counts": {
+    "solved": 1890
+  },
+  "hardware_actuated": false,
+  "no_base_support": true,
+  "controller": "Exact saved native low-level math, private arrays; truth-state nominal physics test",
+  "limitation": "Nominal simulator state feedback; not a real estimator or deployment qualification",
+  "wall_s": 9.277238502000273,
+  "native_source": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_5cm_deployment_20261127/native_reference_test"
+}

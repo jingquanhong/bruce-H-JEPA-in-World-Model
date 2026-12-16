@@ -1,0 +1,356 @@
+{
+  "protocol": {
+    "checkpoint_sha256": {
+      "hierarchy": "689772a910278170e3b5d0e995283ffa4ee1f800d4323cbcdd2f7d588744d85f",
+      "flat": "45de52a63734ede25711a675e1baca812784a875d6d24b2ac7ef0fbb42bba33f"
+    },
+    "role": "Additional mechanism hypothesis on existing isolatedval, prompted by recorded phase mismatch; not unseen test",
+    "change": "Do not stall imagined future phase using point-estimated future contact; actual execution gates unchanged",
+    "prior_feedback_gate_failed": true,
+    "quality_thresholds_unchanged": {
+      "min_relative_foot_RMSE_drop": 0.2,
+      "max_foot_RMSE_m": 0.02,
+      "min_contact_accuracy": 0.9
+    },
+    "physical_test_allowed_only_if_both_new_variant_forecast_gates_pass": true,
+    "source_sha256": {
+      "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_nominal_phase_audit.py": "4420c0a6623a06f4f454fe92495917f6509e9d7fc9edc2d6d07e04db591cbd22",
+      "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/nominal_phase_imagination.py": "b045beae6774ef45a1e046cc24164275e6fdb67ca0c44d54c95279a87ae4fb80"
+    },
+    "actual_guard_modification": false,
+    "model_refit": false,
+    "physical_trials": 0
+  },
+  "records": [
+    {
+      "model": "hierarchy",
+      "parent": "box_h04_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0006374290813213668,
+          0.0016088712370597171,
+          0.0007743512850896425
+        ],
+        [
+          0.0022155952443967905,
+          0.00011493613667803319,
+          0.00013417615527772886
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.9645833333333333,
+      "actual_right_onset": 0.612,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "hierarchy",
+      "parent": "box_h04_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0008938836527269161,
+          0.0005681373361370472,
+          5.5684333095784974e-05
+        ],
+        [
+          0.00031690128321613736,
+          6.099265401669495e-05,
+          4.916023616062946e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "hierarchy",
+      "parent": "box_h05_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0004891604882275891,
+          0.0016152258430298591,
+          0.0010780857851589844
+        ],
+        [
+          0.002481828248040358,
+          0.00011375684540993326,
+          0.00017140245893058667
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.9604166666666667,
+      "actual_right_onset": 0.616,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "hierarchy",
+      "parent": "box_h05_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0009391030147815312,
+          0.0005990610198861149,
+          3.862147914321438e-05
+        ],
+        [
+          0.0002724641140940535,
+          6.210455602312916e-05,
+          4.712524662856791e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "hierarchy",
+      "parent": "box_h06_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0006820926380083119,
+          0.001487661669184872,
+          0.0012462302508184366
+        ],
+        [
+          0.0017139726368733633,
+          0.00021510990742567662,
+          0.00020861917687414202
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "hierarchy",
+      "parent": "box_h06_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0009020342972358271,
+          0.0005981130258657705,
+          3.917666121805954e-05
+        ],
+        [
+          0.0002753346362707799,
+          6.261387300490524e-05,
+          4.8661755859761175e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h04_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0003037090875367349,
+          1.1542229098837371e-05,
+          5.778281840528231e-05
+        ],
+        [
+          0.00031357704798253987,
+          0.0006897101752958664,
+          5.28388503166561e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.9645833333333333,
+      "actual_right_onset": 0.612,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h04_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          6.369315920308998e-05,
+          8.140333391124144e-05,
+          7.445206769217489e-05
+        ],
+        [
+          0.0011809366604468104,
+          8.620331999035607e-05,
+          1.3539288660627187e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h05_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.00013533750108172832,
+          0.00032832264371869725,
+          4.724057448191665e-05
+        ],
+        [
+          0.001523232275829551,
+          0.00047947181607029405,
+          0.00010029485088715323
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.9604166666666667,
+      "actual_right_onset": 0.616,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h05_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0002318637221810284,
+          0.00028533763790666167,
+          3.047576218106404e-05
+        ],
+        [
+          0.0005390080042699699,
+          0.000256084044746623,
+          2.080383726023443e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h06_s27004",
+      "strategy": "cross",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.00013210380665363417,
+          0.0007168452563525222,
+          0.0003560028551436939
+        ],
+        [
+          0.0024038177065260234,
+          9.813589451743687e-05,
+          9.478316903272994e-05
+        ]
+      ],
+      "contact_correct": 22,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    },
+    {
+      "model": "flat",
+      "parent": "box_h06_s27004",
+      "strategy": "bypass",
+      "valid": true,
+      "foot_xyz_mse": [
+        [
+          0.0002738462081206931,
+          0.0002664269921543367,
+          0.00018300816596521547
+        ],
+        [
+          0.0006274500497956094,
+          0.0003220045490157836,
+          3.330160380137506e-05
+        ]
+      ],
+      "contact_correct": 24,
+      "contact_total": 24,
+      "phase_accuracy": 0.96875,
+      "actual_right_onset": 0.608,
+      "predicted_right_onset": 0.594,
+      "replay_error": 4.163336342344337e-17,
+      "actual_support_guard_preserved": true
+    }
+  ],
+  "metrics": {
+    "hierarchy": {
+      "complete_branches": 6,
+      "right_foot_center_RMSE_m": 0.048738969859837764,
+      "left_foot_center_RMSE_m": 0.037781730958187695,
+      "max_foot_RMSE_m": 0.048738969859837764,
+      "contact_accuracy": 1.0,
+      "phase_accuracy": 0.9666666666666667,
+      "relative_parent_feedback_foot_error_drop": 0.4466362006601944
+    },
+    "flat": {
+      "complete_branches": 6,
+      "right_foot_center_RMSE_m": 0.024424693180565418,
+      "left_foot_center_RMSE_m": 0.03837358714976931,
+      "max_foot_RMSE_m": 0.03837358714976931,
+      "contact_accuracy": 0.9861111111111112,
+      "phase_accuracy": 0.9666666666666667,
+      "relative_parent_feedback_foot_error_drop": -0.6654546597356668
+    }
+  },
+  "gate": {
+    "hierarchy": false,
+    "flat": false
+  },
+  "further_physical_tests_allowed": false,
+  "val_only": true,
+  "model_fitted": false,
+  "new_policy_validated": false,
+  "actual_support_guards_changed": false,
+  "caveat": "Nominal hypothetical phase may differ if real contact gates wait; this diagnostic is not an execution safety certificate"
+}

@@ -1,0 +1,91 @@
+{
+  "completed_local_date": "2026-12-12",
+  "canonical_root": "/home/user/桌面/H-JEPA",
+  "removed_project_aliases": [
+    "H-JEPA-main",
+    "H-JEPA-main."
+  ],
+  "removed_internal_aliases": [
+    "code/scripts",
+    "code/output",
+    "code/simulation/data/bruce"
+  ],
+  "legacy_metadata_translated_only_in_memory": true,
+  "model_and_report_hashes_unchanged": 241,
+  "readable_training_episodes": 90,
+  "tests_passed": 6,
+  "broken_links": 0,
+  "replays": [
+    {
+      "id": "canonical_path_cross_01",
+      "run": "/home/user/桌面/H-JEPA/results/runs/canonical_path_cross_01",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.059999999999695,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 2,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        0,
+        2
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 95.54563903808594,
+      "max_tilt_deg": 9.436472018857941,
+      "max_speed_rad_s": 9.605367660522461
+    },
+    {
+      "id": "canonical_path_bypass_01",
+      "run": "/home/user/桌面/H-JEPA/results/runs/canonical_path_bypass_01",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 44.00000000000781,
+      "cycles": 10,
+      "replanning_decisions": 11,
+      "learned_replanning_decisions": 11,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 321.3578186035156,
+      "max_tilt_deg": 8.738468435779591,
+      "max_speed_rad_s": 8.190790176391602
+    }
+  ],
+  "new_independent_samples": 0,
+  "whole_research_complete": false,
+  "PPO": false,
+  "hardware": false
+}

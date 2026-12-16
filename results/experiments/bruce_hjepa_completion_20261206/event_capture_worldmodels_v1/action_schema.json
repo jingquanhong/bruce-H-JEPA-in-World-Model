@@ -1,0 +1,99 @@
+{
+  "schema": "prepared_rolling_step_remaining_v2",
+  "action_fields": [
+    "right_target_x_m",
+    "right_target_y_m",
+    "right_target_z_m",
+    "left_target_x_m",
+    "left_target_y_m",
+    "left_target_z_m",
+    "COM_height_m",
+    "transfer_s",
+    "first_swing_s",
+    "middle_s",
+    "second_swing_s",
+    "clearance_m",
+    "lateral_capture_margin_m",
+    "forward_capture_margin_m",
+    "forward_flag",
+    "cross_flag",
+    "observed_near_x_m",
+    "observed_far_x_m",
+    "observed_y_min_m",
+    "observed_y_max_m",
+    "observed_height_m",
+    "touchdown_press_m",
+    "rolling_contact_WBC_flag",
+    "recovery_IMU_flag"
+  ],
+  "physical_state_fields": [
+    "q0_rad",
+    "q1_rad",
+    "q2_rad",
+    "q3_rad",
+    "q4_rad",
+    "q5_rad",
+    "q6_rad",
+    "q7_rad",
+    "q8_rad",
+    "q9_rad",
+    "dq0_rad_s",
+    "dq1_rad_s",
+    "dq2_rad_s",
+    "dq3_rad_s",
+    "dq4_rad_s",
+    "dq5_rad_s",
+    "dq6_rad_s",
+    "dq7_rad_s",
+    "dq8_rad_s",
+    "dq9_rad_s",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "right_contact",
+    "left_contact",
+    "COM_x",
+    "COM_y",
+    "COM_z",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "right_ankle_x",
+    "right_ankle_y",
+    "right_ankle_z",
+    "left_ankle_x",
+    "left_ankle_y",
+    "left_ankle_z",
+    "gravity_projection_x",
+    "gravity_projection_y",
+    "upright_cosine"
+  ],
+  "coordinates": "Measured ankle-mean local origin,world axes",
+  "train_target_coverage": {
+    "cross_level2": {
+      "windows": 4,
+      "complete_horizon_windows": 4
+    },
+    "forward_level2": {
+      "windows": 72,
+      "complete_horizon_windows": 72
+    },
+    "lateral_level2": {
+      "windows": 153,
+      "complete_horizon_windows": 153
+    },
+    "cross_level3": {
+      "windows": 4,
+      "complete_horizon_windows": 0
+    },
+    "forward_level3": {
+      "windows": 72,
+      "complete_horizon_windows": 49
+    },
+    "lateral_level3": {
+      "windows": 153,
+      "complete_horizon_windows": 153
+    }
+  },
+  "known_configuration_not_hidden_plant": true
+}

@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "knee08_bounded",
+      "arguments": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee08_bounded_arguments.json",
+      "run": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee08_bounded",
+      "worker": "bruce_reachable_detour.py"
+    },
+    {
+      "id": "knee07_bounded",
+      "arguments": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee07_bounded_arguments.json",
+      "run": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee07_bounded",
+      "worker": "bruce_reachable_detour.py"
+    },
+    {
+      "id": "knee07_tracking0",
+      "arguments": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee07_tracking0_arguments.json",
+      "run": "output/bruce_hjepa_thesis_20261204/reachable_detour_development_v1/knee07_tracking0",
+      "worker": "bruce_observed_recovery_detour.py"
+    }
+  ],
+  "role": "reach-limited capture and remove positive tracking compensation;development only",
+  "hardware": false,
+  "PPO": false
+}

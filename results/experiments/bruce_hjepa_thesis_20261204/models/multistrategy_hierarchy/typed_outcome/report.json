@@ -1,0 +1,257 @@
+{
+  "checkpoint_sha256": "c8dd94849cde4333f47fa94cf6f7f337184b090c1aa28e5857b4f927ffe1d076",
+  "source_audit_sha256": "7efd11bb46d86bf284311476d3724b6032a1beaa8a13c55a04dcfc13b2f4283a",
+  "training_samples": 18,
+  "validation_samples": 4,
+  "training_positive_count": 6,
+  "validation_positive_count": 0,
+  "validation_brier": 0.1462251805171444,
+  "validation_scores": [
+    0.49588791968114115,
+    0.4940344035385636,
+    0.2184906992687222,
+    0.21722733630058647
+  ],
+  "limitations": [
+    "Very small typed-strategy training set",
+    "Validation has no successful episodes; cannot establish calibration or choose thresholds",
+    "0.24s dynamics prediction; complete-option outcome is separately supervised, not long-horizon physical imagination"
+  ],
+  "regularization_C_fixed": 0.1,
+  "train": [
+    {
+      "group": "typed_train_box_h4_s21001",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        1,
+        1
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.0028392650462962963
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h6_s21001",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.003996672453703704
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h8_s21001",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.03001121238425926
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h4_s21002",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        1,
+        1
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.005750868055555556
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h6_s21002",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.028284143518518517
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h8_s21002",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.022090205439814815
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h4_s21003",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        1,
+        1
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.12878870081018517
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h6_s21003",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.00146484375
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_train_box_h8_s21003",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.1338794849537037
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    }
+  ],
+  "val": [
+    {
+      "group": "typed_val_box_h4_s21004",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.1379937065972222
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    },
+    {
+      "group": "typed_val_box_h8_s21004",
+      "strategies": [
+        "cross",
+        "bypass"
+      ],
+      "outcomes": [
+        0,
+        0
+      ],
+      "rejected": [],
+      "prefix_identical": true,
+      "RGB_bit_identical": false,
+      "shared_history_used_for_all_candidates": true,
+      "RGB_codec_difference_mae": [
+        0.0,
+        0.1330837673611111
+      ],
+      "decision_clock": 2.0,
+      "future_physics_used": false
+    }
+  ],
+  "test_used": false
+}

@@ -1,0 +1,64 @@
+{
+  "mujoco_hierarchy_long": {
+    "candidate_shape": [
+      4,
+      48,
+      130
+    ],
+    "predictions": {
+      "1": [
+        4,
+        12,
+        99
+      ],
+      "2": [
+        4,
+        12,
+        99
+      ],
+      "3": [
+        4,
+        12,
+        99
+      ]
+    },
+    "independent_forecast_within_fp32_tolerance": true,
+    "max_abs_difference": {
+      "1": 9.5367431640625e-07,
+      "2": 1.1920928955078125e-06,
+      "3": 1.1920928955078125e-06
+    },
+    "comparison_tolerance": {
+      "atol": 5e-05,
+      "rtol": 1e-05
+    },
+    "future_physics_used": false,
+    "future_observations_used": false,
+    "feedback_source": "trained fine/coarse decoders with velocity interpolation"
+  },
+  "mujoco_flat_long": {
+    "candidate_shape": [
+      4,
+      48,
+      130
+    ],
+    "predictions": {
+      "1": [
+        4,
+        48,
+        99
+      ]
+    },
+    "independent_forecast_within_fp32_tolerance": true,
+    "max_abs_difference": {
+      "1": 2.4318695068359375e-05
+    },
+    "comparison_tolerance": {
+      "atol": 5e-05,
+      "rtol": 1e-05
+    },
+    "future_physics_used": false,
+    "future_observations_used": false,
+    "feedback_source": "trained fine forecast through .96s"
+  }
+}

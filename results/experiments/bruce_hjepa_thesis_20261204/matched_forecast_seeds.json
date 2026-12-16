@@ -1,0 +1,101 @@
+{
+  "conditions": "same original 29-episode dataset, 40 epochs, same short forecast horizons",
+  "results": [
+    {
+      "method": "hierarchy_experiment",
+      "seed": 42,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/last.pt",
+      "val_foot_x_max_rmse_m": 0.006585855962088379,
+      "rmse": {
+        "base_x_m": 0.008392533483528662,
+        "tilt_deg": 0.5753992489857329,
+        "right_rear_x_m": 0.006003522422026405,
+        "left_rear_x_m": 0.006198719373179486,
+        "right_front_x_m": 0.006041336341274366,
+        "left_front_x_m": 0.006585855962088379,
+        "right_bottom_z_m": 0.002936317947641355,
+        "left_bottom_z_m": 0.004009406443379742
+      }
+    },
+    {
+      "method": "hierarchy_experiment",
+      "seed": 43,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/hierarchy_experiment/l3_seed43/last.pt",
+      "val_foot_x_max_rmse_m": 0.0058404787298907,
+      "rmse": {
+        "base_x_m": 0.009830817980932646,
+        "tilt_deg": 0.6216347625654909,
+        "right_rear_x_m": 0.0049321673804279525,
+        "left_rear_x_m": 0.0058404787298907,
+        "right_front_x_m": 0.005006057758736531,
+        "left_front_x_m": 0.005659883323719335,
+        "right_bottom_z_m": 0.003729229348785772,
+        "left_bottom_z_m": 0.004625211538886415
+      }
+    },
+    {
+      "method": "hierarchy_experiment",
+      "seed": 44,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/hierarchy_experiment/l3_seed44/last.pt",
+      "val_foot_x_max_rmse_m": 0.00933598098928372,
+      "rmse": {
+        "base_x_m": 0.006369988803507785,
+        "tilt_deg": 0.5215891414313417,
+        "right_rear_x_m": 0.00933598098928372,
+        "left_rear_x_m": 0.007247350438085382,
+        "right_front_x_m": 0.009322682197601549,
+        "left_front_x_m": 0.006689891600059767,
+        "right_bottom_z_m": 0.0034364884121501973,
+        "left_bottom_z_m": 0.003949558026779051
+      }
+    },
+    {
+      "method": "flat_experiment",
+      "seed": 42,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/flat_experiment/l1_seed42/last.pt",
+      "val_foot_x_max_rmse_m": 0.0052073528776259955,
+      "rmse": {
+        "base_x_m": 0.007393848872600299,
+        "tilt_deg": 0.5670548551392902,
+        "right_rear_x_m": 0.004894438974642178,
+        "left_rear_x_m": 0.0052073528776259955,
+        "right_front_x_m": 0.004930940293585825,
+        "left_front_x_m": 0.004936269521381698,
+        "right_bottom_z_m": 0.0031676352523613105,
+        "left_bottom_z_m": 0.003465190788584056
+      }
+    },
+    {
+      "method": "flat_experiment",
+      "seed": 43,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/flat_experiment/l1_seed43/last.pt",
+      "val_foot_x_max_rmse_m": 0.006616078588063772,
+      "rmse": {
+        "base_x_m": 0.006034229691898999,
+        "tilt_deg": 0.5998652432315745,
+        "right_rear_x_m": 0.006616078588063772,
+        "left_rear_x_m": 0.0060424679792521665,
+        "right_front_x_m": 0.00651858274861174,
+        "left_front_x_m": 0.005361840119769183,
+        "right_bottom_z_m": 0.0027722582007487177,
+        "left_bottom_z_m": 0.003971125345921156
+      }
+    },
+    {
+      "method": "flat_experiment",
+      "seed": 44,
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/models/flat_experiment/l1_seed44/last.pt",
+      "val_foot_x_max_rmse_m": 0.007356724862476293,
+      "rmse": {
+        "base_x_m": 0.004476141436671417,
+        "tilt_deg": 0.4160652872542708,
+        "right_rear_x_m": 0.006182301158426351,
+        "left_rear_x_m": 0.007356724862476293,
+        "right_front_x_m": 0.0061968389240596436,
+        "left_front_x_m": 0.006555502826346422,
+        "right_bottom_z_m": 0.002796507009654621,
+        "left_bottom_z_m": 0.0038813334713730116
+      }
+    }
+  ]
+}

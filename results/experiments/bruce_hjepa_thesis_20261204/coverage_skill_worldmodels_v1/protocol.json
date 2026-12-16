@@ -1,0 +1,50 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_coverage_skill_training.py": "d4c7c5570e35d82ae1b5d87fd98a6703d57482fbef913dfcc92d7b31c3cfd764",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_coverage_skill_prepare.py": "dcfeeb78ad075268f17d14e8f6aae717b3eb741603d57251118e22cfde6e6f50",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_masked_skill_training.py": "7557895cee3a71251c4a0b96957ea22439100eb2c73065f60fb103f48c105721",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/controller_profile_blocks.py": "7942dd7d6c2164035fb4cb47141377f10b54f4392b66eef887ccfd5e70b2f6d4",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/proprio_skill_blocks.py": "7c69349e4caee37e038c3417ddec6c6f261516d9ff918b365a6722a52cc9d4a5",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/skill_block_predictor.py": "3b3ef3ee8c60593375a5c4f6da0d7ff873e5b47f60efed9e55b4100950fb73fb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/current_controller_box_60.h5": "7b2f1a67a7e604a2363d9d6ae1c35172c79898f0882fbc2fc2cd5f0d51e7e2fb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/hierarchy/l3_seed42/last.pt": "8b5033bb0e1940d5101674e0f5cc07efeb892a032c224f32a850589e1ea4978c",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/physical_hierarchy_worldmodels_v2/flat/l1_seed42/last.pt": "a62b837c185aecbb31a7aca717bba7c9345900a31e45a6d2445fc4a2f554ef63"
+  },
+  "resampling_stages": 40,
+  "optimizer_steps": 1960,
+  "seed": 42,
+  "train45_val15_box_only": true,
+  "new_training_episodes27": true,
+  "new_validation_episodes9": true,
+  "previous_test_or_novel_shape_data_used": false,
+  "controller_profile_names": [
+    "terminal_polynomial",
+    "terminal_exponential",
+    "terminal_dcm",
+    "motion_aware_imu",
+    "final_capture_lateral_margin",
+    "diagonal_constrain_capture",
+    "diagonal_release_after_far",
+    "restore_unloaded_foot",
+    "wide_crossing_clearance",
+    "terminal_vertical_planned_hold",
+    "terminal_height_planned"
+  ],
+  "known_controller_fields_only": true,
+  "parent_encoders_frozen": true,
+  "parent_epoch_provenance114": true,
+  "no_success_outcome_loss": true,
+  "history20_per_episode": true,
+  "terminal_padding": false,
+  "fitting_current_controller_only": true,
+  "head_reinitialized": true,
+  "validation_gate": {
+    "max_foot_RMSE_first096_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "physical_evaluation_requires_predeclared_separate_protocol": true,
+  "default_promoted": false,
+  "PPO": false,
+  "hardware": false,
+  "whole_project_complete": false
+}

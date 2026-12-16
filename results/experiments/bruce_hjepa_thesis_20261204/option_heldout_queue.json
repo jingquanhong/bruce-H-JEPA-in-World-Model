@@ -1,0 +1,29 @@
+{
+  "cwd": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main",
+  "steps": [
+    {
+      "name": "mujoco_option_heldout",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout_protocol.json"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout.log",
+      "environment": {
+        "BRUCE_MUJOCO_CONTACT_TIME": ".01"
+      }
+    },
+    {
+      "name": "report_mujoco_option_heldout",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/report_mujoco_option_heldout.log"
+    }
+  ]
+}

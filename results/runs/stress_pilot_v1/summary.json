@@ -1,0 +1,437 @@
+{
+  "benchmark": "multistep_bypass_stress_v1",
+  "conditions": 6,
+  "n_noise": 4,
+  "n_push": 2,
+  "total_runs": 18,
+  "bypass_time_cost": 3.5,
+  "by_method": {
+    "hierarchy": {
+      "successes": 2,
+      "trials": 6,
+      "success_rate": 0.3333333333333333,
+      "wilson95_lower": 0.09677141110578041,
+      "wilson95_upper": 0.700006684861608,
+      "tilt_over15_count": 4,
+      "mean_max_tilt_deg": 14.018336323845839,
+      "mean_time_s": 32.41000000000318,
+      "failure_outcomes": {
+        "tilt_over15": 4
+      }
+    },
+    "flat": {
+      "successes": 2,
+      "trials": 6,
+      "success_rate": 0.3333333333333333,
+      "wilson95_lower": 0.09677141110578041,
+      "wilson95_upper": 0.700006684861608,
+      "tilt_over15_count": 4,
+      "mean_max_tilt_deg": 13.981265982450873,
+      "mean_time_s": 32.430000000003204,
+      "failure_outcomes": {
+        "tilt_over15": 4
+      }
+    },
+    "rule": {
+      "successes": 2,
+      "trials": 6,
+      "success_rate": 0.3333333333333333,
+      "wilson95_lower": 0.09677141110578041,
+      "wilson95_upper": 0.700006684861608,
+      "tilt_over15_count": 4,
+      "mean_max_tilt_deg": 13.487215758644354,
+      "mean_time_s": 31.04666666667028,
+      "failure_outcomes": {
+        "tilt_over15": 4
+      }
+    }
+  },
+  "by_method_and_group": {
+    "hierarchy": {
+      "noise_friction": {
+        "successes": 0,
+        "trials": 4,
+        "success_rate": 0.0,
+        "wilson95_lower": 0.0,
+        "wilson95_upper": 0.4898908364545973,
+        "tilt_over15_count": 4,
+        "mean_max_tilt_deg": 16.897365955445537,
+        "mean_time_s": 26.52500000000076,
+        "failure_outcomes": {
+          "tilt_over15": 4
+        }
+      },
+      "mid_detour_push": {
+        "successes": 2,
+        "trials": 2,
+        "success_rate": 1.0,
+        "wilson95_lower": 0.34238022750665303,
+        "wilson95_upper": 1.0,
+        "tilt_over15_count": 0,
+        "mean_max_tilt_deg": 8.260277060646441,
+        "mean_time_s": 44.18000000000803,
+        "failure_outcomes": {}
+      }
+    },
+    "flat": {
+      "noise_friction": {
+        "successes": 0,
+        "trials": 4,
+        "success_rate": 0.0,
+        "wilson95_lower": 0.0,
+        "wilson95_upper": 0.4898908364545973,
+        "tilt_over15_count": 4,
+        "mean_max_tilt_deg": 16.842457494556996,
+        "mean_time_s": 26.590000000000835,
+        "failure_outcomes": {
+          "tilt_over15": 4
+        }
+      },
+      "mid_detour_push": {
+        "successes": 2,
+        "trials": 2,
+        "success_rate": 1.0,
+        "wilson95_lower": 0.34238022750665303,
+        "wilson95_upper": 1.0,
+        "tilt_over15_count": 0,
+        "mean_max_tilt_deg": 8.258882958238633,
+        "mean_time_s": 44.11000000000794,
+        "failure_outcomes": {}
+      }
+    },
+    "rule": {
+      "noise_friction": {
+        "successes": 0,
+        "trials": 4,
+        "success_rate": 0.0,
+        "wilson95_lower": 0.0,
+        "wilson95_upper": 0.4898908364545973,
+        "tilt_over15_count": 4,
+        "mean_max_tilt_deg": 16.13321005344945,
+        "mean_time_s": 24.460000000001383,
+        "failure_outcomes": {
+          "tilt_over15": 4
+        }
+      },
+      "mid_detour_push": {
+        "successes": 2,
+        "trials": 2,
+        "success_rate": 1.0,
+        "wilson95_lower": 0.34238022750665303,
+        "wilson95_upper": 1.0,
+        "tilt_over15_count": 0,
+        "mean_max_tilt_deg": 8.195227169034165,
+        "mean_time_s": 44.22000000000808,
+        "failure_outcomes": {}
+      }
+    }
+  },
+  "paired_statistics": {
+    "hierarchy_vs_rule": {
+      "paired_conditions": 6,
+      "hierarchy_successes": 2,
+      "baseline_successes": 2,
+      "discordant_h_win": 0,
+      "discordant_baseline_win": 0,
+      "mcnemar_two_sided_p": 1.0,
+      "mcnemar_one_sided_p": 1.0,
+      "tilt_avoidance_discordant_h_win": 0,
+      "tilt_avoidance_discordant_baseline_win": 0,
+      "tilt_avoidance_mcnemar_two_sided_p": 1.0,
+      "tilt_avoidance_mcnemar_one_sided_p": 1.0,
+      "mean_tilt_hierarchy_deg": 14.018336323845839,
+      "mean_tilt_baseline_deg": 13.487215758644354,
+      "paired_t_tilt_one_sided_p": 0.8315651271943958,
+      "wilcoxon_tilt_one_sided_p": 0.90625
+    },
+    "hierarchy_vs_flat": {
+      "paired_conditions": 6,
+      "hierarchy_successes": 2,
+      "baseline_successes": 2,
+      "discordant_h_win": 0,
+      "discordant_baseline_win": 0,
+      "mcnemar_two_sided_p": 1.0,
+      "mcnemar_one_sided_p": 1.0,
+      "tilt_avoidance_discordant_h_win": 0,
+      "tilt_avoidance_discordant_baseline_win": 0,
+      "tilt_avoidance_mcnemar_two_sided_p": 1.0,
+      "tilt_avoidance_mcnemar_one_sided_p": 1.0,
+      "mean_tilt_hierarchy_deg": 14.018336323845839,
+      "mean_tilt_baseline_deg": 13.981265982450873,
+      "paired_t_tilt_one_sided_p": 0.5247072142153798,
+      "wilcoxon_tilt_one_sided_p": 0.6875
+    }
+  },
+  "records": [
+    {
+      "condition_id": "mid_detour_push_crenellated_bridge_v1_s91502",
+      "group": "mid_detour_push",
+      "seed": 91502,
+      "family": "crenellated_bridge_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.155915489101035,
+      "obstacle_contact": false,
+      "time_s": 43.980000000007784,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_crenellated_bridge_v1_s91502__flat"
+    },
+    {
+      "condition_id": "mid_detour_push_crenellated_bridge_v1_s91502",
+      "group": "mid_detour_push",
+      "seed": 91502,
+      "family": "crenellated_bridge_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.155013871958104,
+      "obstacle_contact": false,
+      "time_s": 44.02000000000783,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_crenellated_bridge_v1_s91502__hierarchy"
+    },
+    {
+      "condition_id": "mid_detour_push_crenellated_bridge_v1_s91502",
+      "group": "mid_detour_push",
+      "seed": 91502,
+      "family": "crenellated_bridge_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.115579923516917,
+      "obstacle_contact": false,
+      "time_s": 44.02000000000783,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_crenellated_bridge_v1_s91502__rule"
+    },
+    {
+      "condition_id": "mid_detour_push_triple_window_frame_v1_s91506",
+      "group": "mid_detour_push",
+      "seed": 91506,
+      "family": "triple_window_frame_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.361850427376229,
+      "obstacle_contact": false,
+      "time_s": 44.2400000000081,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_triple_window_frame_v1_s91506__flat"
+    },
+    {
+      "condition_id": "mid_detour_push_triple_window_frame_v1_s91506",
+      "group": "mid_detour_push",
+      "seed": 91506,
+      "family": "triple_window_frame_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.365540249334778,
+      "obstacle_contact": false,
+      "time_s": 44.340000000008224,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_triple_window_frame_v1_s91506__hierarchy"
+    },
+    {
+      "condition_id": "mid_detour_push_triple_window_frame_v1_s91506",
+      "group": "mid_detour_push",
+      "seed": 91506,
+      "family": "triple_window_frame_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": true,
+      "outcome": "crossing_success",
+      "route_selected": "bypass",
+      "max_tilt_deg": 8.274874414551414,
+      "obstacle_contact": false,
+      "time_s": 44.42000000000832,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/mid_detour_push_triple_window_frame_v1_s91506__rule"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91402",
+      "group": "noise_friction",
+      "seed": 91402,
+      "family": "crenellated_bridge_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.5187021064039,
+      "obstacle_contact": false,
+      "time_s": 4.999999999999671,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91402__flat"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91402",
+      "group": "noise_friction",
+      "seed": 91402,
+      "family": "crenellated_bridge_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.5187021064039,
+      "obstacle_contact": false,
+      "time_s": 4.999999999999671,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91402__hierarchy"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91402",
+      "group": "noise_friction",
+      "seed": 91402,
+      "family": "crenellated_bridge_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.5187021064039,
+      "obstacle_contact": false,
+      "time_s": 4.999999999999671,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91402__rule"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91408",
+      "group": "noise_friction",
+      "seed": 91408,
+      "family": "crenellated_bridge_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 15.75177614230001,
+      "obstacle_contact": false,
+      "time_s": 34.15999999999578,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91408__flat"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91408",
+      "group": "noise_friction",
+      "seed": 91408,
+      "family": "crenellated_bridge_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 18.06380196341959,
+      "obstacle_contact": false,
+      "time_s": 33.97999999999556,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91408__hierarchy"
+    },
+    {
+      "condition_id": "noise_friction_crenellated_bridge_v1_s91408",
+      "group": "noise_friction",
+      "seed": 91408,
+      "family": "crenellated_bridge_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 15.602939543644272,
+      "obstacle_contact": false,
+      "time_s": 34.09999999999571,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_crenellated_bridge_v1_s91408__rule"
+    },
+    {
+      "condition_id": "noise_friction_triple_window_frame_v1_s91406",
+      "group": "noise_friction",
+      "seed": 91406,
+      "family": "triple_window_frame_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 18.984268593760206,
+      "obstacle_contact": false,
+      "time_s": 45.16000000000923,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_triple_window_frame_v1_s91406__flat"
+    },
+    {
+      "condition_id": "noise_friction_triple_window_frame_v1_s91406",
+      "group": "noise_friction",
+      "seed": 91406,
+      "family": "triple_window_frame_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.891876616194804,
+      "obstacle_contact": false,
+      "time_s": 45.08000000000913,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_triple_window_frame_v1_s91406__hierarchy"
+    },
+    {
+      "condition_id": "noise_friction_triple_window_frame_v1_s91406",
+      "group": "noise_friction",
+      "seed": 91406,
+      "family": "triple_window_frame_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 15.378529054086698,
+      "obstacle_contact": false,
+      "time_s": 44.840000000008835,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_triple_window_frame_v1_s91406__rule"
+    },
+    {
+      "condition_id": "noise_friction_zigzag_chain_v1_s91404",
+      "group": "noise_friction",
+      "seed": 91404,
+      "family": "zigzag_chain_v1",
+      "method": "flat",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.11508313576386,
+      "obstacle_contact": false,
+      "time_s": 22.039999999998663,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_zigzag_chain_v1_s91404__flat"
+    },
+    {
+      "condition_id": "noise_friction_zigzag_chain_v1_s91404",
+      "group": "noise_friction",
+      "seed": 91404,
+      "family": "zigzag_chain_v1",
+      "method": "hierarchy",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 16.11508313576386,
+      "obstacle_contact": false,
+      "time_s": 22.039999999998663,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_zigzag_chain_v1_s91404__hierarchy"
+    },
+    {
+      "condition_id": "noise_friction_zigzag_chain_v1_s91404",
+      "group": "noise_friction",
+      "seed": 91404,
+      "family": "zigzag_chain_v1",
+      "method": "rule",
+      "returncode": 0,
+      "success": false,
+      "outcome": "tilt_over15",
+      "route_selected": "bypass",
+      "max_tilt_deg": 17.032669509662924,
+      "obstacle_contact": false,
+      "time_s": 13.900000000001311,
+      "run_dir": "/home/user/\u684c\u9762/H-JEPA/results/runs/stress_pilot_v1/noise_friction_zigzag_chain_v1_s91404__rule"
+    }
+  ]
+}

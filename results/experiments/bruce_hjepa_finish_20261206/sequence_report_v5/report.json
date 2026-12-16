@@ -1,0 +1,481 @@
+{
+  "studies": {
+    "sequence_development_v5": {
+      "groups": {
+        "cross_then_bypass": {
+          "successes": 0,
+          "trials": 3
+        }
+      },
+      "results": [
+        {
+          "id": "sequence_s94001",
+          "seed": 94001,
+          "variant": "cross_then_bypass",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94001",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94001_arguments.json",
+          "success": false,
+          "outcome": "tilt_over15",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": false,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 14.020000000001351,
+          "cycles": 1,
+          "replanning_decisions": 2,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.005999999999999339,
+          "torque_squared_time_Nm2_s": 129.70018005371094,
+          "max_tilt_deg": 16.24957881906241,
+          "max_speed_rad_s": 9.492745399475098,
+          "sequence_events": [
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.04160920027455024,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.893999999999973,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.04160920027455024
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.061592987949542134,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010758201638289,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1305,
+                "observed_cells": 6338,
+                "occupied_cells": 950,
+                "unknown_cells_filled": 261,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "restore_before_alignment",
+              "clock": 9.893999999999973,
+              "stage": 1,
+              "observed_COM": [
+                0.26315719480115196,
+                -0.011477067487876857,
+                0.3555090566283567
+              ]
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.594000000000541,
+              "stage": 1,
+              "observed_com": [
+                0.25892753433572935,
+                -0.011584966526735213,
+                0.3824468579021783
+              ]
+            },
+            {
+              "event": "physical_alignment_start",
+              "clock": 11.594000000000541,
+              "stage": 1,
+              "observed_feet": [
+                [
+                  0.28771696193912605,
+                  -0.09611464831136694,
+                  0.02435457853514872
+                ],
+                [
+                  0.20640859044429155,
+                  0.07476180882885512,
+                  0.02526984768516244
+                ]
+              ],
+              "target_feet": [
+                [
+                  0.28771696193912605,
+                  -0.07567641974125591,
+                  0.02435457853514872
+                ],
+                [
+                  0.28771696193912605,
+                  0.05432358025874409,
+                  0.02526984768516244
+                ]
+              ],
+              "observed_COM": [
+                0.25892753433572935,
+                -0.011584966526735213,
+                0.3824468579021783
+              ],
+              "high_stance": true,
+              "external_support": false,
+              "physical_state_reset": false
+            }
+          ],
+          "physical_alignment_complete": false,
+          "second_detour_verified": false
+        },
+        {
+          "id": "sequence_s94002",
+          "seed": 94002,
+          "variant": "cross_then_bypass",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94002",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94002_arguments.json",
+          "success": false,
+          "outcome": "tilt_over15",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 14.140000000001391,
+          "cycles": 1,
+          "replanning_decisions": 2,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.005999999999999339,
+          "torque_squared_time_Nm2_s": 135.88360595703125,
+          "max_tilt_deg": 16.20179572749515,
+          "max_speed_rad_s": 9.528886795043945,
+          "sequence_events": [
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.041646279005058774,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.871999999999966,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.041646279005058774
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06151353353114476,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010754542469773032,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1469,
+                "observed_cells": 6436,
+                "occupied_cells": 952,
+                "unknown_cells_filled": 259,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "restore_before_alignment",
+              "clock": 9.871999999999966,
+              "stage": 1,
+              "observed_COM": [
+                0.26703484461576155,
+                0.01076035420156069,
+                0.35537371804269946
+              ]
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.572000000000534,
+              "stage": 1,
+              "observed_com": [
+                0.26372702937858694,
+                0.01217144028869554,
+                0.382153091760083
+              ]
+            },
+            {
+              "event": "physical_alignment_start",
+              "clock": 11.572000000000534,
+              "stage": 1,
+              "observed_feet": [
+                [
+                  0.2818632033728408,
+                  -0.07741057951675726,
+                  0.023497910004554257
+                ],
+                [
+                  0.21743559758550687,
+                  0.09614891480690045,
+                  0.02543418207950704
+                ]
+              ],
+              "target_feet": [
+                [
+                  0.2818632033728408,
+                  -0.055630832354928404,
+                  0.023497910004554257
+                ],
+                [
+                  0.2818632033728408,
+                  0.0743691676450716,
+                  0.02543418207950704
+                ]
+              ],
+              "observed_COM": [
+                0.26372702937858694,
+                0.01217144028869554,
+                0.382153091760083
+              ],
+              "high_stance": true,
+              "external_support": false,
+              "physical_state_reset": false
+            }
+          ],
+          "physical_alignment_complete": false,
+          "second_detour_verified": true
+        },
+        {
+          "id": "sequence_s94003",
+          "seed": 94003,
+          "variant": "cross_then_bypass",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94003",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v5/sequence_s94003_arguments.json",
+          "success": false,
+          "outcome": "support_gate_timeout",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 14.180000000001405,
+          "cycles": 1,
+          "replanning_decisions": 2,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.005999999999999339,
+          "torque_squared_time_Nm2_s": 135.2207794189453,
+          "max_tilt_deg": 10.314692152059582,
+          "max_speed_rad_s": 9.348411560058594,
+          "sequence_events": [
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.075,
+              "far": 0.14,
+              "observed_height": 0.04157434645579227,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.895999999999974,
+              "stage": 1,
+              "previous": {
+                "near": 0.075,
+                "far": 0.14,
+                "height": 0.04157434645579227
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06155191463832524,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010745042273582195,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1608,
+                "observed_cells": 6356,
+                "occupied_cells": 953,
+                "unknown_cells_filled": 258,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "restore_before_alignment",
+              "clock": 9.895999999999974,
+              "stage": 1,
+              "observed_COM": [
+                0.2702087101651306,
+                -0.004261551468896183,
+                0.3552248264007612
+              ]
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_com": [
+                0.26703593889984545,
+                -0.003503773538195296,
+                0.38217052540827257
+              ]
+            },
+            {
+              "event": "physical_alignment_start",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_feet": [
+                [
+                  0.2851969325354623,
+                  -0.09406479971823127,
+                  0.02381755696595811
+                ],
+                [
+                  0.21936895204528098,
+                  0.08440205777709903,
+                  0.025157855377928695
+                ]
+              ],
+              "target_feet": [
+                [
+                  0.2851969325354623,
+                  -0.06983137097056613,
+                  0.02381755696595811
+                ],
+                [
+                  0.2851969325354623,
+                  0.06016862902943388,
+                  0.025157855377928695
+                ]
+              ],
+              "observed_COM": [
+                0.26703593889984545,
+                -0.003503773538195296,
+                0.38217052540827257
+              ],
+              "high_stance": true,
+              "external_support": false,
+              "physical_state_reset": false
+            }
+          ],
+          "physical_alignment_complete": false,
+          "second_detour_verified": true
+        }
+      ]
+    }
+  },
+  "archives": {
+    "sequence_development_v5": {
+      "path": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_report_v5/test_sequence_development_v5.h5",
+      "episodes": 3,
+      "successes": 0,
+      "failures": 3,
+      "sha256": "c806e624d6aa123a8df1392d5fc6349d3ce6622320303c778fd75bab8b21a048"
+    }
+  },
+  "learned_route_selection": false,
+  "no_physics_reset": true,
+  "PPO": false,
+  "hardware": false,
+  "whole_project_complete": false
+}

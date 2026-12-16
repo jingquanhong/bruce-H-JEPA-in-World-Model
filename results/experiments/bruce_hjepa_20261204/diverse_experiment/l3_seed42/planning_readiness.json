@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "3e2c5fdc68a8bd236d1eebc92203bc64d660e7bbb248fbd6f5913b016ecb77f9",
+  "tolerances": {
+    "max_observed_foot_x_rmse_m": 0.01,
+    "max_observed_foot_z_rmse_m": 0.005,
+    "max_rollout_tilt_rmse_deg": 3.0,
+    "max_rollout_foot_x_rmse_m": 0.015
+  },
+  "checks": {
+    "observed_foot_x": false,
+    "observed_foot_z": false,
+    "rollout_tilt": true,
+    "rollout_foot_x": false,
+    "low_level_better_than_persistence": false
+  },
+  "allow_offline_selection": false,
+  "hardware_execution_approved": false,
+  "ood_test_performed": false
+}

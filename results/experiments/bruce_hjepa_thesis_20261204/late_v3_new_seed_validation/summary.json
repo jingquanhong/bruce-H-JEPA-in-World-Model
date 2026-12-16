@@ -1,0 +1,257 @@
+{
+  "protocol": {
+    "cases": [
+      {
+        "id": "chamfered_s25002",
+        "family": "chamfered",
+        "width": 0.1,
+        "offset_y": -0.135,
+        "seed": 25002
+      },
+      {
+        "id": "skew_s25002",
+        "family": "skew",
+        "width": 0.1,
+        "offset_y": -0.135,
+        "seed": 25002
+      },
+      {
+        "id": "wide_box_s25002",
+        "family": "box",
+        "width": 0.5,
+        "offset_y": 0.0,
+        "seed": 25002
+      },
+      {
+        "id": "narrow_box_regression_s21001",
+        "family": "box",
+        "width": 0.1,
+        "offset_y": -0.135,
+        "seed": 21001
+      }
+    ],
+    "new_seed_cases": 3,
+    "known_case_regressions": 1,
+    "profile": "late shared prefix; exponential measured-stop;12mm lateral capture margin",
+    "source_sha256": {
+      "scripts/bruce_hjepa_sim.py": "6eb2b6abf4157e9969cf840f995588ba5ba0edc9a45471ef8e5b4bd5229b0142",
+      "scripts/data/bruce/shared_transfer_strategy.py": "e2dc0e7bccbfa321c8f5cd4e60bcd0875d9b23de343caa94091d35f07a19f810",
+      "scripts/data/bruce/exponential_capture_reference.py": "6cd13d86de3e27dce25fbe88647b9ce9a95ea3adaf0815b72f25cbc0cf663b87",
+      "scripts/data/bruce/native_dcm_landing.py": "c9978c69dfe58b887142db1015116a8711f8728f697f239c0fb7b881879451e0",
+      "scripts/data/bruce/hjepa_typed_strategy.py": "423be1d2926d2c7ef833b96240390d8ba00cd4643d82e92acfa8928b62385f00"
+    },
+    "model_training": false,
+    "physical_ground_truth_to_controller": false
+  },
+  "results": [
+    {
+      "id": "chamfered_s25002",
+      "family": "chamfered",
+      "width": 0.1,
+      "offset_y": -0.135,
+      "seed": 25002,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/chamfered_s25002",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": {
+        "type": "bypass",
+        "events": [
+          {
+            "kind": "depth_edge_diagonal_bypass",
+            "observed_y_max": -0.07999999999999999,
+            "right_sole_y_offset": -0.012137974721663588,
+            "nominal_foot_targets": [
+              [
+                0.22000000000000003,
+                -0.0478620252783364,
+                0.023943168293495076
+              ],
+              [
+                0.20500000000000002,
+                0.0821379747216636,
+                0.02395564385700205
+              ]
+            ],
+            "swing_clearance_m": 0.06,
+            "obstacle_height_m": 0.04151053390078333
+          },
+          {
+            "kind": "shared_transfer_default",
+            "strategy": "bypass",
+            "bypass_admissible": true
+          },
+          {
+            "kind": "typed_strategy_commit",
+            "strategy": "bypass",
+            "clock": 2.899999999999902,
+            "launch_observation_cached": false,
+            "base_actuation": false,
+            "common_transfer_prefix_preserved": true
+          },
+          {
+            "kind": "capture_route_clearance",
+            "clock": 3.817999999999801,
+            "whole_sole_rear_x": 0.15045480979428638,
+            "observed_far": 0.14,
+            "clear": true
+          }
+        ],
+        "selector": "hjepa",
+        "selected_before_lift": true,
+        "qualified_bypass": false,
+        "decision_profile": "late_shared_transfer_development"
+      },
+      "returncode": 0
+    },
+    {
+      "id": "skew_s25002",
+      "family": "skew",
+      "width": 0.1,
+      "offset_y": -0.135,
+      "seed": 25002,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/skew_s25002",
+      "success": false,
+      "outcome": "tilt_over15",
+      "strategy": {
+        "type": "bypass",
+        "events": [
+          {
+            "kind": "depth_edge_diagonal_bypass",
+            "observed_y_max": -0.07499999999999998,
+            "right_sole_y_offset": -0.012137974721663588,
+            "nominal_foot_targets": [
+              [
+                0.235,
+                -0.042862025278336394,
+                0.023943168293495076
+              ],
+              [
+                0.22,
+                0.08713797472166361,
+                0.02395564385700205
+              ]
+            ],
+            "swing_clearance_m": 0.06,
+            "obstacle_height_m": 0.04166206962804477
+          },
+          {
+            "kind": "shared_transfer_default",
+            "strategy": "bypass",
+            "bypass_admissible": true
+          },
+          {
+            "kind": "typed_strategy_commit",
+            "strategy": "bypass",
+            "clock": 2.899999999999902,
+            "launch_observation_cached": false,
+            "base_actuation": false,
+            "common_transfer_prefix_preserved": true
+          },
+          {
+            "kind": "capture_route_clearance",
+            "clock": 3.819999999999801,
+            "whole_sole_rear_x": 0.16553604690329773,
+            "observed_far": 0.155,
+            "clear": true
+          }
+        ],
+        "selector": "hjepa",
+        "selected_before_lift": true,
+        "qualified_bypass": false,
+        "decision_profile": "late_shared_transfer_development"
+      },
+      "returncode": 0
+    },
+    {
+      "id": "wide_box_s25002",
+      "family": "box",
+      "width": 0.5,
+      "offset_y": 0.0,
+      "seed": 25002,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/wide_box_s25002",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": {
+        "type": "cross",
+        "events": [
+          {
+            "kind": "shared_transfer_default",
+            "strategy": "cross",
+            "bypass_admissible": false
+          },
+          {
+            "kind": "typed_strategy_commit",
+            "strategy": "cross",
+            "clock": 2.899999999999902,
+            "launch_observation_cached": false,
+            "base_actuation": false,
+            "common_transfer_prefix_preserved": true
+          }
+        ],
+        "selector": "hjepa",
+        "selected_before_lift": true,
+        "decision_profile": "late_shared_transfer_development"
+      },
+      "returncode": 0
+    },
+    {
+      "id": "narrow_box_regression_s21001",
+      "family": "box",
+      "width": 0.1,
+      "offset_y": -0.135,
+      "seed": 21001,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v3_new_seed_validation/narrow_box_regression_s21001",
+      "success": true,
+      "outcome": "crossing_success",
+      "strategy": {
+        "type": "bypass",
+        "events": [
+          {
+            "kind": "depth_edge_diagonal_bypass",
+            "observed_y_max": -0.07999999999999999,
+            "right_sole_y_offset": -0.012131440793968523,
+            "nominal_foot_targets": [
+              [
+                0.22000000000000003,
+                -0.04786855920603146,
+                0.02404683453204709
+              ],
+              [
+                0.20500000000000002,
+                0.08213144079396854,
+                0.02397162664179897
+              ]
+            ],
+            "swing_clearance_m": 0.06,
+            "obstacle_height_m": 0.04149854863589845
+          },
+          {
+            "kind": "shared_transfer_default",
+            "strategy": "bypass",
+            "bypass_admissible": true
+          },
+          {
+            "kind": "typed_strategy_commit",
+            "strategy": "bypass",
+            "clock": 2.899999999999902,
+            "launch_observation_cached": false,
+            "base_actuation": false,
+            "common_transfer_prefix_preserved": true
+          },
+          {
+            "kind": "capture_route_clearance",
+            "clock": 3.817999999999801,
+            "whole_sole_rear_x": 0.15032119472246416,
+            "observed_far": 0.14,
+            "clear": true
+          }
+        ],
+        "selector": "hjepa",
+        "selected_before_lift": true,
+        "qualified_bypass": true,
+        "decision_profile": "late_shared_transfer_development"
+      },
+      "returncode": 0
+    }
+  ]
+}

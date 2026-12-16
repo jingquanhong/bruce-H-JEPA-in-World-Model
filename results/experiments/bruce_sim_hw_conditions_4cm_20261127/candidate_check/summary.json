@@ -1,0 +1,757 @@
+{
+  "domain": "simulation",
+  "hardware_io": false,
+  "hardware_qualified": false,
+  "probability_scope": "Empirical rate under listed assumed simulator perturbations only",
+  "base_config": {
+    "out": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/landing/capture0.4_second0.55_torque10",
+    "height": 0.04,
+    "center": 0.1,
+    "thickness": 0.04,
+    "body_height": 0.4,
+    "swing": 0.52,
+    "second_swing": 0.55,
+    "transfer": 0.8,
+    "middle": 0.08,
+    "landing_margin": 0.08,
+    "clearance": 0.025,
+    "swing_profile": "cycloid",
+    "x_delay": 0.2,
+    "cop_outward_bias": 0.008,
+    "settle_forward_bias": 0.008,
+    "friction": 0.85,
+    "seed": 13,
+    "randomize": false,
+    "attitude_scale": 0.5,
+    "com_weight": 5000.0,
+    "com_damping_scale": 1.0,
+    "swing_weight": 1000.0,
+    "stance_weight": 10000.0,
+    "foot_attitude_weight": 1.0,
+    "predictive_speed_limit": 0.0,
+    "landing_priority": false,
+    "hip_yaw_weight": 0.0,
+    "posture_weight": 0.0,
+    "mesh_contacts": false,
+    "stance_orientation_weight": 0.0,
+    "tracking_reference": null,
+    "tracking_lqr": false,
+    "lqr_effort": 1.0,
+    "lqr_gain_scale": 1.0,
+    "tracking_kp": 40.0,
+    "tracking_kd": 1.0,
+    "tracking_ki": 0.0,
+    "tracking_motor_pid": false,
+    "tracking_local_encoder": false,
+    "tracking_joint_scaling": false,
+    "tracking_stiff_hips": false,
+    "tracking_com_kp": 0.0,
+    "tracking_com_kd": 0.0,
+    "tracking_hip_multiplier": 1.0,
+    "tracking_com_acc_limit": 1.5,
+    "imu_balance_kp": 8.0,
+    "imu_balance_kd": 1.0,
+    "hold_seconds": 1.0,
+    "contact_aware": true,
+    "stance_kp": 50.0,
+    "hard_contact": false,
+    "capture_gain": 0.2,
+    "first_capture_bias": 0.0,
+    "capture_adapt_start": 0.15,
+    "second_capture_gain": 0.4,
+    "early_capture": true,
+    "noise_level": 0.3,
+    "motor_noise_level": 1.0,
+    "feedback_delay_steps": 0,
+    "predict_feedback": false,
+    "contact_estimator": false,
+    "hardware_profile": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/measured.json",
+    "torque_lead_ms": 10.0,
+    "native_velocity_lead": 1.0,
+    "command_predict_ms": 5.0,
+    "video": false,
+    "live": false,
+    "start_paused": false
+  },
+  "source_hashes": {
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/model_based_crossing.py": "d2de3bf37bd14027d1fbc31e8391d224574e52b18c5d938f15a0dd5a4ab3ee11",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/run_model_crossing.py": "13c16dbabee215ff179c252b77eeac07154b1ad9c5532af939d6c90dcdccddb5",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_robustness.py": "40d147a688621829cf85fb58489ccf8502ae39774befa2adfb59b3366a9ab6fe",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_contact_estimator.py": "3d558e79002373af029930197e777c34265634634e166ed5ae045bfacad111fb",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/trajectory_crossing_controller.py": "cb5e934c355871fb68a7e82820097bd82fd9914c737655da06b5ad73d45c5d9c",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_lqr.py": "4e96891f56310f84b53ee7f7d7c82b42ac795ce30e413af193a56dc1d1410272",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/bruce_hardware_frames.py": "36383b8fce0157d6a09908ce585e0bc5c7937c57c841a2246f97d1ed08a511ea",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/hardware_condition_profile.py": "7735f4ee7b036db024299bcf422f23e23f5a8769c9429e0bacbaabceb73b933b",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/koala_actuator.py": "b364e9f3500f009df16d1d1723e1d2782b5230b7b47a572a97fc4fcb70da1e35",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/crossing_verified_env.py": "cd0cfda2ae06abeed6c05675718b2267ecb7c5537e01ebdf48bf1d1d000f374b",
+    "/home/user/桌面/H-JEPA/H-JEPA-main/scripts/data/bruce/rl_crossing_noarm_env.py": "afd65e4b16c5dcdcdcff68be49a03ce3ef6de5e92e8cdb42ab1ec9770e654bdd"
+  },
+  "seeds": [
+    701
+  ],
+  "results": [
+    {
+      "seed": 701,
+      "case": "g0.4_seed701",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed701",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 158,
+      "wbc_updates": 632,
+      "seconds_simulated": 3.16,
+      "wall_seconds": 5.508267277000414,
+      "final_base": [
+        0.1628486067056656,
+        -0.02003004029393196,
+        0.3989993631839752
+      ],
+      "final_feet": [
+        [
+          0.21234604716300964,
+          -0.10334546864032745,
+          0.024729028344154358
+        ],
+        [
+          0.20165188610553741,
+          0.08858828246593475,
+          0.024983743205666542
+        ]
+      ],
+      "max_sole_lift_m": 0.05677824094891548,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        3.983359783887863e-05,
+        -0.0026272335089743137,
+        0.0001477189944125712
+      ],
+      "final_body_up": 0.9999993443489075,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 702,
+      "case": "g0.4_seed702",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed702",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 9.477495725999688,
+      "final_base": [
+        0.14083252847194672,
+        0.01021318044513464,
+        0.39760905504226685
+      ],
+      "final_feet": [
+        [
+          0.21360547840595245,
+          -0.08674705773591995,
+          0.024917101487517357
+        ],
+        [
+          0.2020367681980133,
+          0.09133291989564896,
+          0.02473759651184082
+        ]
+      ],
+      "max_sole_lift_m": 0.056178439408540726,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        -0.0006701342645101249,
+        0.0016522740479558706,
+        -0.001001778058707714
+      ],
+      "final_body_up": 0.9999997615814209,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 703,
+      "case": "g0.4_seed703",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed703",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 9.632420392000313,
+      "final_base": [
+        0.1363079845905304,
+        -0.0014902763068675995,
+        0.396986186504364
+      ],
+      "final_feet": [
+        [
+          0.2165686935186386,
+          -0.09089688211679459,
+          0.024857303127646446
+        ],
+        [
+          0.20087656378746033,
+          0.09279172867536545,
+          0.02475341223180294
+        ]
+      ],
+      "max_sole_lift_m": 0.060727424919605255,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.00011280667968094349,
+        -0.0005268770619295537,
+        1.3127573765814304e-05
+      ],
+      "final_body_up": 0.9999998807907104,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 704,
+      "case": "g0.4_seed704",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed704",
+      "strict_success": false,
+      "reason": "outcome_2",
+      "control_steps": 100,
+      "wbc_updates": 400,
+      "seconds_simulated": 2.0,
+      "wall_seconds": 3.6456976030003716,
+      "final_base": [
+        0.16863717138767242,
+        -0.033524785190820694,
+        0.39557722210884094
+      ],
+      "final_feet": [
+        [
+          0.21209782361984253,
+          -0.12568038702011108,
+          0.030222803354263306
+        ],
+        [
+          0.20020946860313416,
+          0.08586388826370239,
+          0.025433823466300964
+        ]
+      ],
+      "max_sole_lift_m": 0.05429736524820328,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": true,
+      "final_base_velocity": [
+        0.0015403348952531815,
+        -0.5388413667678833,
+        -0.07426868379116058
+      ],
+      "final_body_up": 0.9959539771080017,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 705,
+      "case": "g0.4_seed705",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed705",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 162,
+      "wbc_updates": 648,
+      "seconds_simulated": 3.24,
+      "wall_seconds": 6.234238190999349,
+      "final_base": [
+        0.1903507113456726,
+        -0.06092432513833046,
+        0.40039438009262085
+      ],
+      "final_feet": [
+        [
+          0.21078145503997803,
+          -0.12540306150913239,
+          0.024705424904823303
+        ],
+        [
+          0.19963288307189941,
+          0.08503558486700058,
+          0.02555765211582184
+        ]
+      ],
+      "max_sole_lift_m": 0.06091470643877983,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.00032681768061593175,
+        0.0014757906319573522,
+        0.001076312968507409
+      ],
+      "final_body_up": 0.9999998807907104,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 706,
+      "case": "g0.4_seed706",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed706",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 10.481947537000451,
+      "final_base": [
+        0.11801885813474655,
+        0.06241659075021744,
+        0.39593538641929626
+      ],
+      "final_feet": [
+        [
+          0.21726475656032562,
+          -0.05757768452167511,
+          0.025282464921474457
+        ],
+        [
+          0.19699855148792267,
+          0.09202226251363754,
+          0.024991177022457123
+        ]
+      ],
+      "max_sole_lift_m": 0.05798211321234703,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.0005009019514545798,
+        0.00037934398278594017,
+        0.0003454359248280525
+      ],
+      "final_body_up": 0.9999994039535522,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 707,
+      "case": "g0.4_seed707",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed707",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 158,
+      "wbc_updates": 632,
+      "seconds_simulated": 3.16,
+      "wall_seconds": 5.962606371999755,
+      "final_base": [
+        0.16463756561279297,
+        -0.027776947245001793,
+        0.39890480041503906
+      ],
+      "final_feet": [
+        [
+          0.21471363306045532,
+          -0.10508992522954941,
+          0.02469959855079651
+        ],
+        [
+          0.20191416144371033,
+          0.08945027738809586,
+          0.02513059973716736
+        ]
+      ],
+      "max_sole_lift_m": 0.055731963366270065,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.00030632707057520747,
+        -0.0013140392256900668,
+        0.0010147006250917912
+      ],
+      "final_body_up": 0.9999966621398926,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 708,
+      "case": "g0.4_seed708",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.4_seed708",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 151,
+      "wbc_updates": 604,
+      "seconds_simulated": 3.02,
+      "wall_seconds": 5.669362247000208,
+      "final_base": [
+        0.15997254848480225,
+        0.06734153628349304,
+        0.3986968696117401
+      ],
+      "final_feet": [
+        [
+          0.21694421768188477,
+          -0.05918436869978905,
+          0.025290053337812424
+        ],
+        [
+          0.20096594095230103,
+          0.09295884519815445,
+          0.025155505165457726
+        ]
+      ],
+      "max_sole_lift_m": 0.05864712595939636,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.0008830981096252799,
+        -0.000250304932706058,
+        0.001346955425105989
+      ],
+      "final_body_up": 0.9999996423721313,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 701,
+      "case": "g0.8_seed701",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed701",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 159,
+      "wbc_updates": 636,
+      "seconds_simulated": 3.18,
+      "wall_seconds": 5.929050401000495,
+      "final_base": [
+        0.1643238067626953,
+        -0.021212831139564514,
+        0.3993888795375824
+      ],
+      "final_feet": [
+        [
+          0.21095779538154602,
+          -0.12065493315458298,
+          0.024906372651457787
+        ],
+        [
+          0.2017863392829895,
+          0.08886586874723434,
+          0.02500392496585846
+        ]
+      ],
+      "max_sole_lift_m": 0.05677824094891548,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        -6.230967119336128e-05,
+        -0.0016380080487579107,
+        0.0008148485794663429
+      ],
+      "final_body_up": 0.9999995827674866,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 702,
+      "case": "g0.8_seed702",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed702",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 10.356023179999283,
+      "final_base": [
+        0.14001713693141937,
+        0.011065542697906494,
+        0.3975442051887512
+      ],
+      "final_feet": [
+        [
+          0.21362659335136414,
+          -0.08764620125293732,
+          0.024947792291641235
+        ],
+        [
+          0.2019154578447342,
+          0.09163573384284973,
+          0.0247348602861166
+        ]
+      ],
+      "max_sole_lift_m": 0.05634984374046326,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        -0.0006679598591290414,
+        0.0016510216519236565,
+        -0.0010089309653267264
+      ],
+      "final_body_up": 0.9999997615814209,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 703,
+      "case": "g0.8_seed703",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed703",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 10.327412723000634,
+      "final_base": [
+        0.13505253195762634,
+        -0.000689087260980159,
+        0.39689648151397705
+      ],
+      "final_feet": [
+        [
+          0.2166488915681839,
+          -0.09898118674755096,
+          0.02499878965318203
+        ],
+        [
+          0.20098662376403809,
+          0.09260975569486618,
+          0.024731671437621117
+        ]
+      ],
+      "max_sole_lift_m": 0.060727424919605255,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.0002082333667203784,
+        0.001782944775186479,
+        2.525129821151495e-05
+      ],
+      "final_body_up": 0.9999998807907104,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 704,
+      "case": "g0.8_seed704",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed704",
+      "strict_success": false,
+      "reason": "outcome_2",
+      "control_steps": 100,
+      "wbc_updates": 400,
+      "seconds_simulated": 2.0,
+      "wall_seconds": 3.7839555850005127,
+      "final_base": [
+        0.16835051774978638,
+        -0.0333259180188179,
+        0.39555197954177856
+      ],
+      "final_feet": [
+        [
+          0.21230092644691467,
+          -0.12945932149887085,
+          0.03155757486820221
+        ],
+        [
+          0.2003309577703476,
+          0.08566555380821228,
+          0.025339236482977867
+        ]
+      ],
+      "max_sole_lift_m": 0.05429736524820328,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": true,
+      "final_base_velocity": [
+        -0.004552178084850311,
+        -0.5201659202575684,
+        -0.07426630705595016
+      ],
+      "final_body_up": 0.9965124726295471,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 705,
+      "case": "g0.8_seed705",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed705",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 159,
+      "wbc_updates": 636,
+      "seconds_simulated": 3.18,
+      "wall_seconds": 6.080968178999683,
+      "final_base": [
+        0.19285763800144196,
+        -0.06048298254609108,
+        0.40063947439193726
+      ],
+      "final_feet": [
+        [
+          0.20912960171699524,
+          -0.1408829689025879,
+          0.024792656302452087
+        ],
+        [
+          0.2000720202922821,
+          0.08422122150659561,
+          0.025538772344589233
+        ]
+      ],
+      "max_sole_lift_m": 0.06091470643877983,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.000684341648593545,
+        -0.0002503904397599399,
+        0.00046239164657890797
+      ],
+      "final_body_up": 0.9999997615814209,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 706,
+      "case": "g0.8_seed706",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed706",
+      "strict_success": false,
+      "reason": "time_limit",
+      "control_steps": 278,
+      "wbc_updates": 1112,
+      "seconds_simulated": 5.5600000000000005,
+      "wall_seconds": 10.592864813000233,
+      "final_base": [
+        0.11795863509178162,
+        0.06181850656867027,
+        0.3959037959575653
+      ],
+      "final_feet": [
+        [
+          0.2171194851398468,
+          -0.04971815273165703,
+          0.02514568716287613
+        ],
+        [
+          0.19708934426307678,
+          0.09146673232316971,
+          0.025004787370562553
+        ]
+      ],
+      "max_sole_lift_m": 0.05798211321234703,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.0004966967389918864,
+        0.0003036971902474761,
+        0.0004913581069558859
+      ],
+      "final_body_up": 0.9999994039535522,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 707,
+      "case": "g0.8_seed707",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed707",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 159,
+      "wbc_updates": 636,
+      "seconds_simulated": 3.18,
+      "wall_seconds": 6.0986713229995075,
+      "final_base": [
+        0.16603919863700867,
+        -0.028855273500084877,
+        0.3993286192417145
+      ],
+      "final_feet": [
+        [
+          0.2136916071176529,
+          -0.124758780002594,
+          0.02484702132642269
+        ],
+        [
+          0.20202596485614777,
+          0.0897982120513916,
+          0.02514502964913845
+        ]
+      ],
+      "max_sole_lift_m": 0.055731963366270065,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.00047881342470645905,
+        -0.0014623715542256832,
+        0.0008192072855308652
+      ],
+      "final_body_up": 0.9999966621398926,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    },
+    {
+      "seed": 708,
+      "case": "g0.8_seed708",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_sim_hw_conditions_4cm_20261127/candidate_check/g0.8_seed708",
+      "strict_success": true,
+      "reason": "strict_success",
+      "control_steps": 151,
+      "wbc_updates": 604,
+      "seconds_simulated": 3.02,
+      "wall_seconds": 5.785784352999144,
+      "final_base": [
+        0.1600225269794464,
+        0.06651191413402557,
+        0.39878687262535095
+      ],
+      "final_feet": [
+        [
+          0.21668776869773865,
+          -0.04779753461480141,
+          0.025089478120207787
+        ],
+        [
+          0.20096585154533386,
+          0.09261960536241531,
+          0.025156766176223755
+        ]
+      ],
+      "max_sole_lift_m": 0.058645546436309814,
+      "obstacle_contact": false,
+      "collision_links": [],
+      "actuator_guard_fault": false,
+      "final_base_velocity": [
+        0.0008714055875316262,
+        -0.00020359102927614003,
+        0.0013603748520836234
+      ],
+      "final_body_up": 0.9999996423721313,
+      "controller": "LIP_preview_point_contact_WBC",
+      "learning": false,
+      "hardware_qualified": false
+    }
+  ],
+  "started_unix": 1795717889.9637215,
+  "status": "completed",
+  "completed": 16,
+  "successes": 8,
+  "success_rate": 0.5,
+  "current_seed": 708,
+  "current_case": "g0.8_seed708"
+}

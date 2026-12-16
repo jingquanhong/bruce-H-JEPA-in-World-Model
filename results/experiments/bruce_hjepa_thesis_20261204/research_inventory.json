@@ -1,0 +1,2693 @@
+{
+  "updated_at": "2026-12-06T05:34:13.874917+08:00",
+  "overall_complete": false,
+  "PPO_used": false,
+  "hardware_deployment_qualified": false,
+  "current_scope_excluded": [
+    "PPO training",
+    "Hardware connection,control,deployment and calibration"
+  ],
+  "datasets": [
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/native_crossing_feedback_39.h5",
+      "sha256": "9113311440e23f62d47d025721050a8ce6f69476d7d04a1f2bc4311a82d11157",
+      "episodes": 39,
+      "frames": 12747,
+      "successes": 21,
+      "failures": 18,
+      "partition": "fitting_and_legacy_archive; see grouped data_audit.json",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "genesis"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/native_mujoco_expert_36.h5",
+      "sha256": "113c1243bdc37352604d63d62085ad01355505832e5e4b96b285a480b01d2cd8",
+      "episodes": 36,
+      "frames": 10550,
+      "successes": 17,
+      "failures": 19,
+      "partition": "fitting_and_legacy_archive; see grouped data_audit.json",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/native_mujoco_expert_168.h5",
+      "sha256": "8147ea1df20776c696f993cd91639566bcb72ff7990b56a60b4d513c86bb92c6",
+      "episodes": 168,
+      "frames": 47858,
+      "successes": 69,
+      "failures": 99,
+      "partition": "fitting_and_legacy_archive; see grouped data_audit.json",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/factorial_shape_test_135.h5",
+      "sha256": "8bd9f04bfc03bddb294dec034921504ea7b15f80b4c52cbfcbd6de57c721979c",
+      "episodes": 135,
+      "frames": 44902,
+      "successes": 91,
+      "failures": 44,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_fresh_shapes_225.h5",
+      "sha256": "d2e51e05dc3ca9ad6c78f485c00034d4751863ceb7bd4e81ad760a685c8fc41b",
+      "episodes": 225,
+      "frames": 68474,
+      "successes": 115,
+      "failures": 110,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_fresh_runtime_30.h5",
+      "sha256": "fb479efda15dcbad459e077844aef4c9e586eab56d21ea14bd0adc88db748cdb",
+      "episodes": 30,
+      "frames": 9608,
+      "successes": 20,
+      "failures": 10,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/native_multistrategy_206.h5",
+      "sha256": "3112c9ecd33600645aa0f207e138db2ce74fe3838dc28868b27ff1f489c00d8b",
+      "episodes": 206,
+      "frames": 58846,
+      "successes": 79,
+      "failures": 127,
+      "partition": "Grouped source:138train/52val/16test;test_evaluation_only; see models/multistrategy_hierarchy/data_audit.json",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_typed_joint_40.h5",
+      "sha256": "4d31ca4f19c28c50ba3e7b4f52298fe155aaf04555efd90adb7d4298833181fa",
+      "episodes": 40,
+      "frames": 14724,
+      "successes": 19,
+      "failures": 21,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_effort_only_8.h5",
+      "sha256": "08434a7aaf9916dd6712b03048aa251af4b7af1dd3f4d356ff31f1284cc8b26d",
+      "episodes": 8,
+      "frames": 2984,
+      "successes": 4,
+      "failures": 4,
+      "partition": "evaluation_only_do_not_train;posthoc_matched_condition_ablation",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_late_profiles_33.h5",
+      "sha256": "4012346d7dded965fa8a787a8ffb1affed28e7ab86f6a59bfa4b4be358723513",
+      "episodes": 33,
+      "frames": 10298,
+      "successes": 17,
+      "failures": 16,
+      "partition": "evaluation_only_do_not_train; development ablations and explicitly labeled final-profile checks",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_late_counterfactual_16.h5",
+      "sha256": "b63f78e34229d795b29d45ff44c9659dd399c25001d63c53a4e7be5aeb212e5c",
+      "episodes": 16,
+      "frames": 4573,
+      "successes": 7,
+      "failures": 9,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/late_outcome_calibration_24.h5",
+      "sha256": "c490574b751274b762a18b4c61aea06e1fd37bb5011d2eb5fd2a908c3626217b",
+      "episodes": 24,
+      "frames": 7263,
+      "successes": 9,
+      "failures": 15,
+      "partition": "supervised_readout_calibration_only;9train3valgroups",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/late_outcome_test_16.h5",
+      "sha256": "a0f8e1ed23377e70e596d6e24775d1cf92ad7ccb42d4f5e088571b7d60d435d0",
+      "episodes": 16,
+      "frames": 4498,
+      "successes": 6,
+      "failures": 10,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_late_outcome_live_2.h5",
+      "sha256": "f484c4e2d5850c6ab36180888ecb6010e6fdab02b2b00a4b4b57629a36992984",
+      "episodes": 2,
+      "frames": 716,
+      "successes": 2,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train; exact live replays of2 bank conditions; not independent parents",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_landing_development_2.h5",
+      "sha256": "4f2561d46a39bf019f23ea5c08ef893ec116124b6e4c675bda606bb50a7d2d23",
+      "episodes": 2,
+      "frames": 1057,
+      "successes": 1,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_landing_mpc_32.h5",
+      "sha256": "35d086eaad32b6e2a263e731f035512d84df2152c0149bc0672fa479b79e8caf",
+      "episodes": 32,
+      "frames": 9962,
+      "successes": 7,
+      "failures": 25,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_landing_choice_ablation_8.h5",
+      "sha256": "2e1acb19bf25d1472851e66c182d0318411b104aa91799eed448597408f417da",
+      "episodes": 8,
+      "frames": 2529,
+      "successes": 1,
+      "failures": 7,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_crossing_clearance_development_2.h5",
+      "sha256": "ceb2fbe057fae5417bee183e253fab43a4efd28dc7adb48abcb688caa5bc6295",
+      "episodes": 2,
+      "frames": 1060,
+      "successes": 1,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_skill_block_shape_exploration_24.h5",
+      "sha256": "7ebeea10dfb22d3d304a70ceb30ebf047c36a9bc0ba2fddd2e962efe9d0d8fc7",
+      "episodes": 24,
+      "frames": 6163,
+      "successes": 6,
+      "failures": 18,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_skill_block_counterfactual_2.h5",
+      "sha256": "2ba72f66600d5969d589582f65222276107131775477b7bf02836271c989a13e",
+      "episodes": 2,
+      "frames": 714,
+      "successes": 2,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_canonical_skill_ablation_8.h5",
+      "sha256": "46d9ba4699d8f97d57249ed938effa1024eb2e7c04faf21c129fb8ff6237e252",
+      "episodes": 8,
+      "frames": 2146,
+      "successes": 2,
+      "failures": 6,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_route_geometry_fresh_8.h5",
+      "sha256": "f4f399e462afe8157e071515cee8885194ec6cf6cba9958158e1422524d32d7e",
+      "episodes": 8,
+      "frames": 2532,
+      "successes": 5,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_terminal_capture_ablation_4.h5",
+      "sha256": "bf3aac676aa5b0d5cab40ea119ae800fe4de0b0c3b94507a55cc1d182e07e5c0",
+      "episodes": 4,
+      "frames": 1136,
+      "successes": 1,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/current_controller_box_60.h5",
+      "sha256": "7b2f1a67a7e604a2363d9d6ae1c35172c79898f0882fbc2fc2cd5f0d51e7e2fb",
+      "episodes": 60,
+      "frames": 20546,
+      "successes": 25,
+      "failures": 35,
+      "partition": "fitting_and_validation_only_by_frozen_noise_seed",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_observed_contact_terminal_development_v1.h5",
+      "sha256": "aa63a986e4fd224e86c9fcec9cd45a6ddf18d6bdf52bebc6aff15cd330f206ba",
+      "episodes": 1,
+      "frames": 247,
+      "successes": 0,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_development_v1.h5",
+      "sha256": "1315e6cebe593b2ba2335c813a0a8ce2f40568bbeda213ba70c02416ff6a7720",
+      "episodes": 4,
+      "frames": 1337,
+      "successes": 3,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_paired_development_v1.h5",
+      "sha256": "b51f90a217b48c44a4ec3e7461ea42aa40db597dae79923c2e9bdcb800fba054",
+      "episodes": 8,
+      "frames": 2569,
+      "successes": 5,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_confirmation_v1.h5",
+      "sha256": "68fd8998b613b08a1e535ad1e56713317278d3dd71c27a4be7170a9ad12e3b15",
+      "episodes": 16,
+      "frames": 5170,
+      "successes": 10,
+      "failures": 6,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_height_handoff_v1.h5",
+      "sha256": "ae9efc2b515ca10ef0bf718df266596c70e83616806f0b42db4912a4954e63d3",
+      "episodes": 4,
+      "frames": 1436,
+      "successes": 3,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_support_relative_handoff_confirmation_v1.h5",
+      "sha256": "677a889e25e5fbc302b893497d7814f0372a04a8076c79c3d5731ba4e7934649",
+      "episodes": 24,
+      "frames": 8471,
+      "successes": 22,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_project_matched_demo_v1.h5",
+      "sha256": "10d6652eca5ee5c773296583060563f4e0f807f0110a4ffbaea20bfdbfd95456",
+      "episodes": 18,
+      "frames": 6087,
+      "successes": 9,
+      "failures": 9,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_routed_reference_validation_v1.h5",
+      "sha256": "591948628c2190abb9d93e2e395859f45a1283dabff8e14df99db4a49862f708",
+      "episodes": 9,
+      "frames": 3303,
+      "successes": 6,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_profile_regression_v1.h5",
+      "sha256": "f8a94af8a7866fe5bcb6bb7cb4e6ade0cb49df07b80475619e83e01c92a59fb7",
+      "episodes": 2,
+      "frames": 730,
+      "successes": 2,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_detour_development_v1.h5",
+      "sha256": "ab579556abd3dc8d5f91a43b2e989e0cc2c4992be340c659ecbc0d924ea344bc",
+      "episodes": 6,
+      "frames": 1167,
+      "successes": 0,
+      "failures": 6,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_public_entry_smoke_v1.h5",
+      "sha256": "8de03b48c6effb730f4cca2d43f1183b249da596cdce2ed8766104f7cd39a3f5",
+      "episodes": 2,
+      "frames": 750,
+      "successes": 2,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_contact_detour_development_v2.h5",
+      "sha256": "a21c146fa313b39abaf8610577e70994e59075d4f6e6cee9aa512a82d73beaa6",
+      "episodes": 6,
+      "frames": 1058,
+      "successes": 0,
+      "failures": 6,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_rolling_contact_detour_development_v1.h5",
+      "sha256": "532691d03efa2174ba720793b4a173f0f0954dd3df698fd4283c325af100f254",
+      "episodes": 3,
+      "frames": 661,
+      "successes": 0,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_rolling_transfer_integral_development_v1.h5",
+      "sha256": "210eeee14a4efb22879134787a7294f66a6a989e995607ef966ea1568c24bbdd",
+      "episodes": 3,
+      "frames": 1294,
+      "successes": 0,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_measured_handoff_detour_development_v1.h5",
+      "sha256": "15f471acdb00522b1a3ca23266e6032f22d9c0e0457647cd16fa26868effb3ce",
+      "episodes": 3,
+      "frames": 1553,
+      "successes": 0,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_capture_launch_detour_development_v1.h5",
+      "sha256": "6c1781399b28533a833595f183881a711517b1e97b49cb5e65cdce42f644bfac",
+      "episodes": 2,
+      "frames": 667,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_observed_recovery_detour_development_v1.h5",
+      "sha256": "1392f984fd168546ed12a354079e58dce4760f0e28ffe9e8a3ce64162627794c",
+      "episodes": 2,
+      "frames": 848,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_upright_detour_development_v1.h5",
+      "sha256": "742345109a931bc884cb95813fcd3cf8d22803dcebc7fabee418c1e7654e3120",
+      "episodes": 2,
+      "frames": 1720,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_reachable_detour_development_v1.h5",
+      "sha256": "de64877398c19e1d0b424f46c468cf3256a87d569ffe2143d9898cfb64bca784",
+      "episodes": 3,
+      "frames": 2885,
+      "successes": 0,
+      "failures": 3,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_fixed_height_detour_development_v1.h5",
+      "sha256": "c85db7b403a6e1c4b1535f6c500c14a70652bcd0bbaafbb5ef8e48b8a9d14dca",
+      "episodes": 2,
+      "frames": 6457,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_receding_fixed_foothold_development_v1.h5",
+      "sha256": "0787ce2a4555af1ddc243a95486a7f38ae16290bc13ff741aed0e83f5d24bded",
+      "episodes": 2,
+      "frames": 2007,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_short_second_detour_development_v1.h5",
+      "sha256": "4016cbb47c6f31d9ac352eeeed0410402b3e98dcf6c2eafe323a312aa8491311",
+      "episodes": 2,
+      "frames": 2800,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_calibrated_detour_development_v1.h5",
+      "sha256": "032175b0a38def21ead5c2c42503ca3b7cd7a2370b4bbddd2cf1fdccbd9af495",
+      "episodes": 2,
+      "frames": 2800,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_gyro_only_detour_development_v1.h5",
+      "sha256": "ebc7d2411726e794124020aae83708ca4e22ae5747cc20f12ba10a9148a7acfc",
+      "episodes": 1,
+      "frames": 4500,
+      "successes": 0,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_shared_ensemble_frozen_v1.h5",
+      "sha256": "586c028bcf5b8c3c5f2cf1d7f64b84910a1a9b52326d0deecc2ec725397391b5",
+      "episodes": 24,
+      "frames": 8009,
+      "successes": 19,
+      "failures": 5,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_shared_ensemble_architecture_corrected_v2.h5",
+      "sha256": "e3a9b5971c8e7e0c850fefc8797e795f3e41d9d241e5960992a0f97ff0c23f17",
+      "episodes": 6,
+      "frames": 1910,
+      "successes": 4,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass",
+        "cross"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_recovery_replan_development_v1.h5",
+      "sha256": "e900aaed54e17e6d25280fa95a5b1b57eb459d1231b0352afab1b4e7eeed5421",
+      "episodes": 2,
+      "frames": 3414,
+      "successes": 0,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_planar_capture_detour_development_v1.h5",
+      "sha256": "66d974f4181ab1b9fcc147c3d8930da12ba725e886184de5e801c352e225b3d4",
+      "episodes": 2,
+      "frames": 4142,
+      "successes": 1,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_detour_frozen_confirmation_v1.h5",
+      "sha256": "a7bcad63f692e2df9907cb90a05924dc6224056a2f998db94bafa1be6acc8e25",
+      "episodes": 3,
+      "frames": 6452,
+      "successes": 2,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_entry_shared_flat_smoke_v1.h5",
+      "sha256": "bbc5f808c5b1f681f01ce45f83433e77c70cca8813ad6188625a0376bba9edd8",
+      "episodes": 1,
+      "frames": 357,
+      "successes": 1,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_detour_extended_calibration_v2.h5",
+      "sha256": "fc72cf7e427177508b7de59225f53b847a84fe2ada7c2b93f18aacc9de801e02",
+      "episodes": 4,
+      "frames": 8205,
+      "successes": 2,
+      "failures": 2,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_short_forward_detour_development_v1.h5",
+      "sha256": "3524b692e2bdfd7aee9385b9ca4474b768d9b2ee5df562bb641bcf2ebf4e40b4",
+      "episodes": 3,
+      "frames": 7745,
+      "successes": 3,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_short_forward_frozen_v3.h5",
+      "sha256": "a09758426f0cc6cbc7910581c3d3c6c41de1fb53481a045ae239d9e567c103ff",
+      "episodes": 3,
+      "frames": 6962,
+      "successes": 2,
+      "failures": 1,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_calibrated_start_development_v1.h5",
+      "sha256": "af9d7f1190233d8e2a4bc25af7d26e3e04604889ba339b5a9bef45e51ee01cde",
+      "episodes": 3,
+      "frames": 7774,
+      "successes": 3,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/dataset/evaluation_wide_prepared_frozen_v4.h5",
+      "sha256": "1dc3e6873bce7918d37d2fbb3b14c0dda3f463a53c0806fe24719bd2845e8b88",
+      "episodes": 3,
+      "frames": 7768,
+      "successes": 3,
+      "failures": 0,
+      "partition": "evaluation_only_do_not_train",
+      "strategies": [
+        "bypass"
+      ],
+      "engines": [
+        "mujoco"
+      ],
+      "independent_parent_groups": "See per-experiment grouped data audit; paired branches are not independent trials"
+    }
+  ],
+  "unique_exported_physical_runs": 1282,
+  "unique_success_runs": 606,
+  "unique_failure_runs": 676,
+  "schemas": {
+    "raw_proprio": 32,
+    "prepared_proprio": 35,
+    "raw_motor_action": 300,
+    "model_task_action": 130,
+    "skill_macro_action": 15,
+    "skill_macro_forecast_horizon_s": 2.0,
+    "physics_record_hz": 50,
+    "low_level_hz": 500,
+    "RGB": "External static simulation camera 224x224; model64x64",
+    "truth_diagnostics": "qpos/next_qpos/physics; excluded from causal controller/model observations",
+    "success": "Both full soles beyond far face +5mm, body beyond far +3cm, no collision/base support,3sec continuous stable hold",
+    "action_semantics": "10 task commands per20ms; WBC recomputes motor requests from measured state, no open-loop angle replay"
+  },
+  "qualified_bypass_examples": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/bypass_route_release_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/bypass_route_release_height/execution.mp4",
+      "scope": "Narrow off-center obstacles; not centered50cm beams"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/typed_early_bypass_smoke",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/typed_early_bypass_smoke/execution.mp4",
+      "scope": "Narrow off-center obstacle; controlled fixture"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25003",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25003/execution.mp4",
+      "scope": "4cm high narrow off-center obstacle; see recorded dimensions"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25003",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25003/execution.mp4",
+      "scope": "4cm high narrow off-center obstacle; see recorded dimensions"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/narrow_box_s21001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/narrow_box_s21001/execution.mp4",
+      "scope": "4cm high narrow off-center obstacle; see recorded dimensions"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/chamfered_s25001/execution.mp4",
+      "scope": "4cm high narrow off-center obstacle; see recorded dimensions"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_v4_validation/skew_s25001/execution.mp4",
+      "scope": "4cm high narrow off-center obstacle; see recorded dimensions"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/round_h04_s26001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/round_h04_s26001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/round_h06_s26001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/round_h06_s26001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/triangular_h04_s26001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/triangular_h04_s26001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/triangular_h06_s26001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_counterfactual_bank_v1/triangular_h06_s26001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27002_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27002_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27003_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27003_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27004_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h04_s27004_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27002_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27002_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27003_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/calibration/box_h05_s27003_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h04_s28001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h04_s28001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h04_s28002_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h04_s28002_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h06_s28001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_frozen_v1/test/round_h06_s28001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_live_v1/round_h04_s28001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_live_v1/round_h04_s28001/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_live_v1/round_h06_s28001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/late_outcome_live_v1/round_h06_s28001/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h04_s27004_hierarchy_long",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_development_v1/box_h04_s27004_hierarchy_long/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/double_h04_s30002_hierarchy_long",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/double_h04_s30002_hierarchy_long/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/double_h06_s30001_hierarchy_fine",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/double_h06_s30001_hierarchy_fine/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_hierarchy_fine",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_hierarchy_fine/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_flat_long",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_flat_long/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_hierarchy_long",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_mpc_frozen_v1/skew_h04_s30002_hierarchy_long/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_choice_only_ablation_v1/skew_h04_s30002",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_choice_only_ablation_v1/skew_h04_s30002/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42001_hierarchy",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42001_hierarchy/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42002_hierarchy",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42002_hierarchy/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42002_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_exploration_v1/low_arch_narrow_s42002_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_counterfactual_v1/opposed_wedges_narrow_s42001",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_counterfactual_v1/opposed_wedges_narrow_s42001/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_counterfactual_v1/opposed_wedges_narrow_s42002",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/skill_block_shape_counterfactual_v1/opposed_wedges_narrow_s42002/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_skill_shape_ablation_v1/low_arch_narrow_s42002_hierarchy",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_skill_shape_ablation_v1/low_arch_narrow_s42002_hierarchy/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_skill_shape_ablation_v1/low_arch_narrow_s42002_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/canonical_skill_shape_ablation_v1/low_arch_narrow_s42002_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43001_route_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43001_route_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43003_route_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43003_route_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43004_route_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/low_arch_narrow_s43004_route_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43001_route_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43001_route_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43003_route_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/route_geometry_fresh_v1/opposed_wedges_narrow_s43003_route_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43001_dcm",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/terminal_capture_ablation_v1/opposed_wedges_narrow_s43001_dcm/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44002_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44002_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44004_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h04_narrow_s44004_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44001_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44001_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44002_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44002_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44004_bypass",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/current_controller_coverage_v1/box_h05_narrow_s44004_bypass/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/low_arch_narrow_s43001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/low_arch_narrow_s43001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/opposed_wedges_narrow_s43001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/opposed_wedges_narrow_s43001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/opposed_wedges_narrow_s43002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_development_v1/opposed_wedges_narrow_s43002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/low_arch_narrow_s43001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_paired_development_v1/opposed_wedges_narrow_s43002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45003_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45004_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45004_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45004_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/low_arch_narrow_s45004_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_confirmation_v1/opposed_wedges_narrow_s45003_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/low_arch_narrow_s43001_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/low_arch_narrow_s43001_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/low_arch_narrow_s43002_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/low_arch_narrow_s43002_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/opposed_wedges_narrow_s43002_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_height_handoff_v1/opposed_wedges_narrow_s43002_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46001_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46001_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46001_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46001_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46002_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46003_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/low_arch_narrow_s46004_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46001_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46001_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46001_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46001_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46002_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46003_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_baseline",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_baseline/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_support_relative",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_support_relative/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_planned_height",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/support_relative_handoff_confirmation_v1/opposed_wedges_narrow_s46004_planned_height/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_hjepa",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/chamfered_s48002_hjepa/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_hjepa",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48001_hjepa/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_hjepa",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/project_matched_demo_v1/round_triangle_s48002_hjepa/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_rule",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_rule/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_flat",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_flat/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_hjepa",
+      "video": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/routed_reference_validation_v1/chamfered_s50001_hjepa/execution.mp4",
+      "scope": "New bounded counterfactual/readout evaluation; exact dimensions and role in source protocol"
+    }
+  ],
+  "split_audit": [
+    {
+      "experiment": "adapted_experiment",
+      "declared_parent_groups_disjoint": true,
+      "full_trajectory_hashes_disjoint": true,
+      "splits": {
+        "train": {
+          "episodes": 20,
+          "groups": 10,
+          "successes": 12,
+          "failures": 8
+        },
+        "val": {
+          "episodes": 13,
+          "groups": 6,
+          "successes": 6,
+          "failures": 7
+        },
+        "test": {
+          "episodes": 6,
+          "groups": 3,
+          "successes": 3,
+          "failures": 3
+        }
+      },
+      "legacy_test_inspected": true
+    },
+    {
+      "experiment": "mujoco_hierarchy",
+      "declared_parent_groups_disjoint": true,
+      "full_trajectory_hashes_disjoint": true,
+      "splits": {
+        "train": {
+          "episodes": 24,
+          "groups": 6,
+          "successes": 10,
+          "failures": 14
+        },
+        "val": {
+          "episodes": 12,
+          "groups": 3,
+          "successes": 7,
+          "failures": 5
+        }
+      },
+      "legacy_test_inspected": false
+    },
+    {
+      "experiment": "expanded_hierarchy",
+      "declared_parent_groups_disjoint": true,
+      "full_trajectory_hashes_disjoint": true,
+      "splits": {
+        "train": {
+          "episodes": 120,
+          "groups": 30,
+          "successes": 47,
+          "failures": 73
+        },
+        "val": {
+          "episodes": 48,
+          "groups": 12,
+          "successes": 22,
+          "failures": 26
+        }
+      },
+      "legacy_test_inspected": false
+    },
+    {
+      "experiment": "multistrategy_hierarchy",
+      "declared_parent_groups_disjoint": true,
+      "full_trajectory_hashes_disjoint": true,
+      "splits": {
+        "train": {
+          "episodes": 138,
+          "groups": 39,
+          "successes": 53,
+          "failures": 85
+        },
+        "val": {
+          "episodes": 52,
+          "groups": 14,
+          "successes": 22,
+          "failures": 30
+        },
+        "test": {
+          "episodes": 16,
+          "groups": 8,
+          "successes": 4,
+          "failures": 12
+        }
+      },
+      "legacy_test_inspected": false
+    }
+  ],
+  "studies": [
+    {
+      "name": "held_out_shape_v1",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/statistics.json",
+      "episodes": 27,
+      "physical_conditions": 9,
+      "methods": {
+        "fixed": {
+          "successes": 2,
+          "trials": 9,
+          "success_rate": 0.2222222222222222,
+          "wilson95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ],
+          "by_shape": {
+            "round_triangle": {
+              "successes": 0,
+              "trials": 3
+            },
+            "stair_pair": {
+              "successes": 0,
+              "trials": 3
+            },
+            "trapezoid": {
+              "successes": 2,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 6,
+            "tilt_over15": 1
+          }
+        },
+        "flat": {
+          "successes": 2,
+          "trials": 9,
+          "success_rate": 0.2222222222222222,
+          "wilson95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ],
+          "by_shape": {
+            "round_triangle": {
+              "successes": 0,
+              "trials": 3
+            },
+            "stair_pair": {
+              "successes": 0,
+              "trials": 3
+            },
+            "trapezoid": {
+              "successes": 2,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 7
+          }
+        },
+        "hjepa": {
+          "successes": 2,
+          "trials": 9,
+          "success_rate": 0.2222222222222222,
+          "wilson95": [
+            0.06322510711784873,
+            0.5474110308930027
+          ],
+          "by_shape": {
+            "round_triangle": {
+              "successes": 0,
+              "trials": 3
+            },
+            "stair_pair": {
+              "successes": 0,
+              "trials": 3
+            },
+            "trapezoid": {
+              "successes": 2,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 7
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "held_out_shape_v2",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2/statistics.json",
+      "episodes": 27,
+      "physical_conditions": 9,
+      "methods": {
+        "fixed": {
+          "successes": 3,
+          "trials": 9,
+          "success_rate": 0.3333333333333333,
+          "wilson95": [
+            0.12058381838691423,
+            0.6457978644195965
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 1,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 1,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 1,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 4,
+            "tilt_over15": 2
+          }
+        },
+        "flat": {
+          "successes": 0,
+          "trials": 9,
+          "success_rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.2991450484195325
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 0,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 0,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 0,
+              "trials": 3
+            }
+          },
+          "collisions": 2,
+          "failures": {
+            "actuator_guard": 8,
+            "tilt_over15": 1
+          }
+        },
+        "hjepa": {
+          "successes": 0,
+          "trials": 9,
+          "success_rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.2991450484195325
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 0,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 0,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 0,
+              "trials": 3
+            }
+          },
+          "collisions": 1,
+          "failures": {
+            "actuator_guard": 9
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "mujoco_4cm_sensor",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor/statistics.json",
+      "episodes": 9,
+      "physical_conditions": 3,
+      "methods": {
+        "fixed": {
+          "successes": 3,
+          "trials": 3,
+          "success_rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1.0
+          ],
+          "by_shape": {
+            "box": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {}
+        },
+        "flat": {
+          "successes": 3,
+          "trials": 3,
+          "success_rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1.0
+          ],
+          "by_shape": {
+            "box": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {}
+        },
+        "hjepa": {
+          "successes": 2,
+          "trials": 3,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ],
+          "by_shape": {
+            "box": {
+              "successes": 2,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "tilt_over15": 1
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "mujoco_option_heldout",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/statistics.json",
+      "episodes": 27,
+      "physical_conditions": 9,
+      "methods": {
+        "fixed": {
+          "successes": 9,
+          "trials": 9,
+          "success_rate": 1.0,
+          "wilson95": [
+            0.7008549515804674,
+            1.0
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 3,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {},
+          "model_committed_episodes": 0,
+          "model_committed_successes": 0,
+          "reference_retained_episodes": 0
+        },
+        "flat": {
+          "successes": 7,
+          "trials": 9,
+          "success_rate": 0.7777777777777778,
+          "wilson95": [
+            0.45258896910699736,
+            0.9367748928821513
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 1,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 2
+          },
+          "model_committed_episodes": 9,
+          "model_committed_successes": 7,
+          "reference_retained_episodes": 0
+        },
+        "hjepa": {
+          "successes": 8,
+          "trials": 9,
+          "success_rate": 0.8888888888888888,
+          "wilson95": [
+            0.5650002944233536,
+            0.9801091123614543
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 2,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 1,
+          "failures": {
+            "actuator_guard": 1
+          },
+          "model_committed_episodes": 9,
+          "model_committed_successes": 8,
+          "reference_retained_episodes": 0
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "option_no_hierarchy",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_no_hierarchy/statistics.json",
+      "episodes": 9,
+      "physical_conditions": 9,
+      "methods": {
+        "hjepa": {
+          "successes": 7,
+          "trials": 9,
+          "success_rate": 0.7777777777777778,
+          "wilson95": [
+            0.45258896910699736,
+            0.9367748928821513
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 2,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 2,
+              "trials": 3
+            }
+          },
+          "collisions": 2,
+          "failures": {
+            "actuator_guard": 2
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "option_no_outcome",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_no_outcome/statistics.json",
+      "episodes": 9,
+      "physical_conditions": 9,
+      "methods": {
+        "hjepa": {
+          "successes": 3,
+          "trials": 9,
+          "success_rate": 0.3333333333333333,
+          "wilson95": [
+            0.12058381838691423,
+            0.6457978644195965
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 2,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 0,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 1,
+              "trials": 3
+            }
+          },
+          "collisions": 6,
+          "failures": {
+            "actuator_guard": 6
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "option_adaptive_monitor",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/statistics.json",
+      "episodes": 9,
+      "physical_conditions": 9,
+      "methods": {
+        "hjepa": {
+          "successes": 8,
+          "trials": 9,
+          "success_rate": 0.8888888888888888,
+          "wilson95": [
+            0.5650002944233536,
+            0.9801091123614543
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 2,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 1,
+          "failures": {
+            "actuator_guard": 1
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "option_fast_proposal",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/statistics.json",
+      "episodes": 9,
+      "physical_conditions": 9,
+      "methods": {
+        "hjepa": {
+          "successes": 8,
+          "trials": 9,
+          "success_rate": 0.8888888888888888,
+          "wilson95": [
+            0.5650002944233536,
+            0.9801091123614543
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 3,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 2,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 1
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "mujoco_long_options",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_long_options/statistics.json",
+      "episodes": 18,
+      "physical_conditions": 9,
+      "methods": {
+        "flat": {
+          "successes": 1,
+          "trials": 9,
+          "success_rate": 0.1111111111111111,
+          "wilson95": [
+            0.019890887638545657,
+            0.43499970557664625
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 1,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 0,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 0,
+              "trials": 3
+            }
+          },
+          "collisions": 8,
+          "failures": {
+            "actuator_guard": 8
+          }
+        },
+        "hjepa": {
+          "successes": 6,
+          "trials": 9,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.3542021355804034,
+            0.8794161816130857
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 2,
+              "trials": 3
+            },
+            "roof_offset": {
+              "successes": 1,
+              "trials": 3
+            },
+            "triple": {
+              "successes": 3,
+              "trials": 3
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 3
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "parameter_sensitivity",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/parameter_sensitivity/statistics.json",
+      "episodes": 33,
+      "physical_conditions": 11,
+      "methods": {
+        "fixed": {
+          "successes": 9,
+          "trials": 11,
+          "success_rate": 0.8181818181818182,
+          "wilson95": [
+            0.5230194380391643,
+            0.9486323102539135
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 9,
+              "trials": 11
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 1,
+            "tilt_over15": 1
+          }
+        },
+        "flat": {
+          "successes": 1,
+          "trials": 11,
+          "success_rate": 0.09090909090909091,
+          "wilson95": [
+            0.016232172885885465,
+            0.37735843645158634
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 1,
+              "trials": 11
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 4,
+            "physical_termination": 5,
+            "tilt_over15": 1
+          }
+        },
+        "hjepa": {
+          "successes": 1,
+          "trials": 11,
+          "success_rate": 0.09090909090909091,
+          "wilson95": [
+            0.016232172885885465,
+            0.37735843645158634
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 1,
+              "trials": 11
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 4,
+            "physical_termination": 5,
+            "tilt_over15": 1
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "factorial_shape_robustness",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/factorial_shape_robustness/statistics.json",
+      "episodes": 135,
+      "physical_conditions": 45,
+      "methods": {
+        "fixed": {
+          "successes": 30,
+          "trials": 45,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.5207048830990082,
+            0.7864112506566969
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 11,
+              "trials": 15
+            },
+            "roof_offset": {
+              "successes": 9,
+              "trials": 15
+            },
+            "triple": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 14,
+            "physical_termination": 1
+          }
+        },
+        "flat": {
+          "successes": 27,
+          "trials": 45,
+          "success_rate": 0.6,
+          "wilson95": [
+            0.4545185459035178,
+            0.7297511343499054
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 10,
+              "trials": 15
+            },
+            "roof_offset": {
+              "successes": 10,
+              "trials": 15
+            },
+            "triple": {
+              "successes": 7,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 8,
+            "physical_termination": 5,
+            "tilt_over15": 5
+          }
+        },
+        "hjepa": {
+          "successes": 34,
+          "trials": 45,
+          "success_rate": 0.7555555555555555,
+          "wilson95": [
+            0.6132661994298008,
+            0.8576452056622805
+          ],
+          "by_shape": {
+            "chamfered": {
+              "successes": 13,
+              "trials": 15
+            },
+            "roof_offset": {
+              "successes": 11,
+              "trials": 15
+            },
+            "triple": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 8,
+            "physical_termination": 1,
+            "tilt_over15": 2
+          }
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "fresh_shape_frozen_expanded",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/fresh_shape_frozen_expanded/statistics.json",
+      "episodes": 225,
+      "physical_conditions": 45,
+      "methods": {
+        "fixed": {
+          "successes": 31,
+          "trials": 45,
+          "success_rate": 0.6888888888888889,
+          "wilson95": [
+            0.5433519442263359,
+            0.8047130073634634
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 12,
+              "trials": 15
+            },
+            "split_bar": {
+              "successes": 9,
+              "trials": 15
+            },
+            "staggered_bar": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 11,
+            "observed_coordinate_guard": 1,
+            "tilt_over15": 2
+          },
+          "model_committed_episodes": 0,
+          "model_committed_successes": 0,
+          "reference_retained_episodes": 0
+        },
+        "flat": {
+          "successes": 23,
+          "trials": 45,
+          "success_rate": 0.5111111111111111,
+          "wilson95": [
+            0.37004464644583546,
+            0.6504297624712115
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 4,
+              "trials": 15
+            },
+            "split_bar": {
+              "successes": 9,
+              "trials": 15
+            },
+            "staggered_bar": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 13,
+            "observed_coordinate_guard": 2,
+            "tilt_over15": 7
+          },
+          "model_committed_episodes": 45,
+          "model_committed_successes": 23,
+          "reference_retained_episodes": 0
+        },
+        "hjepa": {
+          "successes": 24,
+          "trials": 45,
+          "success_rate": 0.5333333333333333,
+          "wilson95": [
+            0.3907745474012574,
+            0.6706486793498836
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 5,
+              "trials": 15
+            },
+            "split_bar": {
+              "successes": 9,
+              "trials": 15
+            },
+            "staggered_bar": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 15,
+            "observed_coordinate_guard": 2,
+            "physical_termination": 2,
+            "tilt_over15": 2
+          },
+          "model_committed_episodes": 45,
+          "model_committed_successes": 24,
+          "reference_retained_episodes": 0
+        },
+        "no_hierarchy": {
+          "successes": 24,
+          "trials": 45,
+          "success_rate": 0.5333333333333333,
+          "wilson95": [
+            0.3907745474012574,
+            0.6706486793498836
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 5,
+              "trials": 15
+            },
+            "split_bar": {
+              "successes": 9,
+              "trials": 15
+            },
+            "staggered_bar": {
+              "successes": 10,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 15,
+            "observed_coordinate_guard": 2,
+            "physical_termination": 2,
+            "tilt_over15": 2
+          },
+          "model_committed_episodes": 45,
+          "model_committed_successes": 24,
+          "reference_retained_episodes": 0
+        },
+        "no_outcome": {
+          "successes": 13,
+          "trials": 45,
+          "success_rate": 0.28888888888888886,
+          "wilson95": [
+            0.17730082482849507,
+            0.4336854057476116
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 5,
+              "trials": 15
+            },
+            "split_bar": {
+              "successes": 4,
+              "trials": 15
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 15
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 24,
+            "physical_termination": 6,
+            "tilt_over15": 2
+          },
+          "model_committed_episodes": 45,
+          "model_committed_successes": 13,
+          "reference_retained_episodes": 0
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "fresh_shape_runtime_ablation",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/fresh_shape_runtime_ablation/statistics.json",
+      "episodes": 30,
+      "physical_conditions": 15,
+      "methods": {
+        "hjepa_adaptive": {
+          "successes": 10,
+          "trials": 15,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.41713547738520396,
+            0.8482367556028493
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 3,
+              "trials": 5
+            },
+            "split_bar": {
+              "successes": 3,
+              "trials": 5
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 5
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 5
+          },
+          "model_committed_episodes": 15,
+          "model_committed_successes": 10,
+          "reference_retained_episodes": 0
+        },
+        "hjepa_fast": {
+          "successes": 10,
+          "trials": 15,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.41713547738520396,
+            0.8482367556028493
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 3,
+              "trials": 5
+            },
+            "split_bar": {
+              "successes": 3,
+              "trials": 5
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 5
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 5
+          },
+          "model_committed_episodes": 15,
+          "model_committed_successes": 10,
+          "reference_retained_episodes": 0
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    },
+    {
+      "name": "fresh_runtime_comparison",
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/fresh_runtime_comparison/statistics.json",
+      "episodes": 45,
+      "physical_conditions": 15,
+      "methods": {
+        "hjepa": {
+          "successes": 10,
+          "trials": 15,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.41713547738520396,
+            0.8482367556028493
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 3,
+              "trials": 5
+            },
+            "split_bar": {
+              "successes": 3,
+              "trials": 5
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 5
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 5
+          },
+          "model_committed_episodes": 15,
+          "model_committed_successes": 10,
+          "reference_retained_episodes": 0
+        },
+        "hjepa_adaptive": {
+          "successes": 10,
+          "trials": 15,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.41713547738520396,
+            0.8482367556028493
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 3,
+              "trials": 5
+            },
+            "split_bar": {
+              "successes": 3,
+              "trials": 5
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 5
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 5
+          },
+          "model_committed_episodes": 15,
+          "model_committed_successes": 10,
+          "reference_retained_episodes": 0
+        },
+        "hjepa_fast": {
+          "successes": 10,
+          "trials": 15,
+          "success_rate": 0.6666666666666666,
+          "wilson95": [
+            0.41713547738520396,
+            0.8482367556028493
+          ],
+          "by_shape": {
+            "pyramid_beam": {
+              "successes": 3,
+              "trials": 5
+            },
+            "split_bar": {
+              "successes": 3,
+              "trials": 5
+            },
+            "staggered_bar": {
+              "successes": 4,
+              "trials": 5
+            }
+          },
+          "collisions": 0,
+          "failures": {
+            "actuator_guard": 5
+          },
+          "model_committed_episodes": 15,
+          "model_committed_successes": 10,
+          "reference_retained_episodes": 0
+        }
+      },
+      "same_prefix_verified": true,
+      "zero_root_force": true,
+      "role": "Historical/development or ablation; see predeclared protocol. Previously evaluated shape families are not untouched tests."
+    }
+  ],
+  "unresolved": [
+    "尚未证明H-JEPA优于共享执行器和可行性筛选的强规则基线；不得为得到优势删失败或削弱基线。",
+    "新模型的直接跨越分支尚无稳定自主成功；已完成的自主绕行不能冒充跨越。",
+    "本轮拟合未用的四种形状曾在研究开发中出现；没有证明全研究过程真正未见形状的普遍泛化。",
+    "长期预测、COM/DCM误差和模型不确定性的风险标定仍不足，足端/接触精度合格不等于长程任务可靠。",
+    "多策略仅初始cross/bypass选择和绕行周期/事件重规划；未证明任意跨越与绕行之间反复切换的稳定性。"
+  ],
+  "source_taskbook": "/home/user/桌面/毕业设计任务书-洪竞权.docx",
+  "latest_completion_archive": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/final_archive_v1/manifest.json",
+  "latest_completion_report": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/交付总览_20261206.txt"
+}

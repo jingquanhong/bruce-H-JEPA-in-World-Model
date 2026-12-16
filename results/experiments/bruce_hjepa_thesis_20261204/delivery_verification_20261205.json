@@ -1,0 +1,49 @@
+{
+  "source_integrity": {
+    "scripts/bruce_hjepa_sim.py": true,
+    "scripts/data/bruce/shared_transfer_strategy.py": true,
+    "scripts/data/bruce/terminal_contact_recovery.py": true,
+    "scripts/data/bruce/native_crossing_tasks.py": true,
+    "scripts/data/bruce/native_dcm_landing.py": true,
+    "scripts/data/bruce/exponential_capture_reference.py": true,
+    "scripts/data/bruce/hjepa_typed_strategy.py": true,
+    "scripts/data/bruce/imu_motion_gate.py": true
+  },
+  "latest_profile_trials": 6,
+  "latest_profile_successes": 6,
+  "loader_check": {
+    "source": "evaluation_late_profiles_33.h5",
+    "example_source_episode": 32,
+    "model_inputs": {
+      "pixels": [
+        100,
+        64,
+        64,
+        3
+      ],
+      "proprio": [
+        100,
+        35
+      ],
+      "action": [
+        100,
+        130
+      ]
+    },
+    "actual_hjepa_loader_windows": 80,
+    "sample_keys": [
+      "pixels_level1",
+      "proprio_level1",
+      "action_level1"
+    ],
+    "finite_model_forward": true,
+    "levels": 3,
+    "device": "cuda",
+    "checkpoint_unchanged": true,
+    "no_optimizer_step": true,
+    "no_dataset_added_to_training": true,
+    "role": "Read-only schema/loader/forward compatibility check, not a model performance benchmark"
+  },
+  "hardware_access": false,
+  "PPO_used": false
+}

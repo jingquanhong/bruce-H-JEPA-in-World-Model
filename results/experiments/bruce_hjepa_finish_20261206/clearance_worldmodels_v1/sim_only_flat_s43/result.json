@@ -1,0 +1,52 @@
+{
+  "architecture": "flat",
+  "mode": "sim_only",
+  "seed": 43,
+  "updates": 600,
+  "parameters": 445417,
+  "validation": {
+    "2": {
+      "horizon_s": 0.9599999785423279,
+      "windows": 154,
+      "valid_target_frames": 3696,
+      "foot_RMSE_m": [
+        0.007230110000818968,
+        0.0008658886072225869
+      ],
+      "max_foot_RMSE_m": 0.007230110000818968,
+      "persistence_foot_RMSE_m": [
+        0.0540243461728096,
+        0.0017135515809059143
+      ],
+      "contact_accuracy": 0.994453489780426,
+      "complete_windows": 154
+    },
+    "3": {
+      "horizon_s": 3.1999998092651367,
+      "windows": 154,
+      "valid_target_frames": 2856,
+      "foot_RMSE_m": [
+        0.016275977715849876,
+        0.008711837232112885
+      ],
+      "max_foot_RMSE_m": 0.016275977715849876,
+      "persistence_foot_RMSE_m": [
+        0.07634177058935165,
+        0.05245301127433777
+      ],
+      "contact_accuracy": 0.9695377945899963,
+      "complete_windows": 124
+    }
+  },
+  "auxiliary_joint_RMSE_rad": {
+    "sim": 0.014673792757093906,
+    "real": 0.013880395330488682
+  },
+  "unique_aux_windows": 5143,
+  "actual_auxiliary_domain": "sim",
+  "real_shared_encoder_gradient_used": false,
+  "no_success_label_loss": true,
+  "gate_2cm_90pct_at096": true,
+  "hardware_qualification": false,
+  "PPO": false
+}

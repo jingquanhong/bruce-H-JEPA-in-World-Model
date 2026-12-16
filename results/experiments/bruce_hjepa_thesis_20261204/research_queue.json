@@ -1,0 +1,86 @@
+{
+  "cwd": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main",
+  "hardware_access": false,
+  "maximum_parallel_physics": 2,
+  "steps": [
+    {
+      "name": "finish_frozen_v1",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1",
+        "--runner",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/frozen_runtime/run_native_reference_sim.py"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/finish_frozen_v1.log",
+      "environment": {}
+    },
+    {
+      "name": "report_frozen_v1",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/report_frozen_v1.log",
+      "environment": {}
+    },
+    {
+      "name": "finish_mujoco_v1",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor",
+        "--runner",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v1/frozen_runtime/run_native_reference_sim.py",
+        "--contact-time",
+        ".01"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/finish_mujoco_v1.log",
+      "environment": {}
+    },
+    {
+      "name": "report_mujoco_v1",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_4cm_sensor"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/report_mujoco_v1.log",
+      "environment": {}
+    },
+    {
+      "name": "finish_bypass_dcm",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_resume_experiment.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/bypass_dcm_retry"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/finish_bypass_dcm.log",
+      "environment": {}
+    },
+    {
+      "name": "held_out_v2",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_experiment.py",
+        "--out",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2",
+        "--cases",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2_protocol.json"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_v2.log",
+      "environment": {}
+    },
+    {
+      "name": "report_held_out_v2",
+      "command": [
+        "/home/user/miniconda3/envs/hjepa/bin/python",
+        "scripts/bruce_thesis_report.py",
+        "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/held_out_shape_v2"
+      ],
+      "log": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/report_held_out_v2.log",
+      "environment": {}
+    }
+  ]
+}

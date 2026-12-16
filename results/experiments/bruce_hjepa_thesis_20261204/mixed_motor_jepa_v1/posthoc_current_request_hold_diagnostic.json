@@ -1,0 +1,1025 @@
+{
+  "role": "Posthoc fixed-action causal what-if diagnostic. Original validation is conditional on recorded future requests, which feedback controllers derive from future states; it is not a demonstrated online planner prediction.",
+  "results": [
+    {
+      "arm": "mixed_flat_s42",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004826842807233334,
+              "velocity_RMSE_rad_s": 0.10945578664541245,
+              "gyro_RMSE_rad_s": 0.046448081731796265,
+              "acceleration_RMSE_m_s2": 0.3988238275051117,
+              "contact_accuracy": 0.9873723983764648,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.0179617777466774,
+              "velocity_RMSE_rad_s": 0.3268298804759979,
+              "gyro_RMSE_rad_s": 0.09152794629335403,
+              "acceleration_RMSE_m_s2": 0.47732073068618774,
+              "contact_accuracy": 0.9730867147445679,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.10104995220899582,
+              "velocity_RMSE_rad_s": 0.961929440498352,
+              "gyro_RMSE_rad_s": 0.2089114636182785,
+              "acceleration_RMSE_m_s2": 0.8145143985748291,
+              "contact_accuracy": 0.8957907557487488,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            2.024219036102295,
+            1.5410208702087402,
+            0.8514341115951538
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004381792154163122,
+              "velocity_RMSE_rad_s": 0.11860933899879456,
+              "gyro_RMSE_rad_s": 0.06198720261454582,
+              "acceleration_RMSE_m_s2": 0.727634608745575,
+              "contact_accuracy": 0.9503472447395325,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.010442826896905899,
+              "velocity_RMSE_rad_s": 0.16661597788333893,
+              "gyro_RMSE_rad_s": 0.09082497656345367,
+              "acceleration_RMSE_m_s2": 0.9056939482688904,
+              "contact_accuracy": 0.949131965637207,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.03117925301194191,
+              "velocity_RMSE_rad_s": 0.2887188196182251,
+              "gyro_RMSE_rad_s": 0.126326784491539,
+              "acceleration_RMSE_m_s2": 0.9821836948394775,
+              "contact_accuracy": 0.910069465637207,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.2289767563343048,
+            0.22214311361312866,
+            0.19434306025505066
+          ]
+        }
+      }
+    },
+    {
+      "arm": "mixed_flat_s43",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.005691131576895714,
+              "velocity_RMSE_rad_s": 0.13617296516895294,
+              "gyro_RMSE_rad_s": 0.06535736471414566,
+              "acceleration_RMSE_m_s2": 0.41033032536506653,
+              "contact_accuracy": 0.9864795207977295,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.017841346561908722,
+              "velocity_RMSE_rad_s": 0.3486555218696594,
+              "gyro_RMSE_rad_s": 0.10209958255290985,
+              "acceleration_RMSE_m_s2": 0.5120764374732971,
+              "contact_accuracy": 0.9769132137298584,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.08482007682323456,
+              "velocity_RMSE_rad_s": 0.9101341366767883,
+              "gyro_RMSE_rad_s": 0.2126680314540863,
+              "acceleration_RMSE_m_s2": 0.8244674801826477,
+              "contact_accuracy": 0.9159438610076904,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.7991465330123901,
+            1.6706637144088745,
+            1.2397956848144531
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.003804301144555211,
+              "velocity_RMSE_rad_s": 0.13571009039878845,
+              "gyro_RMSE_rad_s": 0.06997276842594147,
+              "acceleration_RMSE_m_s2": 0.7614049315452576,
+              "contact_accuracy": 0.9579861164093018,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.009615040384232998,
+              "velocity_RMSE_rad_s": 0.17853693664073944,
+              "gyro_RMSE_rad_s": 0.09580238163471222,
+              "acceleration_RMSE_m_s2": 0.8978134393692017,
+              "contact_accuracy": 0.953125,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.03389938175678253,
+              "velocity_RMSE_rad_s": 0.3006328046321869,
+              "gyro_RMSE_rad_s": 0.1267719268798828,
+              "acceleration_RMSE_m_s2": 0.9604350328445435,
+              "contact_accuracy": 0.9130208492279053,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.2552204728126526,
+            0.22835415601730347,
+            0.20854531228542328
+          ]
+        }
+      }
+    },
+    {
+      "arm": "mixed_flat_s44",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.005104950629174709,
+              "velocity_RMSE_rad_s": 0.12051443010568619,
+              "gyro_RMSE_rad_s": 0.05169021338224411,
+              "acceleration_RMSE_m_s2": 0.42222103476524353,
+              "contact_accuracy": 0.9867346286773682,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.017839375883340836,
+              "velocity_RMSE_rad_s": 0.36834511160850525,
+              "gyro_RMSE_rad_s": 0.09539080411195755,
+              "acceleration_RMSE_m_s2": 0.470851868391037,
+              "contact_accuracy": 0.9766581058502197,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.08726575970649719,
+              "velocity_RMSE_rad_s": 0.8386357426643372,
+              "gyro_RMSE_rad_s": 0.21379785239696503,
+              "acceleration_RMSE_m_s2": 0.8018102049827576,
+              "contact_accuracy": 0.9141581058502197,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            2.7585880756378174,
+            1.9907329082489014,
+            1.0140241384506226
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004288893658667803,
+              "velocity_RMSE_rad_s": 0.12250512838363647,
+              "gyro_RMSE_rad_s": 0.06561719626188278,
+              "acceleration_RMSE_m_s2": 0.7234616279602051,
+              "contact_accuracy": 0.9576389193534851,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.010395802557468414,
+              "velocity_RMSE_rad_s": 0.17583924531936646,
+              "gyro_RMSE_rad_s": 0.09258384257555008,
+              "acceleration_RMSE_m_s2": 0.9441279768943787,
+              "contact_accuracy": 0.9409722685813904,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.031446631997823715,
+              "velocity_RMSE_rad_s": 0.2977695167064667,
+              "gyro_RMSE_rad_s": 0.12482719868421555,
+              "acceleration_RMSE_m_s2": 0.9757042527198792,
+              "contact_accuracy": 0.9027777910232544,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.25665009021759033,
+            0.2889864444732666,
+            0.2340656965970993
+          ]
+        }
+      }
+    },
+    {
+      "arm": "mixed_hierarchy_s42",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.00420202873647213,
+              "velocity_RMSE_rad_s": 0.10822837054729462,
+              "gyro_RMSE_rad_s": 0.048369549214839935,
+              "acceleration_RMSE_m_s2": 0.398785263299942,
+              "contact_accuracy": 0.9876275062561035,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.021250886842608452,
+              "velocity_RMSE_rad_s": 0.42140278220176697,
+              "gyro_RMSE_rad_s": 0.10328840464353561,
+              "acceleration_RMSE_m_s2": 0.5175513625144958,
+              "contact_accuracy": 0.9706632494926453,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.12757134437561035,
+              "velocity_RMSE_rad_s": 1.1935304403305054,
+              "gyro_RMSE_rad_s": 0.25665709376335144,
+              "acceleration_RMSE_m_s2": 1.188634991645813,
+              "contact_accuracy": 0.8924744725227356,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.4235066175460815,
+            1.282962441444397,
+            1.0655889511108398
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.003557847812771797,
+              "velocity_RMSE_rad_s": 0.12052588909864426,
+              "gyro_RMSE_rad_s": 0.06504364311695099,
+              "acceleration_RMSE_m_s2": 0.7498185634613037,
+              "contact_accuracy": 0.9619792103767395,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.008985454216599464,
+              "velocity_RMSE_rad_s": 0.16528481245040894,
+              "gyro_RMSE_rad_s": 0.09004580229520798,
+              "acceleration_RMSE_m_s2": 0.9850161075592041,
+              "contact_accuracy": 0.952256977558136,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.03159656748175621,
+              "velocity_RMSE_rad_s": 0.291381299495697,
+              "gyro_RMSE_rad_s": 0.1341787427663803,
+              "acceleration_RMSE_m_s2": 1.0470906496047974,
+              "contact_accuracy": 0.9175347685813904,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.18948763608932495,
+            0.15517614781856537,
+            0.1171182319521904
+          ]
+        }
+      }
+    },
+    {
+      "arm": "mixed_hierarchy_s43",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.0050394791178405285,
+              "velocity_RMSE_rad_s": 0.11652273684740067,
+              "gyro_RMSE_rad_s": 0.04799491539597511,
+              "acceleration_RMSE_m_s2": 0.408805787563324,
+              "contact_accuracy": 0.9843111634254456,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.02178657054901123,
+              "velocity_RMSE_rad_s": 0.40885666012763977,
+              "gyro_RMSE_rad_s": 0.10720371454954147,
+              "acceleration_RMSE_m_s2": 0.6232700347900391,
+              "contact_accuracy": 0.9698979258537292,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.1257108896970749,
+              "velocity_RMSE_rad_s": 1.2733858823776245,
+              "gyro_RMSE_rad_s": 0.26924264430999756,
+              "acceleration_RMSE_m_s2": 1.1314880847930908,
+              "contact_accuracy": 0.8797193765640259,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.6364686489105225,
+            1.6934531927108765,
+            1.6958417892456055
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.0038912033196538687,
+              "velocity_RMSE_rad_s": 0.12815062701702118,
+              "gyro_RMSE_rad_s": 0.06292307376861572,
+              "acceleration_RMSE_m_s2": 0.7614841461181641,
+              "contact_accuracy": 0.9588541984558105,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.009036504663527012,
+              "velocity_RMSE_rad_s": 0.1768302172422409,
+              "gyro_RMSE_rad_s": 0.09489336609840393,
+              "acceleration_RMSE_m_s2": 0.9701899290084839,
+              "contact_accuracy": 0.9508680701255798,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.03228730708360672,
+              "velocity_RMSE_rad_s": 0.30972549319267273,
+              "gyro_RMSE_rad_s": 0.13398607075214386,
+              "acceleration_RMSE_m_s2": 1.0437709093093872,
+              "contact_accuracy": 0.9126736521720886,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.25156062841415405,
+            0.1803693026304245,
+            0.16582292318344116
+          ]
+        }
+      }
+    },
+    {
+      "arm": "mixed_hierarchy_s44",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.0044934856705367565,
+              "velocity_RMSE_rad_s": 0.11192966252565384,
+              "gyro_RMSE_rad_s": 0.0481313057243824,
+              "acceleration_RMSE_m_s2": 0.41717201471328735,
+              "contact_accuracy": 0.9871172904968262,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.02112744376063347,
+              "velocity_RMSE_rad_s": 0.36688432097435,
+              "gyro_RMSE_rad_s": 0.09764440357685089,
+              "acceleration_RMSE_m_s2": 0.47110265493392944,
+              "contact_accuracy": 0.9757652878761292,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.1279776692390442,
+              "velocity_RMSE_rad_s": 1.3177090883255005,
+              "gyro_RMSE_rad_s": 0.26165470480918884,
+              "acceleration_RMSE_m_s2": 1.0630499124526978,
+              "contact_accuracy": 0.8616071343421936,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.675635814666748,
+            1.738356351852417,
+            1.2602791786193848
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.0035691140219569206,
+              "velocity_RMSE_rad_s": 0.12181036174297333,
+              "gyro_RMSE_rad_s": 0.06377434730529785,
+              "acceleration_RMSE_m_s2": 0.7253215909004211,
+              "contact_accuracy": 0.9595486521720886,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.009939449839293957,
+              "velocity_RMSE_rad_s": 0.16713181138038635,
+              "gyro_RMSE_rad_s": 0.09413287788629532,
+              "acceleration_RMSE_m_s2": 0.9825075268745422,
+              "contact_accuracy": 0.9529514312744141,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.031553905457258224,
+              "velocity_RMSE_rad_s": 0.3049536943435669,
+              "gyro_RMSE_rad_s": 0.1357286125421524,
+              "acceleration_RMSE_m_s2": 1.0753188133239746,
+              "contact_accuracy": 0.9107639193534851,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.2089245319366455,
+            0.15802064538002014,
+            0.1368684023618698
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_flat_s42",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004852811805903912,
+              "velocity_RMSE_rad_s": 0.10451488941907883,
+              "gyro_RMSE_rad_s": 0.04646187648177147,
+              "acceleration_RMSE_m_s2": 0.3822183609008789,
+              "contact_accuracy": 0.9909438490867615,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.015242855995893478,
+              "velocity_RMSE_rad_s": 0.3007926046848297,
+              "gyro_RMSE_rad_s": 0.10157520323991776,
+              "acceleration_RMSE_m_s2": 0.4933410584926605,
+              "contact_accuracy": 0.9758928418159485,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.09274814277887344,
+              "velocity_RMSE_rad_s": 0.8581254482269287,
+              "gyro_RMSE_rad_s": 0.22553247213363647,
+              "acceleration_RMSE_m_s2": 0.8287560939788818,
+              "contact_accuracy": 0.8924744725227356,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            2.1762783527374268,
+            1.7974551916122437,
+            1.0782297849655151
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004801128525286913,
+              "velocity_RMSE_rad_s": 0.17401669919490814,
+              "gyro_RMSE_rad_s": 0.11804363876581192,
+              "acceleration_RMSE_m_s2": 1.260532021522522,
+              "contact_accuracy": 0.8520833253860474,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.021804839372634888,
+              "velocity_RMSE_rad_s": 0.2635297477245331,
+              "gyro_RMSE_rad_s": 0.14145497977733612,
+              "acceleration_RMSE_m_s2": 1.2456938028335571,
+              "contact_accuracy": 0.9489583373069763,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.046327583491802216,
+              "velocity_RMSE_rad_s": 0.43396636843681335,
+              "gyro_RMSE_rad_s": 0.1462092101573944,
+              "acceleration_RMSE_m_s2": 1.0906449556350708,
+              "contact_accuracy": 0.9163194894790649,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.31666117906570435,
+            0.2570018768310547,
+            0.18723641335964203
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_flat_s43",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004691081587225199,
+              "velocity_RMSE_rad_s": 0.10233631730079651,
+              "gyro_RMSE_rad_s": 0.04944860190153122,
+              "acceleration_RMSE_m_s2": 0.3873355984687805,
+              "contact_accuracy": 0.9882652759552002,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.016981426626443863,
+              "velocity_RMSE_rad_s": 0.3427407741546631,
+              "gyro_RMSE_rad_s": 0.10340370237827301,
+              "acceleration_RMSE_m_s2": 0.5327267646789551,
+              "contact_accuracy": 0.9738519787788391,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.08572713285684586,
+              "velocity_RMSE_rad_s": 0.8293494582176208,
+              "gyro_RMSE_rad_s": 0.21472987532615662,
+              "acceleration_RMSE_m_s2": 0.7764052152633667,
+              "contact_accuracy": 0.9028061032295227,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            2.4235870838165283,
+            1.7874939441680908,
+            1.1799077987670898
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.005470661912113428,
+              "velocity_RMSE_rad_s": 0.16796749830245972,
+              "gyro_RMSE_rad_s": 0.12244716286659241,
+              "acceleration_RMSE_m_s2": 1.266924262046814,
+              "contact_accuracy": 0.7053819894790649,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.015744443982839584,
+              "velocity_RMSE_rad_s": 0.20892760157585144,
+              "gyro_RMSE_rad_s": 0.12346765398979187,
+              "acceleration_RMSE_m_s2": 1.1672166585922241,
+              "contact_accuracy": 0.9463542103767395,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.04783537611365318,
+              "velocity_RMSE_rad_s": 0.43777233362197876,
+              "gyro_RMSE_rad_s": 0.1557542383670807,
+              "acceleration_RMSE_m_s2": 1.0758579969406128,
+              "contact_accuracy": 0.9151042103767395,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.33641284704208374,
+            0.22439998388290405,
+            0.21687434613704681
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_flat_s44",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.00501131359487772,
+              "velocity_RMSE_rad_s": 0.10719400644302368,
+              "gyro_RMSE_rad_s": 0.04909979924559593,
+              "acceleration_RMSE_m_s2": 0.38665544986724854,
+              "contact_accuracy": 0.9915816187858582,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.017224857583642006,
+              "velocity_RMSE_rad_s": 0.32576531171798706,
+              "gyro_RMSE_rad_s": 0.09442153573036194,
+              "acceleration_RMSE_m_s2": 0.47128990292549133,
+              "contact_accuracy": 0.9767856597900391,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.09203781187534332,
+              "velocity_RMSE_rad_s": 0.7964531183242798,
+              "gyro_RMSE_rad_s": 0.23080500960350037,
+              "acceleration_RMSE_m_s2": 0.8449695110321045,
+              "contact_accuracy": 0.8923469185829163,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            2.2389614582061768,
+            1.7679178714752197,
+            1.107451319694519
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.006463008001446724,
+              "velocity_RMSE_rad_s": 0.1892460584640503,
+              "gyro_RMSE_rad_s": 0.12422782182693481,
+              "acceleration_RMSE_m_s2": 1.2561111450195312,
+              "contact_accuracy": 0.7369791865348816,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.013104594312608242,
+              "velocity_RMSE_rad_s": 0.25065186619758606,
+              "gyro_RMSE_rad_s": 0.1266932487487793,
+              "acceleration_RMSE_m_s2": 1.1529313325881958,
+              "contact_accuracy": 0.9104166626930237,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.03997756913304329,
+              "velocity_RMSE_rad_s": 0.3678302764892578,
+              "gyro_RMSE_rad_s": 0.14484871923923492,
+              "acceleration_RMSE_m_s2": 1.1003129482269287,
+              "contact_accuracy": 0.9116319417953491,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.3229415714740753,
+            0.23758678138256073,
+            0.27864131331443787
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_hierarchy_s42",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.00510045699775219,
+              "velocity_RMSE_rad_s": 0.11183679103851318,
+              "gyro_RMSE_rad_s": 0.04705514758825302,
+              "acceleration_RMSE_m_s2": 0.3840353190898895,
+              "contact_accuracy": 0.9908162951469421,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.02007051557302475,
+              "velocity_RMSE_rad_s": 0.3715016543865204,
+              "gyro_RMSE_rad_s": 0.10876332968473434,
+              "acceleration_RMSE_m_s2": 0.5507520437240601,
+              "contact_accuracy": 0.9741070866584778,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.15345311164855957,
+              "velocity_RMSE_rad_s": 1.3131492137908936,
+              "gyro_RMSE_rad_s": 0.32727259397506714,
+              "acceleration_RMSE_m_s2": 0.9544444680213928,
+              "contact_accuracy": 0.8812499642372131,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.460422158241272,
+            1.124964714050293,
+            0.9446828365325928
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004565495532006025,
+              "velocity_RMSE_rad_s": 0.18228746950626373,
+              "gyro_RMSE_rad_s": 0.11891273409128189,
+              "acceleration_RMSE_m_s2": 1.2772809267044067,
+              "contact_accuracy": 0.6932291984558105,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.014523358084261417,
+              "velocity_RMSE_rad_s": 0.2857651114463806,
+              "gyro_RMSE_rad_s": 0.12662962079048157,
+              "acceleration_RMSE_m_s2": 1.1883962154388428,
+              "contact_accuracy": 0.921875,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.06633390486240387,
+              "velocity_RMSE_rad_s": 0.4792696535587311,
+              "gyro_RMSE_rad_s": 0.17259277403354645,
+              "acceleration_RMSE_m_s2": 1.1365447044372559,
+              "contact_accuracy": 0.8831597566604614,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.43203896284103394,
+            0.6015077829360962,
+            1.2666099071502686
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_hierarchy_s43",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.00412208354100585,
+              "velocity_RMSE_rad_s": 0.10330888628959656,
+              "gyro_RMSE_rad_s": 0.04819926247000694,
+              "acceleration_RMSE_m_s2": 0.38781410455703735,
+              "contact_accuracy": 0.9860969185829163,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.019819412380456924,
+              "velocity_RMSE_rad_s": 0.38778650760650635,
+              "gyro_RMSE_rad_s": 0.12099824845790863,
+              "acceleration_RMSE_m_s2": 0.591122567653656,
+              "contact_accuracy": 0.9728316068649292,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.12681175768375397,
+              "velocity_RMSE_rad_s": 1.1191084384918213,
+              "gyro_RMSE_rad_s": 0.2891857624053955,
+              "acceleration_RMSE_m_s2": 1.0133768320083618,
+              "contact_accuracy": 0.8766581416130066,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.7300188541412354,
+            1.534752368927002,
+            1.1849281787872314
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.004692151676863432,
+              "velocity_RMSE_rad_s": 0.1811532825231552,
+              "gyro_RMSE_rad_s": 0.12341106683015823,
+              "acceleration_RMSE_m_s2": 1.235952377319336,
+              "contact_accuracy": 0.7081597447395325,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.015516444109380245,
+              "velocity_RMSE_rad_s": 0.2513797879219055,
+              "gyro_RMSE_rad_s": 0.1314823478460312,
+              "acceleration_RMSE_m_s2": 1.1965466737747192,
+              "contact_accuracy": 0.9434028267860413,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.06706642359495163,
+              "velocity_RMSE_rad_s": 0.45519232749938965,
+              "gyro_RMSE_rad_s": 0.16029667854309082,
+              "acceleration_RMSE_m_s2": 1.1374138593673706,
+              "contact_accuracy": 0.9184027910232544,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.29654303193092346,
+            0.3158838450908661,
+            0.23623064160346985
+          ]
+        }
+      }
+    },
+    {
+      "arm": "sim_only_hierarchy_s44",
+      "metrics": {
+        "sim": {
+          "windows": 1960,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.005449483636766672,
+              "velocity_RMSE_rad_s": 0.11252520233392715,
+              "gyro_RMSE_rad_s": 0.050409164279699326,
+              "acceleration_RMSE_m_s2": 0.40538081526756287,
+              "contact_accuracy": 0.9863520264625549,
+              "persistence_joint_RMSE_rad": 0.015795035287737846,
+              "persistence_velocity_RMSE_rad_s": 0.23735767602920532
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.023256421089172363,
+              "velocity_RMSE_rad_s": 0.36234134435653687,
+              "gyro_RMSE_rad_s": 0.10153231024742126,
+              "acceleration_RMSE_m_s2": 0.4508002996444702,
+              "contact_accuracy": 0.9725764989852905,
+              "persistence_joint_RMSE_rad": 0.05989368259906769,
+              "persistence_velocity_RMSE_rad_s": 0.7924966216087341
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.12785612046718597,
+              "velocity_RMSE_rad_s": 1.3603756427764893,
+              "gyro_RMSE_rad_s": 0.28033939003944397,
+              "acceleration_RMSE_m_s2": 0.9903774261474609,
+              "contact_accuracy": 0.8854591250419617,
+              "persistence_joint_RMSE_rad": 0.1418980062007904,
+              "persistence_velocity_RMSE_rad_s": 1.2277846336364746
+            }
+          ],
+          "latent_standard_deviation": [
+            1.9324114322662354,
+            2.832294225692749,
+            8.313993453979492
+          ]
+        },
+        "real": {
+          "windows": 1440,
+          "metrics": [
+            {
+              "horizon_s": 0.02,
+              "joint_RMSE_rad": 0.006658687721937895,
+              "velocity_RMSE_rad_s": 0.20167434215545654,
+              "gyro_RMSE_rad_s": 0.12486450374126434,
+              "acceleration_RMSE_m_s2": 1.2568907737731934,
+              "contact_accuracy": 0.8491319417953491,
+              "persistence_joint_RMSE_rad": 0.0027182032354176044,
+              "persistence_velocity_RMSE_rad_s": 0.16323430836200714
+            },
+            {
+              "horizon_s": 0.08,
+              "joint_RMSE_rad": 0.032479383051395416,
+              "velocity_RMSE_rad_s": 0.35123172402381897,
+              "gyro_RMSE_rad_s": 0.14638322591781616,
+              "acceleration_RMSE_m_s2": 1.2834404706954956,
+              "contact_accuracy": 0.9194444417953491,
+              "persistence_joint_RMSE_rad": 0.008581259287893772,
+              "persistence_velocity_RMSE_rad_s": 0.179023876786232
+            },
+            {
+              "horizon_s": 0.32,
+              "joint_RMSE_rad": 0.0654960498213768,
+              "velocity_RMSE_rad_s": 0.6167883276939392,
+              "gyro_RMSE_rad_s": 0.1616096943616867,
+              "acceleration_RMSE_m_s2": 1.2397047281265259,
+              "contact_accuracy": 0.8878472447395325,
+              "persistence_joint_RMSE_rad": 0.029147205874323845,
+              "persistence_velocity_RMSE_rad_s": 0.2641633450984955
+            }
+          ],
+          "latent_standard_deviation": [
+            0.7029520869255066,
+            1.5941026210784912,
+            6.162612438201904
+          ]
+        }
+      }
+    }
+  ]
+}

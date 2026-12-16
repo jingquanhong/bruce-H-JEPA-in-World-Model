@@ -1,0 +1,631 @@
+{
+  "results": [
+    {
+      "architecture": "hierarchy",
+      "mode": "mixed",
+      "seed": 42,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.008140543475747108,
+            0.0007452634745277464
+          ],
+          "max_foot_RMSE_m": 0.008140543475747108,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.994369387626648,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.014814607799053192,
+            0.006809348706156015
+          ],
+          "max_foot_RMSE_m": 0.014814607799053192,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.057127032428979874,
+        "real": 0.007032390218228102
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "hierarchy",
+      "mode": "sim_only",
+      "seed": 42,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.008370946161448956,
+            0.0006557017914019525
+          ],
+          "max_foot_RMSE_m": 0.008370946161448956,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9946509003639221,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015025172382593155,
+            0.0070599960163235664
+          ],
+          "max_foot_RMSE_m": 0.015025172382593155,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.014964856207370758,
+        "real": 0.014348008669912815
+      },
+      "unique_aux_windows": 5202,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "mixed",
+      "seed": 42,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.009561248123645782,
+            0.0007583056576550007
+          ],
+          "max_foot_RMSE_m": 0.009561248123645782,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9949324131011963,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.01521779503673315,
+            0.009098412469029427
+          ],
+          "max_foot_RMSE_m": 0.01521779503673315,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.05706772580742836,
+        "real": 0.007124987430870533
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "sim_only",
+      "seed": 42,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.009089631028473377,
+            0.000684174126945436
+          ],
+          "max_foot_RMSE_m": 0.009089631028473377,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9949324131011963,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015496251173317432,
+            0.010956700891256332
+          ],
+          "max_foot_RMSE_m": 0.015496251173317432,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.014752419665455818,
+        "real": 0.013413771986961365
+      },
+      "unique_aux_windows": 5202,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "hierarchy",
+      "mode": "mixed",
+      "seed": 43,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.009503580629825592,
+            0.0007781930034980178
+          ],
+          "max_foot_RMSE_m": 0.009503580629825592,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.994369387626648,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.014389913529157639,
+            0.006163599900901318
+          ],
+          "max_foot_RMSE_m": 0.014389913529157639,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.057403143495321274,
+        "real": 0.007107624318450689
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "hierarchy",
+      "mode": "sim_only",
+      "seed": 43,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.009878862649202347,
+            0.000834483711514622
+          ],
+          "max_foot_RMSE_m": 0.009878862649202347,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9946509003639221,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.014410371892154217,
+            0.006311238277703524
+          ],
+          "max_foot_RMSE_m": 0.014410371892154217,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.014478861354291439,
+        "real": 0.013308366760611534
+      },
+      "unique_aux_windows": 5143,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "mixed",
+      "seed": 43,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.010498994961380959,
+            0.0007890890119597316
+          ],
+          "max_foot_RMSE_m": 0.010498994961380959,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9942286014556885,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015048852190375328,
+            0.007567277178168297
+          ],
+          "max_foot_RMSE_m": 0.015048852190375328,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.9701492786407471,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.05743382126092911,
+        "real": 0.0070763337425887585
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "sim_only",
+      "seed": 43,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.011186648160219193,
+            0.0009489998337812722
+          ],
+          "max_foot_RMSE_m": 0.011186648160219193,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9938063025474548,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015102779492735863,
+            0.007288903929293156
+          ],
+          "max_foot_RMSE_m": 0.015102779492735863,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.9701492786407471,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.01466607116162777,
+        "real": 0.012549984268844128
+      },
+      "unique_aux_windows": 5143,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "hierarchy",
+      "mode": "mixed",
+      "seed": 44,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.007652435917407274,
+            0.0005863354890607297
+          ],
+          "max_foot_RMSE_m": 0.007652435917407274,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9946509003639221,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.014600946567952633,
+            0.00656847283244133
+          ],
+          "max_foot_RMSE_m": 0.014600946567952633,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.05949223041534424,
+        "real": 0.007547813467681408
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "hierarchy",
+      "mode": "sim_only",
+      "seed": 44,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.008235359564423561,
+            0.0006109100650064647
+          ],
+          "max_foot_RMSE_m": 0.008235359564423561,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9945101141929626,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015510640107095242,
+            0.008788534440100193
+          ],
+          "max_foot_RMSE_m": 0.015510640107095242,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.015210573561489582,
+        "real": 0.01351252943277359
+      },
+      "unique_aux_windows": 5141,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "mixed",
+      "seed": 44,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.008388045243918896,
+            0.0006516025168821216
+          ],
+          "max_foot_RMSE_m": 0.008388045243918896,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.9945101141929626,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.015558185055851936,
+            0.008521012030541897
+          ],
+          "max_foot_RMSE_m": 0.015558185055851936,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.059649061411619186,
+        "real": 0.007500973995774984
+      },
+      "unique_aux_windows": 604,
+      "actual_auxiliary_domain": "real",
+      "real_shared_encoder_gradient_used": true,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    },
+    {
+      "architecture": "flat",
+      "mode": "sim_only",
+      "seed": 44,
+      "updates": 600,
+      "parameters": 445417,
+      "validation": {
+        "2": {
+          "horizon_s": 0.9599999785423279,
+          "windows": 148,
+          "valid_target_frames": 3552,
+          "foot_RMSE_m": [
+            0.008633388206362724,
+            0.000688187952619046
+          ],
+          "max_foot_RMSE_m": 0.008633388206362724,
+          "persistence_foot_RMSE_m": [
+            0.04225834831595421,
+            0.0015586164081469178
+          ],
+          "contact_accuracy": 0.994369387626648,
+          "complete_windows": 148
+        },
+        "3": {
+          "horizon_s": 3.1999998092651367,
+          "windows": 148,
+          "valid_target_frames": 2747,
+          "foot_RMSE_m": [
+            0.016386227682232857,
+            0.009386415593326092
+          ],
+          "max_foot_RMSE_m": 0.016386227682232857,
+          "persistence_foot_RMSE_m": [
+            0.06207991763949394,
+            0.04599786922335625
+          ],
+          "contact_accuracy": 0.969967246055603,
+          "complete_windows": 120
+        }
+      },
+      "auxiliary_joint_RMSE_rad": {
+        "sim": 0.014799035154283047,
+        "real": 0.014007828198373318
+      },
+      "unique_aux_windows": 5141,
+      "actual_auxiliary_domain": "sim",
+      "real_shared_encoder_gradient_used": false,
+      "no_success_label_loss": true,
+      "gate_2cm_90pct_at096": true,
+      "hardware_qualification": false,
+      "PPO": false
+    }
+  ],
+  "all_arms_complete": true,
+  "frozen_input_integrity": true,
+  "changed": []
+}

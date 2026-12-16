@@ -1,0 +1,72 @@
+{
+  "candidate_scores": [
+    {
+      "name": "recorded_commands",
+      "eligible": true,
+      "support": {
+        "phase_valid": true,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.0,
+        "passed": true,
+        "total_torque_and_balance_verified": false
+      },
+      "score": 904.2442812196324,
+      "latent_goal_cost": 2.0227205753326416,
+      "predicted_max_tilt_deg": 386.60185124788933,
+      "predicted_box_penetration_m": 3.1454741452515615,
+      "raw_research_cost": 904.2442812196324
+    },
+    {
+      "name": "hold_current_command",
+      "eligible": true,
+      "support": {
+        "phase_valid": true,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.0,
+        "passed": true,
+        "total_torque_and_balance_verified": false
+      },
+      "score": 1.3066765069961548,
+      "latent_goal_cost": 1.3066765069961548,
+      "predicted_max_tilt_deg": -973.3228423444003,
+      "predicted_box_penetration_m": 0.0,
+      "raw_research_cost": 1.3066765069961548
+    },
+    {
+      "name": "invalid_command",
+      "eligible": false,
+      "support": {
+        "phase_valid": false,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.07692307692307693,
+        "passed": false,
+        "total_torque_and_balance_verified": false
+      },
+      "score": null
+    }
+  ],
+  "selected_index": null,
+  "research_best_index": 1,
+  "decision": "abstain",
+  "prediction_quality_checks": {
+    "observed_foot_x": false,
+    "observed_foot_z": true,
+    "rollout_tilt": false,
+    "rollout_foot_x": false,
+    "low_level_better_than_persistence": false
+  },
+  "observation_source": "one shared observed history; no candidate future images",
+  "hardware_execution_approved": false,
+  "physical_crossing_success_verified": false,
+  "ranking_success_rate": null,
+  "requires_closed_loop_physics_evaluation": true,
+  "planner": "finite candidates, independent multiscale JEPA rollout; not upstream top-down optimizer",
+  "obstacle": {
+    "height": 0.04,
+    "depth": 0.05,
+    "near": 0.08
+  }
+}

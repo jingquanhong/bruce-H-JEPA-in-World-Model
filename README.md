@@ -2,6 +2,8 @@
 
 A thesis research workspace for armless BRUCE obstacle crossing, lateral bypass and contact-aware replanning. The active simulation uses MuJoCo, frozen H-JEPA representations, action-conditioned future prediction and feedback whole-body control.
 
+The [code guide and benchmark reports](code/README.md) include demos, training commands and evaluation results. Download the offline datasets from [ModelScope](https://modelscope.cn/datasets/CodexLovers/Bruce_H-JEPA_in_WorldModel_data) or the [partial Hugging Face mirror](https://huggingface.co/datasets/durandalzip/Bruce_H-JEPA_in_WorldModel_data). Place the downloaded collections under `data/` using their original paths.
+
 ## Repository layout
 
 ```text
@@ -11,6 +13,7 @@ H-JEPA/
   data/       # project-generated observations, datasets and training caches
   results/    # simulation executions, protocols, figures, videos and reports
   logs/       # training/execution logs, provenance and cleanup manifests
+  real_deploy/ # real-robot deployment scripts and plans
   archives/   # historical source bundles kept for audit and reproduction
   run.sh      # local simulation/training entry
 ```

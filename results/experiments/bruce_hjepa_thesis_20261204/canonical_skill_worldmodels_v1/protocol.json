@@ -1,0 +1,32 @@
+{
+  "frozen_sha256": {
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_canonical_skill_training.py": "124c352a41115400ab78f9b8ff9dad616b83c12fbb506a5a7b2efc16591fd372",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/bruce_masked_skill_training.py": "7557895cee3a71251c4a0b96957ea22439100eb2c73065f60fb103f48c105721",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/canonical_controller_macro.py": "fed6b48dc5df1ecab886a32876c3088276695255b44ffa4242de84a49c1b6b92",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/scripts/data/bruce/skill_block_predictor.py": "3b3ef3ee8c60593375a5c4f6da0d7ff873e5b47f60efed9e55b4100950fb73fb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/hierarchy/train_latent_cache.pt": "e67ab95b485a3cbf3e0880f390b2591d4f38191f0fbf2aba942842d2130096ed",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/hierarchy/val_latent_cache.pt": "c3e66cf41662cc3e79330b9fabd011030b7d06f8e4edd68d837ddf7c11d03ebb",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/flat/train_latent_cache.pt": "f773af1c5c04f9d0d08b04153c672311bc0f7684187a5d23345115f29ab9065d",
+    "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/masked_skill_worldmodels_v1/flat/val_latent_cache.pt": "fecc8be31721c8903e1bfa94133882466b19aa07d19007190f4646d404e539c2"
+  },
+  "epochs": 40,
+  "seed": 42,
+  "model_inputs": "Same observed histories and known macros;controller-equivalent near/depth canonicalization at fixedfar",
+  "physical_scene_and_depth_map_changed": false,
+  "context_targets_masks_unchanged": true,
+  "parent_encoders_frozen": true,
+  "head_reinitialized": true,
+  "test_used_for_fit": false,
+  "success_labels_used": false,
+  "motivation": "Post-hoc controller-parameter sensitivity diagnosis,not an independent method design",
+  "near_reference_m": 0.07,
+  "reference_source": "Original calibration train controller measurednear",
+  "validation_gate": {
+    "max_foot_RMSE_first096_m": 0.02,
+    "min_contact_accuracy": 0.9
+  },
+  "default_promoted": false,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false
+}

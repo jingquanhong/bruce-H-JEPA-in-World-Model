@@ -1,0 +1,68 @@
+{
+  "scope": "One training initial condition, matched counterfactual branch histories; development diagnostic",
+  "geometry_fields": [
+    "base_x_m",
+    "tilt_deg",
+    "right_rear_x",
+    "left_rear_x",
+    "right_front_x",
+    "left_front_x",
+    "right_bottom_z",
+    "left_bottom_z"
+  ],
+  "records": [
+    {
+      "strategy": "cross",
+      "geometry_rmse": [
+        0.005046435851277681,
+        0.06522569908689109,
+        0.006162611086074941,
+        0.002325859294301092,
+        0.0062402973191870836,
+        0.002224616422757367,
+        0.00032453337137284914,
+        0.0025244174638094337
+      ],
+      "constant_velocity_rmse": [
+        0.002110421897535644,
+        0.7144576449191479,
+        7.005785594196196e-05,
+        0.004098885024595413,
+        6.383172740797276e-05,
+        0.003160193881591786,
+        0.0003674457745398972,
+        0.020358953383765387
+      ],
+      "actual_left_bottom_final_m": 0.05000635743005711,
+      "predicted_left_bottom_final_m": 0.04452522398676147
+    },
+    {
+      "strategy": "bypass",
+      "geometry_rmse": [
+        0.0035666401453450956,
+        0.025949011484343493,
+        0.0056833530583834365,
+        0.0013011923056117617,
+        0.005727296844951508,
+        0.0012719854332823412,
+        0.0003021938584315925,
+        0.0006818255109011216
+      ],
+      "constant_velocity_rmse": [
+        0.001922564338866705,
+        0.5251621089504755,
+        4.6301917960425076e-05,
+        0.0024107572641762177,
+        7.102278087291117e-05,
+        0.0018321672464654628,
+        0.00036314056845599535,
+        0.011773294955751093
+      ],
+      "actual_left_bottom_final_m": 0.028240740235019657,
+      "predicted_left_bottom_final_m": 0.026478523179080112
+    }
+  ],
+  "predicted_cross_minus_bypass_left_bottom_m": 0.018046700807681355,
+  "actual_cross_minus_bypass_left_bottom_m": 0.021765617195037452,
+  "future_target_read_only_after_imagination": true
+}

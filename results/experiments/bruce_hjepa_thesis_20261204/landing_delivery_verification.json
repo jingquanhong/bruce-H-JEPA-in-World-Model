@@ -1,0 +1,70 @@
+{
+  "updated_at": "2026-12-05T13:06:22.762373+08:00",
+  "models": {
+    "hierarchy": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/hierarchy/l3_seed42/last.pt",
+      "sha256": "6c3204b620f268504a13e4a1a81642d09a1993565fb81aabcea8f116981f0f7d",
+      "epoch": 91,
+      "parameters": 1509607,
+      "train_windows": 3941,
+      "val_windows": 1487,
+      "gradient_norms": {
+        "1": 1.8841007947921753,
+        "2": 1.8266032934188843,
+        "3": 0.43200746178627014
+      }
+    },
+    "flat": {
+      "checkpoint": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/landing_worldmodels_v1/flat/l1_seed42/last.pt",
+      "sha256": "a4aca1af7892bc6457b11aa4c38cee2fb54176945096009138e4fb83b1b54447",
+      "epoch": 91,
+      "parameters": 765951,
+      "train_windows": 3941,
+      "val_windows": 1487,
+      "gradient_norms": {
+        "1": 5.52471923828125
+      }
+    }
+  },
+  "training_episodes": 156,
+  "validation_episodes": 58,
+  "matched_training_windows": true,
+  "legacy_test_not_fitted": true,
+  "datasets": {
+    "evaluation_landing_development_2": {
+      "episodes": 2,
+      "successes": 1,
+      "base_force_zero": true,
+      "raw_RGB": true,
+      "sha256": "4f2561d46a39bf019f23ea5c08ef893ec116124b6e4c675bda606bb50a7d2d23"
+    },
+    "evaluation_landing_mpc_32": {
+      "episodes": 32,
+      "successes": 7,
+      "base_force_zero": true,
+      "raw_RGB": true,
+      "sha256": "35d086eaad32b6e2a263e731f035512d84df2152c0149bc0672fa479b79e8caf"
+    },
+    "evaluation_landing_choice_ablation_8": {
+      "episodes": 8,
+      "successes": 1,
+      "base_force_zero": true,
+      "raw_RGB": true,
+      "sha256": "2e1acb19bf25d1472851e66c182d0318411b104aa91799eed448597408f417da"
+    }
+  },
+  "default_v4_unchanged": true,
+  "total_source_runs": 816,
+  "total_successes": 399,
+  "total_failures": 417,
+  "whole_project_complete": false,
+  "performance_advantage_established": false,
+  "default_promoted": false,
+  "GPU_process_local_recovered": true,
+  "global_driver_repaired": false,
+  "hardware": false,
+  "PPO": false,
+  "meaningful_new_unit_tests": 4,
+  "model_quality_caveat": "0.96s right-foot X forecast RMSE approximately4cm on8 executed no-bias branches",
+  "latency_qualified_for_Khadas": false
+}

@@ -1,0 +1,96 @@
+{
+  "updated_at": "2026-12-05T14:13:47.294016+08:00",
+  "model_integrity": {
+    "landing_worldmodels_v1": {
+      "frozen_inputs_match": true
+    },
+    "grounded_worldmodels_v1": {
+      "frozen_inputs_match": true
+    },
+    "macro_worldmodels_v1": {
+      "frozen_inputs_match": true,
+      "train_episodes": 156,
+      "val_episodes": 58,
+      "parent_groups_disjoint": true,
+      "trajectory_hashes_disjoint": true,
+      "test_excluded": true,
+      "identical_H_flat_windows": true,
+      "windows_per_episode": 8,
+      "repeated_windows_not_new_data": true,
+      "terminal_padding": false,
+      "efficient_forecast_equivalence": {
+        "trained_range_equivalent": true,
+        "max_abs_errors": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "not_a_policy_success_test": true
+      },
+      "models": {
+        "hierarchy": {
+          "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_worldmodels_v1/hierarchy/l3_seed42/last.pt",
+          "sha256": "b692e8a773eef31622d87e86b27ffc3318ed6d9a7a22b39b41aaa94bcf60be58",
+          "epoch_provenance": "94 prior +10 macro adaptation",
+          "action_dim": 15,
+          "horizon_s": 2.0,
+          "parameters": 1486837,
+          "train_windows": 1248,
+          "val_windows": 464
+        },
+        "flat": {
+          "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_worldmodels_v1/flat/l1_seed42/last.pt",
+          "sha256": "45712f83e17c0ddbc1b018b56d2c40f17eecef15b7305060ffd4b6d34dc5c890",
+          "epoch_provenance": "94 prior +10 macro adaptation",
+          "action_dim": 15,
+          "horizon_s": 2.0,
+          "parameters": 743181,
+          "train_windows": 1248,
+          "val_windows": 464
+        }
+      }
+    }
+  },
+  "macro_validation_gate": {
+    "hierarchy": false,
+    "flat": false
+  },
+  "latest_models_promoted": false,
+  "new_model_physical_trials": 0,
+  "expert_bank_development_trials": 2,
+  "expert_dataset_sha256": "ceb2fbe057fae5417bee183e253fab43a4efd28dc7adb48abcb688caa5bc6295",
+  "expert_prefix_checks": [
+    {
+      "state": true,
+      "controller_proprio": true,
+      "truth_robot_state": true,
+      "tasks": true,
+      "motor_request": true,
+      "root_force_zero": true,
+      "speed_within_guard": true,
+      "preaction_RGB_through_decision": true
+    },
+    {
+      "state": true,
+      "controller_proprio": true,
+      "truth_robot_state": true,
+      "tasks": true,
+      "motor_request": true,
+      "root_force_zero": true,
+      "speed_within_guard": true,
+      "preaction_RGB_through_decision": true
+    }
+  ],
+  "runtime_benchmark": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_forecast_validation_v1/paired_desktop_runtime.json",
+  "chart": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_forecast_validation_v1/results_overview.png",
+  "unique_source_runs": 818,
+  "successes": 400,
+  "failures": 418,
+  "default_v4_unchanged": true,
+  "hardware": false,
+  "PPO": false,
+  "whole_project_complete": false,
+  "whole_body_geometry_diagnostic": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/observed_convex_body_collision_diagnostic_v1/report.json",
+  "macro_body_risk_diagnostic": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/macro_body_collision_validation_v1/report.json",
+  "meaningful_unit_tests_passed": 18
+}

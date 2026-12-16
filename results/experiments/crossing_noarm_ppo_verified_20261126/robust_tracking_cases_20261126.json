@@ -1,0 +1,120 @@
+[
+  {
+    "name": "nominal",
+    "seed": 13,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "sensor",
+    "seed": 101,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 1,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "motor",
+    "seed": 101,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 0,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 0
+    }
+  },
+  {
+    "name": "delay",
+    "seed": 101,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 0,
+      "motor_noise_level": 0,
+      "feedback_delay_steps": 1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "combined",
+    "seed": 101,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "predict_feedback": true
+    }
+  },
+  {
+    "name": "combined_estimator",
+    "seed": 101,
+    "overrides": {
+      "tracking_reference": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main./output/crossing_noarm_ppo_verified_20261126/h5cm_balance_20261126_12_video",
+      "tracking_kp": 40,
+      "tracking_kd": 1,
+      "imu_balance_kp": 8,
+      "imu_balance_kd": 1,
+      "capture_gain": 0.0,
+      "mesh_contacts": false,
+      "stance_orientation_weight": 0,
+      "hip_yaw_weight": 0,
+      "posture_weight": 0,
+      "noise_level": 1,
+      "motor_noise_level": 1,
+      "feedback_delay_steps": 1,
+      "contact_estimator": true,
+      "predict_feedback": true
+    }
+  }
+]

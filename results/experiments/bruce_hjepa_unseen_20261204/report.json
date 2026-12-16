@@ -1,0 +1,1041 @@
+{
+  "manifest": {
+    "checkpoint": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_paired_20261204/residual_experiment/l3_seed42/last.pt",
+    "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+    "model_training_performed": false,
+    "hardware_access": false,
+    "obstacle_geometry_source": "provided dimensions",
+    "cases": [
+      {
+        "id": "h45_d60_s9501_fixed",
+        "height": 0.045,
+        "depth": 0.06,
+        "seed": 9501,
+        "method": "fixed"
+      },
+      {
+        "id": "h45_d60_s9501_hjepa",
+        "height": 0.045,
+        "depth": 0.06,
+        "seed": 9501,
+        "method": "hjepa"
+      },
+      {
+        "id": "h55_d60_s9502_fixed",
+        "height": 0.055,
+        "depth": 0.06,
+        "seed": 9502,
+        "method": "fixed"
+      },
+      {
+        "id": "h55_d60_s9502_hjepa",
+        "height": 0.055,
+        "depth": 0.06,
+        "seed": 9502,
+        "method": "hjepa"
+      }
+    ],
+    "baseline": "same estimator, WBC, landing feedback, noise, fixed 2cm clearance",
+    "hjepa": "one current-observation choice of 1mm/2cm/4cm clearance before first swing",
+    "task_proposal": "online controller clone, held measured state, nominal phase progression",
+    "policy": "frozen checkpoint and costs; do not tune from these outcomes",
+    "trial_unit": "one obstacle/seed pair; methods share initial conditions",
+    "training_obstacle_geometries": [
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.02
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.07,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.03
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      },
+      {
+        "width_y_m": 0.5,
+        "depth_x_m": 0.05,
+        "height_z_m": 0.04
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "h45_d60_s9501_fixed",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "fixed",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h45_d60_s9501_fixed",
+      "success": true,
+      "outcome": "crossing_success",
+      "returncode": 0,
+      "time_s": 8.799999999999608,
+      "metrics": {
+        "max_motor_speed_rad_s": 7.522834777832031,
+        "max_motor_current_A": 14.992613792419434,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.27176034450531006,
+          0.2195594310760498
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": null
+    },
+    {
+      "id": "h45_d60_s9501_hjepa",
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "method": "hjepa",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h45_d60_s9501_hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "returncode": 0,
+      "time_s": 8.799999999999608,
+      "metrics": {
+        "max_motor_speed_rad_s": 8.942680358886719,
+        "max_motor_current_A": 16.302078247070312,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.29080864787101746,
+          0.24577245116233826
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": {
+        "decisions": [
+          {
+            "clock_s": 2.9799999999998934,
+            "plan_clock_s": 0.9800000000000008,
+            "boundary": 0,
+            "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+            "candidates": [
+              {
+                "clearance_m": 0.001,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 15.535904849522044,
+                "lift_effort_cost": 2.5000000000000005e-05,
+                "latent_goal_cost": 3.0658798217773438,
+                "predicted_max_tilt_deg": 3.300381349985539,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 12.4700000277447,
+                "raw_research_cost": 15.535879849522043
+              },
+              {
+                "clearance_m": 0.02,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.231192521650794,
+                "lift_effort_cost": 0.01,
+                "latent_goal_cost": 3.2026281356811523,
+                "predicted_max_tilt_deg": 3.441110617656794,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 11.018564385969642,
+                "raw_research_cost": 14.221192521650794
+              },
+              {
+                "clearance_m": 0.04,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.173503844621413,
+                "lift_effort_cost": 0.04,
+                "latent_goal_cost": 3.3668994903564453,
+                "predicted_max_tilt_deg": 3.498954725729078,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.766604354264969,
+                "raw_research_cost": 14.133503844621414
+              }
+            ],
+            "selected_index": 2,
+            "selected_clearance_m": 0.04,
+            "fallback": null,
+            "horizon_s": 0.24,
+            "proposal": "current controller clone; held observed state; nominal phase progression",
+            "execution": "selected clearance parameter; live estimator feedback/contact gates/WBC",
+            "future_observations_used": false,
+            "recorded_future_commands_used": false,
+            "obstacle_geometry_source": "provided experiment dimensions; not vision estimation",
+            "inference_wall_s": 0.4990214810241014
+          }
+        ],
+        "physical_execution": true,
+        "hardware_actuated": false,
+        "parameter_selection_only": true
+      }
+    },
+    {
+      "id": "h55_d60_s9502_fixed",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "fixed",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h55_d60_s9502_fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "returncode": 0,
+      "time_s": 4.799999999999693,
+      "metrics": {
+        "max_motor_speed_rad_s": 10.803509712219238,
+        "max_motor_current_A": 25.316402435302734,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26022660732269287,
+          0.31610360741615295
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": null
+    },
+    {
+      "id": "h55_d60_s9502_hjepa",
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "method": "hjepa",
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_unseen_20261204/h55_d60_s9502_hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "returncode": 0,
+      "time_s": 4.799999999999693,
+      "metrics": {
+        "max_motor_speed_rad_s": 10.803509712219238,
+        "max_motor_current_A": 25.316402435302734,
+        "max_root_control_force": 0.0,
+        "obstacle_contact": false,
+        "obstacle_collision_links": [],
+        "final_foot_rear_x_m": [
+          0.26022660732269287,
+          0.31610360741615295
+        ],
+        "required_foot_rear_x_m": 0.14500000000000002
+      },
+      "decisions": {
+        "decisions": [
+          {
+            "clock_s": 2.9799999999998934,
+            "plan_clock_s": 0.9800000000000008,
+            "boundary": 0,
+            "checkpoint_sha256": "598f97becad0c6f03dbc8d71b2f0eed82a341bf6f7d42945efe3eddde766c6c5",
+            "candidates": [
+              {
+                "clearance_m": 0.001,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.559213605487276,
+                "lift_effort_cost": 2.5000000000000005e-05,
+                "latent_goal_cost": 3.1379616260528564,
+                "predicted_max_tilt_deg": 3.383351988067225,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 11.421226979434419,
+                "raw_research_cost": 14.559188605487275
+              },
+              {
+                "clearance_m": 0.02,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.0,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.102888859241132,
+                "lift_effort_cost": 0.01,
+                "latent_goal_cost": 3.293067216873169,
+                "predicted_max_tilt_deg": 3.4863227384132522,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.799821642367963,
+                "raw_research_cost": 14.092888859241132
+              },
+              {
+                "clearance_m": 0.04,
+                "support": {
+                  "phase_valid": true,
+                  "task_workspace": true,
+                  "task_velocity_bounds": true,
+                  "outside_training_fraction": 0.008333333333333333,
+                  "passed": true,
+                  "total_torque_and_balance_verified": false
+                },
+                "score": 14.169617333650933,
+                "lift_effort_cost": 0.04,
+                "latent_goal_cost": 3.4472320079803467,
+                "predicted_max_tilt_deg": 3.5214753742575944,
+                "predicted_box_penetration_m": 0.0,
+                "progress_cost": 10.682385325670587,
+                "raw_research_cost": 14.129617333650934
+              }
+            ],
+            "selected_index": 1,
+            "selected_clearance_m": 0.02,
+            "fallback": null,
+            "horizon_s": 0.24,
+            "proposal": "current controller clone; held observed state; nominal phase progression",
+            "execution": "selected clearance parameter; live estimator feedback/contact gates/WBC",
+            "future_observations_used": false,
+            "recorded_future_commands_used": false,
+            "obstacle_geometry_source": "provided experiment dimensions; not vision estimation",
+            "inference_wall_s": 0.18420294299721718
+          }
+        ],
+        "physical_execution": true,
+        "hardware_actuated": false,
+        "parameter_selection_only": true
+      }
+    }
+  ],
+  "independent_conditions": 2,
+  "completed": 4,
+  "world_model_selected_physics_trials": true,
+  "real_robot_verified": false,
+  "conclusion": "inspect all results; no population success-rate claim",
+  "method_counts": {
+    "fixed": {
+      "attempts": 2,
+      "successes": 1,
+      "failures": 1
+    },
+    "hjepa": {
+      "attempts": 2,
+      "successes": 1,
+      "failures": 1
+    }
+  },
+  "selected_action_forecasts": [
+    {
+      "id": "h45_d60_s9501_hjepa",
+      "decision": 1,
+      "clock_s": 2.9799999999998934,
+      "samples": 12,
+      "rmse": {
+        "base_x_m": 0.010189339082841304,
+        "tilt_deg": 0.24060594447154257,
+        "right_rear_x_m": 0.005636045051029749,
+        "left_rear_x_m": 0.018910883805004993,
+        "right_front_x_m": 0.0057882739274476265,
+        "left_front_x_m": 0.019004081281950556,
+        "right_bottom_z_m": 0.0007703483479332712,
+        "left_bottom_z_m": 0.009306869654935868
+      },
+      "task_execution_rmse": {
+        "phase": 0.27386127875258304,
+        "com_x": 0.0006832041997701241,
+        "com_y": 0.0010222369287119875,
+        "com_z": 2.815388810972763e-09,
+        "com_vx": 0.03960152433339868,
+        "com_vy": 0.10708819448218204,
+        "com_vz": 0.0,
+        "right_x": 8.201750389957851e-11,
+        "right_y": 3.586895502838419e-09,
+        "right_z": 1.152183348729352e-10,
+        "left_x": 0.005356887852295162,
+        "left_y": 0.0013730799744868553,
+        "left_z": 0.00459276648577701
+      },
+      "note": "Nominal held-state proposals differ from live-feedback task execution",
+      "prediction": [
+        [
+          0.004293464124202728,
+          1.6626488902337293,
+          -0.03461150971118248,
+          -0.0420623647642321,
+          0.06001812829796619,
+          0.05296810905712842,
+          -0.0016759229297348688,
+          -0.001807390065334532
+        ],
+        [
+          0.0038271695375442505,
+          1.7517030959918076,
+          -0.03581966523717634,
+          -0.04454101376033288,
+          0.05876169813377122,
+          0.05054089251358362,
+          -0.001280665219234603,
+          -0.0015461459820101664
+        ],
+        [
+          0.00530126690864563,
+          1.9772554801476532,
+          -0.0361838891026224,
+          -0.0470084850612227,
+          0.058318948092233605,
+          0.048609931735500836,
+          -0.0012795584251707633,
+          0.0011114651359686485
+        ],
+        [
+          0.009071111679077148,
+          2.331644393059567,
+          -0.03520216957723822,
+          -0.05011872492894343,
+          0.05946888062358626,
+          0.04614974207300585,
+          -0.001080297321714576,
+          0.007600855109512021
+        ],
+        [
+          0.013162754476070404,
+          2.539542794119751,
+          -0.033337562027751004,
+          -0.05035109139421638,
+          0.06152391363618739,
+          0.046000829927671516,
+          -0.0008865925831855852,
+          0.016962755009309403
+        ],
+        [
+          0.016544707119464874,
+          2.678575571154605,
+          -0.031007980287243844,
+          -0.04841339266707645,
+          0.06386370675250808,
+          0.04790965514626372,
+          -0.0009262057342593472,
+          0.028048904866054145
+        ],
+        [
+          0.018469959497451782,
+          2.8296399961926135,
+          -0.029605754703990864,
+          -0.04602728501078076,
+          0.06550865797269911,
+          0.050425668792742635,
+          -0.0017768301452033772,
+          0.039737372731305495
+        ],
+        [
+          0.021360784769058228,
+          3.035181063659811,
+          -0.02790105633247207,
+          -0.04047447220643396,
+          0.06741245235642884,
+          0.05618277520420616,
+          -0.002350043830154625,
+          0.05120031108250248
+        ],
+        [
+          0.025588691234588623,
+          3.278850363621764,
+          -0.02659753051170651,
+          -0.029825706442134635,
+          0.0688184511073317,
+          0.06702886952586823,
+          -0.002571959846331913,
+          0.06197801729212706
+        ],
+        [
+          0.030603952705860138,
+          3.4652680153902424,
+          -0.026579959890562575,
+          -0.012570801822090034,
+          0.06890547357415354,
+          0.08434077152544221,
+          -0.002547361627286141,
+          0.07059896680011128
+        ],
+        [
+          0.03560207039117813,
+          3.498954725729078,
+          -0.027349538578383015,
+          0.009871990525805507,
+          0.06844209544202078,
+          0.10660409398118598,
+          -0.002560993289808182,
+          0.0769020210965793
+        ],
+        [
+          0.04039857164025307,
+          3.3510948225419432,
+          -0.02811555997058319,
+          0.03576624910908657,
+          0.06786755813606307,
+          0.13209796720255734,
+          -0.0026748052026457844,
+          0.08139874205666658
+        ]
+      ],
+      "truth": [
+        [
+          0.003917143680155277,
+          1.6663612127304077,
+          -0.033958375453948975,
+          -0.042016707360744476,
+          0.06054466962814331,
+          0.05284930393099785,
+          -0.0011012479662895203,
+          -0.0009303800761699677
+        ],
+        [
+          0.00496151065453887,
+          1.7546851634979248,
+          -0.03398330509662628,
+          -0.042007654905319214,
+          0.06053848937153816,
+          0.05285068228840828,
+          -0.0012771598994731903,
+          -0.000830773264169693
+        ],
+        [
+          0.006055876147001982,
+          1.8499141931533813,
+          -0.03401946276426315,
+          -0.04263065755367279,
+          0.06052083894610405,
+          0.0523972250521183,
+          -0.001436714082956314,
+          -0.0002052895724773407
+        ],
+        [
+          0.007128175813704729,
+          2.024777412414551,
+          -0.03408362716436386,
+          -0.04483655095100403,
+          0.06049015745520592,
+          0.050564561039209366,
+          -0.0014926046133041382,
+          0.002320948988199234
+        ],
+        [
+          0.008202076889574528,
+          2.2643396854400635,
+          -0.03422950953245163,
+          -0.0475894957780838,
+          0.0604277141392231,
+          0.048111166805028915,
+          -0.0014979727566242218,
+          0.0075905658304691315
+        ],
+        [
+          0.00936044566333294,
+          2.4898643493652344,
+          -0.03442205488681793,
+          -0.04977049678564072,
+          0.0603545717895031,
+          0.04618632420897484,
+          -0.0015043504536151886,
+          0.015532270073890686
+        ],
+        [
+          0.010657344944775105,
+          2.646118402481079,
+          -0.03461942821741104,
+          -0.05064705014228821,
+          0.06029461696743965,
+          0.045447852462530136,
+          -0.0015176497399806976,
+          0.02559419721364975
+        ],
+        [
+          0.01212188322097063,
+          2.7596018314361572,
+          -0.03482181578874588,
+          -0.04974482208490372,
+          0.06022659316658974,
+          0.046435389667749405,
+          -0.0015213266015052795,
+          0.03688942268490791
+        ],
+        [
+          0.013806556351482868,
+          2.895904779434204,
+          -0.035069212317466736,
+          -0.04615093767642975,
+          0.060116443783044815,
+          0.050162423402071,
+          -0.0015040673315525055,
+          0.04856051132082939
+        ],
+        [
+          0.01582060195505619,
+          3.071604013442993,
+          -0.03539420664310455,
+          -0.03860253840684891,
+          0.05995168909430504,
+          0.05787151679396629,
+          -0.0014701597392559052,
+          0.05979016423225403
+        ],
+        [
+          0.018308015540242195,
+          3.2507052421569824,
+          -0.035789854824543,
+          -0.025956258177757263,
+          0.05975032225251198,
+          0.070600226521492,
+          -0.00143379345536232,
+          0.06979073584079742
+        ],
+        [
+          0.021397726610302925,
+          3.3427529335021973,
+          -0.03619397431612015,
+          -0.007746897637844086,
+          0.05956435203552246,
+          0.08866886049509048,
+          -0.0014246217906475067,
+          0.07796994596719742
+        ]
+      ]
+    },
+    {
+      "id": "h55_d60_s9502_hjepa",
+      "decision": 1,
+      "clock_s": 2.9799999999998934,
+      "samples": 12,
+      "rmse": {
+        "base_x_m": 0.009388782147696168,
+        "tilt_deg": 0.23703850701874812,
+        "right_rear_x_m": 0.005989226750324069,
+        "left_rear_x_m": 0.015010831844123352,
+        "right_front_x_m": 0.006225042699830655,
+        "left_front_x_m": 0.015223401279261207,
+        "right_bottom_z_m": 0.0007468999973947762,
+        "left_bottom_z_m": 0.007556213439922213
+      },
+      "task_execution_rmse": {
+        "phase": 0.24152294576982397,
+        "com_x": 0.00046471688467750617,
+        "com_y": 0.0006913039794434407,
+        "com_z": 1.4842180318108705e-08,
+        "com_vx": 0.036926682812384044,
+        "com_vy": 0.105065147714383,
+        "com_vz": 0.0,
+        "right_x": 2.0251855747943637e-11,
+        "right_y": 3.3176463798412165e-09,
+        "right_z": 2.0680579471132887e-10,
+        "left_x": 0.0036346973304626448,
+        "left_y": 0.0012320534734197163,
+        "left_z": 0.002706008541592587
+      },
+      "note": "Nominal held-state proposals differ from live-feedback task execution",
+      "prediction": [
+        [
+          0.004528254270553589,
+          1.648838556729484,
+          -0.03343583783089156,
+          -0.042832841085568556,
+          0.061159821034355556,
+          0.052174867487745254,
+          -0.001596526850547713,
+          -0.002250351330365139
+        ],
+        [
+          0.004137396812438965,
+          1.7379931929506742,
+          -0.03453240658573121,
+          -0.04517205459425205,
+          0.06001270612196859,
+          0.04990772861776833,
+          -0.001173703646549805,
+          -0.001993491652270682
+        ],
+        [
+          0.005474850535392761,
+          1.9432700881618683,
+          -0.03495077926626224,
+          -0.0473496752887751,
+          0.059559743359777734,
+          0.0481924245828375,
+          -0.0011533327102421255,
+          0.00041210202678966523
+        ],
+        [
+          0.008630424737930298,
+          2.265070017354253,
+          -0.03428315935398424,
+          -0.05022727993087624,
+          0.06040482177630556,
+          0.04588474573131284,
+          -0.0008972947297291346,
+          0.006177749586030609
+        ],
+        [
+          0.012227877974510193,
+          2.4619001555332694,
+          -0.03270406017579207,
+          -0.05056976913551114,
+          0.06214157680412564,
+          0.04562145330971332,
+          -0.0007332134773735018,
+          0.014419713887318292
+        ],
+        [
+          0.015442818403244019,
+          2.5985522206829113,
+          -0.030622261688943803,
+          -0.0486280995841212,
+          0.06423366729831345,
+          0.04754261857596936,
+          -0.0008218161302590322,
+          0.024282707622098842
+        ],
+        [
+          0.01739291101694107,
+          2.747736332703905,
+          -0.029238836877558835,
+          -0.046582915158469004,
+          0.06585877616350394,
+          0.049710256683262434,
+          -0.0016633752912380284,
+          0.03509288027225674
+        ],
+        [
+          0.01982051134109497,
+          2.9531325090304965,
+          -0.02770478576137684,
+          -0.04215044214100962,
+          0.06759194530144627,
+          0.05436833057880502,
+          -0.0022513083220012733,
+          0.04591029052597964
+        ],
+        [
+          0.023744776844978333,
+          3.2060136261756096,
+          -0.026147921482585185,
+          -0.03275598878515619,
+          0.06925388479223243,
+          0.06399794712097209,
+          -0.002434906636602327,
+          0.05629654483167052
+        ],
+        [
+          0.028775185346603394,
+          3.4200303779239656,
+          -0.02553504395868335,
+          -0.01605592272349128,
+          0.06988686899404054,
+          0.08079763277618737,
+          -0.0024688407012337828,
+          0.06461799578745273
+        ],
+        [
+          0.03403197601437569,
+          3.4863227384132522,
+          -0.02599838492996901,
+          0.00704007223101908,
+          0.0697266794682391,
+          0.10372544178558568,
+          -0.002502216241433635,
+          0.0703569485983046
+        ],
+        [
+          0.03909841179847717,
+          3.3533236002343223,
+          -0.026639915271849918,
+          0.034232568646483504,
+          0.06929376453164054,
+          0.1304914506290118,
+          -0.0026533352711753666,
+          0.07417056462839232
+        ]
+      ],
+      "truth": [
+        [
+          0.0030825419817119837,
+          1.6682392358779907,
+          -0.03377584367990494,
+          -0.042089663445949554,
+          0.060812998563051224,
+          0.05285285785794258,
+          -0.00112098827958107,
+          -0.000931818038225174
+        ],
+        [
+          0.0041310349479317665,
+          1.762030839920044,
+          -0.03380327671766281,
+          -0.04209280014038086,
+          0.06079971045255661,
+          0.052852604538202286,
+          -0.0013106651604175568,
+          -0.0007934048771858215
+        ],
+        [
+          0.005254564806818962,
+          1.8625659942626953,
+          -0.033850207924842834,
+          -0.04289279133081436,
+          0.06075448915362358,
+          0.05226178094744682,
+          -0.0014437101781368256,
+          1.601502299308777e-05
+        ],
+        [
+          0.006391799543052912,
+          2.0375924110412598,
+          -0.03390594571828842,
+          -0.044906094670295715,
+          0.060688529163599014,
+          0.05059223249554634,
+          -0.0014969930052757263,
+          0.0027310140430927277
+        ],
+        [
+          0.0075490521267056465,
+          2.248814344406128,
+          -0.033975906670093536,
+          -0.04708392918109894,
+          0.0605623759329319,
+          0.04866156727075577,
+          -0.001511901617050171,
+          0.007884342223405838
+        ],
+        [
+          0.008789116516709328,
+          2.437991142272949,
+          -0.03414929658174515,
+          -0.04853181540966034,
+          0.06049831956624985,
+          0.04731005057692528,
+          -0.0015226304531097412,
+          0.015311900526285172
+        ],
+        [
+          0.010153325274586678,
+          2.562389373779297,
+          -0.03432682156562805,
+          -0.04876916855573654,
+          0.060448452830314636,
+          0.04705417528748512,
+          -0.0015379302203655243,
+          0.0244474858045578
+        ],
+        [
+          0.011666938662528992,
+          2.6707844734191895,
+          -0.03451862931251526,
+          -0.04735992103815079,
+          0.06037921831011772,
+          0.0484798438847065,
+          -0.0015376992523670197,
+          0.034516409039497375
+        ],
+        [
+          0.013393213972449303,
+          2.8165411949157715,
+          -0.03476942330598831,
+          -0.04324483126401901,
+          0.060261961072683334,
+          0.05276482552289963,
+          -0.0015164539217948914,
+          0.04478444904088974
+        ],
+        [
+          0.01545210462063551,
+          3.0020484924316406,
+          -0.03510568290948868,
+          -0.03498300909996033,
+          0.060091856867074966,
+          0.06121009215712547,
+          -0.001480747014284134,
+          0.05453895777463913
+        ],
+        [
+          0.017986631020903587,
+          3.179769277572632,
+          -0.035506635904312134,
+          -0.021398507058620453,
+          0.05989661067724228,
+          0.07485981285572052,
+          -0.0014499947428703308,
+          0.06311196088790894
+        ],
+        [
+          0.021113064140081406,
+          3.256361484527588,
+          -0.035899579524993896,
+          -0.0021625682711601257,
+          0.05972311273217201,
+          0.09389819204807281,
+          -0.0014467127621173859,
+          0.07004696130752563
+        ]
+      ]
+    }
+  ],
+  "model_selected_trial_count": 2,
+  "paired_prefix_audits": [
+    {
+      "height": 0.045,
+      "depth": 0.06,
+      "seed": 9501,
+      "prefix_s": 2.9799999999998934,
+      "max_absolute_differences": {
+        "state": 0.0,
+        "controller_proprio": 0.0,
+        "motor_request": 0.0
+      },
+      "identical": true
+    },
+    {
+      "height": 0.055,
+      "depth": 0.06,
+      "seed": 9502,
+      "prefix_s": 2.9799999999998934,
+      "max_absolute_differences": {
+        "state": 0.0,
+        "controller_proprio": 0.0,
+        "motor_request": 0.0
+      },
+      "identical": true
+    }
+  ],
+  "trajectory_uniqueness": {
+    "trial_records": 4,
+    "unique_trajectories": 3,
+    "hashes": {
+      "h45_d60_s9501_fixed": "e034101a6b6229aa59a4ed422d6b89d9de45fd5c5769085077b59066ee339907",
+      "h45_d60_s9501_hjepa": "7ac2b13290c0b0c8815c4175e60fe687f06b3027a6de21d9579b0595b773de22",
+      "h55_d60_s9502_fixed": "5c588d00e2a3e64ea5d58a64313fb3aa7e4f5fc7219aa1cdf06194914d08e55e",
+      "h55_d60_s9502_hjepa": "5c588d00e2a3e64ea5d58a64313fb3aa7e4f5fc7219aa1cdf06194914d08e55e"
+    },
+    "note": "Paired repeated trajectories are not independent data"
+  },
+  "actuator_audits": [
+    {
+      "id": "h45_d60_s9501_fixed",
+      "success": true,
+      "outcome": "crossing_success",
+      "peak_motor_speed_rad_s": 7.522834777832031,
+      "peak_requested_motor_velocity_rad_s": 6.766032787399668,
+      "contact_phase_at_end": 0,
+      "final_hold_steps": 150
+    },
+    {
+      "id": "h45_d60_s9501_hjepa",
+      "success": true,
+      "outcome": "crossing_success",
+      "peak_motor_speed_rad_s": 8.942680358886719,
+      "peak_requested_motor_velocity_rad_s": 7.103798111063993,
+      "contact_phase_at_end": 0,
+      "final_hold_steps": 150
+    },
+    {
+      "id": "h55_d60_s9502_fixed",
+      "success": false,
+      "outcome": "actuator_guard",
+      "peak_motor_speed_rad_s": 10.803509712219238,
+      "peak_requested_motor_velocity_rad_s": 17.911200727936627,
+      "contact_phase_at_end": 0,
+      "final_hold_steps": 0,
+      "first_guard_clock_s": 4.799999999999693,
+      "speed_guard_component_triggered": true,
+      "note": "Speed component exceeds 10rad/s; other guard components not ruled out"
+    },
+    {
+      "id": "h55_d60_s9502_hjepa",
+      "success": false,
+      "outcome": "actuator_guard",
+      "peak_motor_speed_rad_s": 10.803509712219238,
+      "peak_requested_motor_velocity_rad_s": 17.911200727936627,
+      "contact_phase_at_end": 0,
+      "final_hold_steps": 0,
+      "first_guard_clock_s": 4.799999999999693,
+      "speed_guard_component_triggered": true,
+      "note": "Speed component exceeds 10rad/s; other guard components not ruled out"
+    }
+  ],
+  "evidence_scope": "Two supplied-dimension unseen geometry/seed conditions; no retraining",
+  "limitations": [
+    "Only one clearance choice before swing one, not full receding-horizon planning",
+    "Obstacle dimensions supplied; unseen-obstacle perception not evaluated",
+    "Nominal candidate futures hold current estimator state and assume nominal phase timing",
+    "Actual task execution retains live feedback/contact gates and differs from nominal futures",
+    "Motor fault/torque risk is not a learned planning target",
+    "No population generalization or real robot success claim"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "train_crossing_verified.py": "77cb33ade749e9affbfea025aa46bdec046481620dbe0979058cc1e6163c0311",
+  "crossing_verified_env.py": "bf8c082dd35a68734b63d9d2bab8c24eef0fd945a93ec225329a05c8919c6d88",
+  "train_crossing_noarm_ppo.py": "1a1981ad0906bf471318852bee4b73f5634352fd990bd9d750e9bc38fa4c5b53",
+  "rl_crossing_noarm_env.py": "afd65e4b16c5dcdcdcff68be49a03ce3ef6de5e92e8cdb42ab1ec9770e654bdd",
+  "bruce_expert.py": "b5a8170a81638604a75f6498313ef66dd48e69fe4d0c3329bd4acc48f6758405",
+  "standing_wbc.py": "95ad3d8d2531932f7e1ca773cfd1d76e32e4a6cc2e32446af7c00852653f8a13",
+  "qualification.py": "ac9519ededc9862f6031418bc525c02cf5c031cd1ea377fc4504e8ce3ffbca51",
+  "support_geometry.py": "fb02acea7245be505151724aacbf55647804eb0b97a9e7e86fecd342807fef70",
+  "crossing_ik_prior.py": "c4db0ab1ee15a3c5c1e7926d952102c061482628a89f5bb53009171d2453dc6f",
+  "evaluate_crossing_verified.py": "81b3a345993a6ee83e721bbc5217677c2b04df9b5b27ea7c31a02b1a760f0bf4",
+  "render_crossing_verified.py": "7c107f65eac9239a70e3acedbaad7a2fb7b3dd583346d037ea7d4cccbdedcace",
+  "export_crossing_episodes.py": "90d7352ef939ea549e86c6382815616bd4f9f1e8dbc889affe5040517062d0e1",
+  "monitor_crossing_verified.py": "bfc03d105ef8fc2a177a90acf202742cba74b8ca881150632808472a23eb0513",
+  "report_crossing_verified.py": "8b7b81e359cd5f47b4d06168648e69571f1e8d79b0a73b528150f39cfc1b529d",
+  "test_crossing_verified.py": "09c3fbacc3f0fe6023bc4a542d65d4080e2a6e34db27b13ce3926a84cada846e",
+  "live_crossing_view.py": "679a88a7d4c16bc0aadc7ae97102a43a781cbbef600e7a76f977c318f4605488",
+  "koala_actuator.py": "803546a44b8b05f25793b882d4d14669cc93af2a7b1647704c1d62a5517963c5",
+  "guided_crossing_reference.py": "b2603baa58487d745a2c356a27a50ea1c5dec652d8e8de6252ac9b85cf54247e",
+  "urdf": {
+    "path": "/home/user/桌面/H-JEPA/H-JEPA-main/BRUCE-OP-main/Simulation/models/bruce/urdf/bruce_no_arms.urdf",
+    "sha256": "8b0a9ceae578aa4e7835029c93f8694913f7481692543b76c7c2024c43efa248"
+  },
+  "meshes": {
+    "base_link.STL": "20a828c62de1af8ea3765d497ab78879fed347ef1c17543ecc81f8acd7853e8a",
+    "hip_yaw_link_r.STL": "aaaec637053ba1844e8225597fb55f704101505132633ed7a153a357a8767c4b",
+    "hip_pitch_link_r.STL": "e0a1ca48f76d9993bcdb2425fa8e32d174688468cd166c2e76f6be5e8d228abf",
+    "hip_roll_link_r.STL": "b578b0fb1a4876681c504e606d09b97966df67e46fcc357239b02f53fd7aff11",
+    "knee_pitch_link_r.STL": "b7a0262c00c34366484765e7db23b45ebf7d4ca925ff4285b87b9c3676242810",
+    "ankle_pitch_link_r.STL": "1433d342ee594687f12be72331db72ca30db40c596be21c1fb87c3a6086a485e",
+    "hip_yaw_link_l.STL": "f6dd97469c1f0373ce71f9fe4b6e06cdadb747c0c6faf3c9cdc9bdb0d17209a6",
+    "hip_pitch_link_l.STL": "6ebbeeda1e8b50aaa3464a9c9b11fb616bd75172065e9002ebe5b34303793758",
+    "hip_roll_link_l.STL": "80cbb6c59b3a7ac8d688a74a1bc690007adfad9874f900d06a6b145e63d00dab",
+    "knee_pitch_link_l.STL": "4a6483b97e06c73ced831e0c6fedf84da656df7b7410baf2e899327cebbcad10",
+    "ankle_pitch_link_l.STL": "262fd957c5d106dfab372379129d54cb657b4d4869fd03332efad4cbfefee38c"
+  },
+  "model_mass_kg": 4.264916,
+  "active_joints": [
+    "hip_yaw_r",
+    "hip_pitch_r",
+    "hip_roll_r",
+    "knee_pitch_r",
+    "ankle_pitch_r",
+    "hip_yaw_l",
+    "hip_pitch_l",
+    "hip_roll_l",
+    "knee_pitch_l",
+    "ankle_pitch_l"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "torch": "2.14.1+cu130",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "realism_limits": [
+    "Nominal URDF mass/inertia, not measured after physical arm removal",
+    "No identified thermal, battery-sag, backlash or flex model; not hardware-qualified",
+    "No root actuators or external support; two simulated foot contacts, not four real switches"
+  ]
+}

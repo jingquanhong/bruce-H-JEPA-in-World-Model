@@ -1,0 +1,78 @@
+{
+  "candidate_scores": [
+    {
+      "name": "recorded_commands",
+      "eligible": true,
+      "support": {
+        "phase_valid": true,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.0,
+        "passed": true,
+        "total_torque_and_balance_verified": false
+      },
+      "score": 4.702125602437401,
+      "latent_goal_cost": 2.9269282817840576,
+      "predicted_max_tilt_deg": 6.949287733339718,
+      "predicted_box_penetration_m": 0.0026983162270906094,
+      "progress_cost": 1.1006182638806916,
+      "raw_research_cost": 4.702125602437401
+    },
+    {
+      "name": "hold_current_command",
+      "eligible": true,
+      "support": {
+        "phase_valid": true,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.0,
+        "passed": true,
+        "total_torque_and_balance_verified": false
+      },
+      "score": 25.49146326249864,
+      "latent_goal_cost": 3.3844616413116455,
+      "predicted_max_tilt_deg": 3.7044316686291046,
+      "predicted_box_penetration_m": 0.03495830845245058,
+      "progress_cost": 13.36742450807435,
+      "raw_research_cost": 25.49146326249864
+    },
+    {
+      "name": "invalid_command",
+      "eligible": false,
+      "support": {
+        "phase_valid": false,
+        "task_workspace": true,
+        "task_velocity_bounds": true,
+        "outside_training_fraction": 0.07692307692307693,
+        "passed": false,
+        "total_torque_and_balance_verified": false
+      },
+      "score": null
+    }
+  ],
+  "selected_index": null,
+  "research_best_index": 0,
+  "decision": "abstain",
+  "prediction_quality_checks": {
+    "observed_foot_x": true,
+    "observed_foot_z": true,
+    "rollout_tilt": true,
+    "rollout_foot_x": true,
+    "foot_prediction_beats_constant_velocity": true,
+    "rollout_foot_z": true
+  },
+  "requested_horizon_s": 0.8,
+  "validation_horizon_s": 0.24,
+  "horizon_within_validation": false,
+  "observation_source": "one shared observed history; no candidate future images",
+  "hardware_execution_approved": false,
+  "physical_crossing_success_verified": false,
+  "ranking_success_rate": null,
+  "requires_closed_loop_physics_evaluation": true,
+  "planner": "finite candidates, independent multiscale JEPA rollout; not upstream top-down optimizer",
+  "obstacle": {
+    "height": 0.04,
+    "depth": 0.05,
+    "near": 0.08
+  }
+}

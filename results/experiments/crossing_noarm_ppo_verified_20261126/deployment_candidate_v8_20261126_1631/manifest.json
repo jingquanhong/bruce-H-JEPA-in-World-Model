@@ -1,0 +1,45 @@
+{
+  "policy_status": "experimental_not_hardware_qualified",
+  "task_dimensions_m": {
+    "width": 0.5,
+    "thickness": 0.02,
+    "height": 0.01
+  },
+  "checkpoint_sha256": "d3c596850d6ceaa713ca0a9da829a783446f5904a52f6e042887c9650f962df7",
+  "checkpoint_iteration": 32,
+  "observation_dimension": 83,
+  "action_dimension": 10,
+  "inference_cpu_p95_ms_this_host": 0.010971600431730623,
+  "inference_cpu_max_difference": 0.0,
+  "numpy_inference_max_difference": 8.940696716308594e-08,
+  "strict_training_successes": 0,
+  "independent_evaluation_successes": null,
+  "control_pipeline": [
+    "50 Hz residual policy",
+    "retimed joint reference plus filtered residual",
+    "motor reference speed/angle governor",
+    "200 Hz joint PD plus feedforward",
+    "motor torque-speed/burst operating limits"
+  ],
+  "required_hardware_integration": [
+    "BRUCE state-estimator adapter for observation_schema.json",
+    "calibrated joint zeros and matching leg linkage",
+    "phase and support-contact controller with the recorded reference",
+    "existing low-level command and stop interfaces"
+  ],
+  "hardware_commands_executed": false,
+  "scope": "Offline package. Simulation screens and CPU timing do not qualify hardware deployment.",
+  "files": [
+    "guided_reference.npz",
+    "actuator_profile.json",
+    "controller.json",
+    "config.json",
+    "reference_validation.json",
+    "actor_cpu.ts",
+    "actor_numpy.npz",
+    "policy_numpy.py",
+    "observation_schema.json",
+    "koala_actuator.py",
+    "qualification.py"
+  ]
+}

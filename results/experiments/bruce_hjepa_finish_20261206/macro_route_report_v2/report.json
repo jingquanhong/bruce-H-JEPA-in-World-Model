@@ -1,0 +1,1619 @@
+{
+  "groups": {
+    "hierarchy": {
+      "successes": 6,
+      "trials": 8,
+      "routes": [
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass"
+      ]
+    },
+    "flat": {
+      "successes": 5,
+      "trials": 8,
+      "routes": [
+        "bypass",
+        "bypass",
+        "cross",
+        "cross",
+        "bypass",
+        "bypass",
+        "bypass",
+        "bypass"
+      ]
+    },
+    "rule": {
+      "successes": 7,
+      "trials": 8,
+      "routes": [
+        "cross",
+        "bypass",
+        "cross",
+        "bypass",
+        "cross",
+        "bypass",
+        "cross",
+        "bypass"
+      ]
+    }
+  },
+  "comparisons": {
+    "rule": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 7,
+      "independent_seed_clusters": 8,
+      "exact_two_sided_p": 1.0,
+      "positive_success_advantage_proven": false,
+      "jointly_successful_duration_deltas_s": [
+        34.700000000007805,
+        0.0,
+        26.75999999999815,
+        0.0,
+        23.099999999993628,
+        0.0
+      ],
+      "duration_comparison_excludes_all_failures": true
+    },
+    "flat": {
+      "wins": 1,
+      "losses": 0,
+      "ties": 7,
+      "independent_seed_clusters": 8,
+      "exact_two_sided_p": 1.0,
+      "positive_success_advantage_proven": false,
+      "jointly_successful_duration_deltas_s": [
+        34.700000000007805,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "duration_comparison_excludes_all_failures": true
+    }
+  },
+  "results": [
+    {
+      "id": "auto_s94401_rule",
+      "seed": 94401,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_rule_arguments.json",
+      "method": "rule",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.039999999999688,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 96.44304656982422,
+      "max_tilt_deg": 10.255662921968282,
+      "max_speed_rad_s": 9.285383224487305,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.04155581759368787,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94401_flat",
+      "seed": 94401,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_flat_arguments.json",
+      "method": "flat",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": false,
+      "outcome": "actuator_guard",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": false,
+        "three_second_hold": false,
+        "horizontal_route_verified": false
+      },
+      "route": "bypass",
+      "duration_s": 32.59999999999388,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 238.8080291748047,
+      "max_tilt_deg": 8.361112870161708,
+      "max_speed_rad_s": 14.368997573852539,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.6611162036823837,
+            0.8809216820138501
+          ],
+          "uncertainty": [
+            0.005036112087149676,
+            0.01058392060716354
+          ],
+          "observed_height_m": 0.04155581759368787,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94401_hierarchy",
+      "seed": 94401,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94401_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": false,
+      "outcome": "actuator_guard",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": false,
+        "three_second_hold": false,
+        "horizontal_route_verified": false
+      },
+      "route": "bypass",
+      "duration_s": 32.59999999999388,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 238.8080291748047,
+      "max_tilt_deg": 8.361112870161708,
+      "max_speed_rad_s": 14.368997573852539,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.717609368409719,
+            0.9509695936417528
+          ],
+          "uncertainty": [
+            0.0,
+            0.0016128495086518582
+          ],
+          "observed_height_m": 0.04155581759368787,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94402_rule",
+      "seed": 94402,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_rule_arguments.json",
+      "method": "rule",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": false,
+      "outcome": "tilt_over15",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": false,
+        "three_second_hold": false,
+        "horizontal_route_verified": false
+      },
+      "route": "bypass",
+      "duration_s": 41.30000000000451,
+      "cycles": 10,
+      "replanning_decisions": 11,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 304.0691223144531,
+      "max_tilt_deg": 15.100123090310568,
+      "max_speed_rad_s": 8.297807693481445,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.061482022162187545,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94402_flat",
+      "seed": 94402,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_flat_arguments.json",
+      "method": "flat",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": false,
+      "outcome": "tilt_over15",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": false,
+        "three_second_hold": false,
+        "horizontal_route_verified": false
+      },
+      "route": "bypass",
+      "duration_s": 41.30000000000451,
+      "cycles": 10,
+      "replanning_decisions": 11,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 304.0691223144531,
+      "max_tilt_deg": 15.100123090310568,
+      "max_speed_rad_s": 8.297807693481445,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            14.700442620727376,
+            4.789261225644662
+          ],
+          "uncertainty": [
+            0.0016056140000670622,
+            0.9402211177483537
+          ],
+          "observed_height_m": 0.061482022162187545,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94402_hierarchy",
+      "seed": 94402,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94402_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "crenellated_bridge_v1",
+      "width": 0.5,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": false,
+      "outcome": "tilt_over15",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": false,
+        "three_second_hold": false,
+        "horizontal_route_verified": false
+      },
+      "route": "bypass",
+      "duration_s": 41.30000000000451,
+      "cycles": 10,
+      "replanning_decisions": 11,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 304.0691223144531,
+      "max_tilt_deg": 15.100123090310568,
+      "max_speed_rad_s": 8.297807693481445,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            15.482165464318173,
+            3.4159649055326176
+          ],
+          "uncertainty": [
+            0.0,
+            0.0013861017043056425
+          ],
+          "observed_height_m": 0.061482022162187545,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94403_rule",
+      "seed": 94403,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_rule_arguments.json",
+      "method": "rule",
+      "family": "zigzag_chain_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.039999999999688,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 95.03547668457031,
+      "max_tilt_deg": 10.169163289010507,
+      "max_speed_rad_s": 9.432143211364746,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.04153923814310157,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94403_flat",
+      "seed": 94403,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_flat_arguments.json",
+      "method": "flat",
+      "family": "zigzag_chain_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.039999999999688,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 95.03547668457031,
+      "max_tilt_deg": 10.169163289010507,
+      "max_speed_rad_s": 9.432143211364746,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.869074206667492,
+            6.925033214513501
+          ],
+          "uncertainty": [
+            0.005989875144998262,
+            0.005952738288404451
+          ],
+          "observed_height_m": 0.04153923814310157,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94403_hierarchy",
+      "seed": 94403,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "zigzag_chain_v1",
+      "width": 0.5,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 43.74000000000749,
+      "cycles": 10,
+      "replanning_decisions": 11,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 313.4351806640625,
+      "max_tilt_deg": 8.35235326776106,
+      "max_speed_rad_s": 8.397769927978516,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.8736581605290046,
+            0.9880473680946031
+          ],
+          "uncertainty": [
+            0.0,
+            0.0002880590996966086
+          ],
+          "observed_height_m": 0.04153923814310157,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94404_rule",
+      "seed": 94404,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_rule_arguments.json",
+      "method": "rule",
+      "family": "zigzag_chain_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.85999999999908,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 264.3249816894531,
+      "max_tilt_deg": 8.277099369520386,
+      "max_speed_rad_s": 8.349237442016602,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.0615324879441213,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94404_flat",
+      "seed": 94404,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_flat_arguments.json",
+      "method": "flat",
+      "family": "zigzag_chain_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": false,
+      "outcome": "actuator_guard",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": false,
+        "no_collision": true,
+        "three_second_hold": false,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 5.7799999999995855,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 59.07642364501953,
+      "max_tilt_deg": 10.845361810096454,
+      "max_speed_rad_s": 10.148998260498047,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            6.278373951876533,
+            7.204245905515558
+          ],
+          "uncertainty": [
+            0.0,
+            0.004012544111129111
+          ],
+          "observed_height_m": 0.0615324879441213,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94404_hierarchy",
+      "seed": 94404,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94404_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "zigzag_chain_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.85999999999908,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 264.3249816894531,
+      "max_tilt_deg": 8.277099369520386,
+      "max_speed_rad_s": 8.349237442016602,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            5.542520827911507,
+            1.1223688948873696
+          ],
+          "uncertainty": [
+            0.0,
+            0.0006502408831406328
+          ],
+          "observed_height_m": 0.0615324879441213,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94405_rule",
+      "seed": 94405,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_rule_arguments.json",
+      "method": "rule",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.099999999999708,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 98.29790496826172,
+      "max_tilt_deg": 9.414788011047882,
+      "max_speed_rad_s": 8.77169132232666,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.04156201418005428,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94405_flat",
+      "seed": 94405,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_flat_arguments.json",
+      "method": "flat",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 35.85999999999786,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 270.20703125,
+      "max_tilt_deg": 8.019844884708446,
+      "max_speed_rad_s": 8.2088623046875,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            3.3605824617580558,
+            1.339160074289425
+          ],
+          "uncertainty": [
+            0.0,
+            0.002771549284504501
+          ],
+          "observed_height_m": 0.04156201418005428,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94405_hierarchy",
+      "seed": 94405,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94405_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 35.85999999999786,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 270.20703125,
+      "max_tilt_deg": 8.019844884708446,
+      "max_speed_rad_s": 8.2088623046875,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.844717685970936,
+            1.064682097905719
+          ],
+          "uncertainty": [
+            0.0,
+            0.0008032118908263069
+          ],
+          "observed_height_m": 0.04156201418005428,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94406_rule",
+      "seed": 94406,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_rule_arguments.json",
+      "method": "rule",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 264.6120300292969,
+      "max_tilt_deg": 7.542779714559102,
+      "max_speed_rad_s": 8.712348937988281,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.06156124967536911,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94406_flat",
+      "seed": 94406,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_flat_arguments.json",
+      "method": "flat",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 264.6120300292969,
+      "max_tilt_deg": 7.542779714559102,
+      "max_speed_rad_s": 8.712348937988281,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            5.380643755578838,
+            0.9814549349686323
+          ],
+          "uncertainty": [
+            0.0,
+            0.0036098551294130522
+          ],
+          "observed_height_m": 0.06156124967536911,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94406_hierarchy",
+      "seed": 94406,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94406_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "triple_window_frame_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 264.6120300292969,
+      "max_tilt_deg": 7.542779714559102,
+      "max_speed_rad_s": 8.712348937988281,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            5.548814062677989,
+            1.123591073356607
+          ],
+          "uncertainty": [
+            0.0,
+            0.0011357253236807272
+          ],
+          "observed_height_m": 0.06156124967536911,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94407_rule",
+      "seed": 94407,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_rule_arguments.json",
+      "method": "rule",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": null
+      },
+      "route": "cross",
+      "duration_s": 9.039999999999688,
+      "cycles": 1,
+      "replanning_decisions": 2,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.005999999999999339,
+      "torque_squared_time_Nm2_s": 96.12956237792969,
+      "max_tilt_deg": 10.071036476359895,
+      "max_speed_rad_s": 9.379814147949219,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 0,
+          "route": "cross",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.04145427424784247,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94407_flat",
+      "seed": 94407,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_flat_arguments.json",
+      "method": "flat",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 32.139999999993314,
+      "cycles": 7,
+      "replanning_decisions": 8,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 241.40687561035156,
+      "max_tilt_deg": 7.937480040756701,
+      "max_speed_rad_s": 8.136198997497559,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            1.820552881607002,
+            0.4758926865662909
+          ],
+          "uncertainty": [
+            0.0012676577871369116,
+            0.01241706116986741
+          ],
+          "observed_height_m": 0.04145427424784247,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94407_hierarchy",
+      "seed": 94407,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94407_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.04,
+      "expected_route": "cross",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 32.139999999993314,
+      "cycles": 7,
+      "replanning_decisions": 8,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 241.40687561035156,
+      "max_tilt_deg": 7.937480040756701,
+      "max_speed_rad_s": 8.136198997497559,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            2.9607500705869296,
+            1.1369766229464162
+          ],
+          "uncertainty": [
+            0.0,
+            0.000396257837801815
+          ],
+          "observed_height_m": 0.04145427424784247,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94408_rule",
+      "seed": 94408,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_rule",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_rule_arguments.json",
+      "method": "rule",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 273.21478271484375,
+      "max_tilt_deg": 7.541504688891438,
+      "max_speed_rad_s": 8.666580200195312,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "rule",
+          "selection": "Strong observed-height rule",
+          "scores": null,
+          "uncertainty": null,
+          "observed_height_m": 0.06159000782841925,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94408_flat",
+      "seed": 94408,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_flat",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_flat_arguments.json",
+      "method": "flat",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 273.21478271484375,
+      "max_tilt_deg": 7.541504688891438,
+      "max_speed_rad_s": 8.666580200195312,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "flat",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            7.774770144837046,
+            1.68604543249176
+          ],
+          "uncertainty": [
+            0.0,
+            0.0027871631721446857
+          ],
+          "observed_height_m": 0.06159000782841925,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    },
+    {
+      "id": "auto_s94408_hierarchy",
+      "seed": 94408,
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_hierarchy",
+      "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94408_hierarchy_arguments.json",
+      "method": "hierarchy",
+      "family": "crenellated_bridge_v1",
+      "width": 0.3,
+      "height": 0.06,
+      "expected_route": "bypass",
+      "split": "test",
+      "success": true,
+      "outcome": "crossing_success",
+      "checks": {
+        "no_root_support": true,
+        "torque_within_envelope": true,
+        "observed_feedback_only": true,
+        "full_soles_beyond_far_face": true,
+        "no_collision": true,
+        "three_second_hold": true,
+        "horizontal_route_verified": true
+      },
+      "route": "bypass",
+      "duration_s": 36.15999999999823,
+      "cycles": 8,
+      "replanning_decisions": 9,
+      "learned_replanning_decisions": 0,
+      "remaining_phase_decisions": 0,
+      "selected_indices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "maximum_observation_lag_s": 0.019999999999997797,
+      "torque_squared_time_Nm2_s": 273.21478271484375,
+      "max_tilt_deg": 7.541504688891438,
+      "max_speed_rad_s": 8.666580200195312,
+      "macro_route_decisions": [
+        {
+          "clock": 2.6999999999999242,
+          "last_observation_s": 2.6799999999999264,
+          "selected": 1,
+          "route": "bypass",
+          "method": "hierarchy",
+          "selection": "Self-supervised option-conditioned forecast",
+          "scores": [
+            5.554911474163065,
+            1.1244730461162902
+          ],
+          "uncertainty": [
+            0.0,
+            0.0010183209883473411
+          ],
+          "observed_height_m": 0.06159000782841925,
+          "known_fixed_rule_micro_feedback": true,
+          "future_observations_used": false,
+          "hidden_plant_parameters_used": false
+        }
+      ]
+    }
+  ],
+  "archives": {
+    "test": {
+      "path": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_report_v2/test_macro_routes_v2.h5",
+      "episodes": 24,
+      "successes": 18,
+      "failures": 6,
+      "sha256": "368d1bf8bce45a375901fff691e3041498742929c889e705f91c06e3f25b50cf"
+    },
+    "train": {
+      "path": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_report_v2/fit_train.h5",
+      "episodes": 8,
+      "successes": 8,
+      "failures": 0,
+      "sha256": "312bcfbf65bc8db5156fe82dfb5e632a2bfbce00c86996bfdf3f363d6617af1f"
+    },
+    "val": {
+      "path": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_report_v2/fit_val.h5",
+      "episodes": 4,
+      "successes": 3,
+      "failures": 1,
+      "sha256": "7d4472cc4d92fc103bdb5148447bc0c40272f7e8fe4254dd752caaa0adfb372d"
+    }
+  },
+  "video": {
+    "source": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_hierarchy",
+    "selection": "First qualified hierarchy success in frozen protocol order",
+    "preview": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_report_v2/learned_replanning_3x.mp4",
+    "actual_video": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/macro_route_frozen_v2/auto_s94403_hierarchy/execution.mp4"
+  },
+  "learned_route_selection": true,
+  "old64_statistics_unchanged": true,
+  "no_outcome_label_loss": true,
+  "forecast_limitation": "Prefix-extrema readout is not a survival probability or an uncensored full-future guarantee",
+  "whole_project_complete": false,
+  "PPO": false,
+  "hardware": false
+}

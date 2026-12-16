@@ -1,0 +1,1801 @@
+{
+  "studies": {
+    "sequence_development_v7": {
+      "groups": {
+        "hierarchy_micro_rule_macro": {
+          "successes": 0,
+          "trials": 3
+        },
+        "rule_micro_rule_macro": {
+          "successes": 0,
+          "trials": 3
+        }
+      },
+      "results": [
+        {
+          "id": "rule_s94001",
+          "seed": 94001,
+          "variant": "rule_micro_rule_macro",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94001",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94001_arguments.json",
+          "success": false,
+          "outcome": "actuator_guard",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 47.860000000012526,
+          "cycles": 11,
+          "replanning_decisions": 21,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 9,
+          "selected_indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.018000000000022,
+          "torque_squared_time_Nm2_s": 355.5003356933594,
+          "max_tilt_deg": 9.880125840808802,
+          "max_speed_rad_s": 9.492745399475098,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.04160920027455024,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.893999999999973,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.04160920027455024
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.061592987949542134,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010758201638289,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1305,
+                "observed_cells": 6338,
+                "occupied_cells": 950,
+                "unknown_cells_filled": 261,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.594000000000541,
+              "stage": 1,
+              "observed_com": [
+                0.25892753433572935,
+                -0.011584966526735213,
+                0.3824468579021783
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.061592987949542134,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28760286034720073,
+                  -0.09611417190822673,
+                  0.024344193916379042
+                ],
+                [
+                  0.20651000448047088,
+                  0.0747557926066734,
+                  0.025275453552170923
+                ]
+              ],
+              "sagittal_stagger_m": 0.08109285586672985,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 15.436000000001824,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.29183942572742977,
+                  -0.03184848679784773,
+                  0.024425378542964504
+                ],
+                [
+                  0.20704620903442042,
+                  0.10187144872627946,
+                  0.025135120470152428
+                ]
+              ],
+              "sagittal_stagger_m": 0.08479321669300935,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 19.204000000000235,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.29140125467226463,
+                  0.01164887730761685,
+                  0.02439769658890123
+                ],
+                [
+                  0.20691267188330797,
+                  0.14824222759055306,
+                  0.02501715377163144
+                ]
+              ],
+              "sagittal_stagger_m": 0.08448858278895666,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 22.98599999999814,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.29129811018397866,
+                  0.05674372876999749,
+                  0.02437500305693463
+                ],
+                [
+                  0.2069823807591411,
+                  0.19282629584163014,
+                  0.024864683652965736
+                ]
+              ],
+              "sagittal_stagger_m": 0.08431572942483756,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 26.761999999996046,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2914166768498033,
+                  0.10164529220284078,
+                  0.0243511915481745
+                ],
+                [
+                  0.2070222678985055,
+                  0.23779369003558443,
+                  0.02482852079952097
+                ]
+              ],
+              "sagittal_stagger_m": 0.08439440895129782,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 30.533999999993956,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2913737030521628,
+                  0.1465548662831233,
+                  0.024405860395249446
+                ],
+                [
+                  0.2069497087992419,
+                  0.28263736313714594,
+                  0.02485633758121003
+                ]
+              ],
+              "sagittal_stagger_m": 0.08442399425292091,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 34.30599999999596,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.29122950075019377,
+                  0.19138439471415958,
+                  0.024429099156915213
+                ],
+                [
+                  0.20699436965330067,
+                  0.32720062342520584,
+                  0.02484702481656298
+                ]
+              ],
+              "sagittal_stagger_m": 0.0842351310968931,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 38.07800000000057,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2913755058291104,
+                  0.23602757566863994,
+                  0.024399650892599378
+                ],
+                [
+                  0.20732822234062273,
+                  0.37196067553788137,
+                  0.024816281891968217
+                ]
+              ],
+              "sagittal_stagger_m": 0.0840472834884877,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 41.852000000005184,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2915202677592065,
+                  0.2809256929664069,
+                  0.024320669912497206
+                ],
+                [
+                  0.20755344724182123,
+                  0.41678184233505533,
+                  0.02479714440640074
+                ]
+              ],
+              "sagittal_stagger_m": 0.08396682051738524,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "present_stance_anchored_before_crouch",
+              "clock": 45.62200000000979,
+              "stage": 1,
+              "observed_com": [
+                0.26363326278559107,
+                0.39246910669192514,
+                0.3835633406850703
+              ],
+              "physics_reset": false
+            }
+          ]
+        },
+        {
+          "id": "rule_s94002",
+          "seed": 94002,
+          "variant": "rule_micro_rule_macro",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94002",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94002_arguments.json",
+          "success": false,
+          "outcome": "tilt_over15",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 17.66000000000109,
+          "cycles": 3,
+          "replanning_decisions": 4,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.014000000000004675,
+          "torque_squared_time_Nm2_s": 169.9672393798828,
+          "max_tilt_deg": 15.444303033697851,
+          "max_speed_rad_s": 9.528886795043945,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.56000000000053,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.041646279005058774,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.871999999999966,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.041646279005058774
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06151353353114476,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010754542469773032,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1469,
+                "observed_cells": 6436,
+                "occupied_cells": 952,
+                "unknown_cells_filled": 259,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.572000000000534,
+              "stage": 1,
+              "observed_com": [
+                0.26372702937858694,
+                0.01217144028869554,
+                0.382153091760083
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.56000000000053,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.06151353353114476,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2818192697792,
+                  -0.07730295979152325,
+                  0.023488505985103103
+                ],
+                [
+                  0.2174651374760262,
+                  0.09602015735656408,
+                  0.025441909761430626
+                ]
+              ],
+              "sagittal_stagger_m": 0.06435413230317383,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 15.104000000001713,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28682098601848854,
+                  -0.012243559185920905,
+                  0.023888452438432795
+                ],
+                [
+                  0.2183703387910622,
+                  0.12229205480255251,
+                  0.02538329343710999
+                ]
+              ],
+              "sagittal_stagger_m": 0.06845064722742633,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            }
+          ]
+        },
+        {
+          "id": "rule_s94003",
+          "seed": 94003,
+          "variant": "rule_micro_rule_macro",
+          "method": "rule",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94003",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/rule_s94003_arguments.json",
+          "success": false,
+          "outcome": "actuator_guard",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 44.480000000008395,
+          "cycles": 10,
+          "replanning_decisions": 20,
+          "learned_replanning_decisions": 0,
+          "remaining_phase_decisions": 9,
+          "selected_indices": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_observation_lag_s": 0.018000000000022,
+          "torque_squared_time_Nm2_s": 349.3505554199219,
+          "max_tilt_deg": 10.314692152059582,
+          "max_speed_rad_s": 9.348411560058594,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.075,
+              "far": 0.14,
+              "observed_height": 0.04157434645579227,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.895999999999974,
+              "stage": 1,
+              "previous": {
+                "near": 0.075,
+                "far": 0.14,
+                "height": 0.04157434645579227
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06155191463832524,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010745042273582195,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1608,
+                "observed_cells": 6356,
+                "occupied_cells": 953,
+                "unknown_cells_filled": 258,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_com": [
+                0.26703593889984545,
+                -0.003503773538195296,
+                0.38217052540827257
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "rule"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.06155191463832524,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.285169771441989,
+                  -0.09404599009447487,
+                  0.023822844918028885
+                ],
+                [
+                  0.21939543009020354,
+                  0.08437914946371136,
+                  0.02519033311137847
+                ]
+              ],
+              "sagittal_stagger_m": 0.06577434135178548,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 15.494000000001845,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.289070808353894,
+                  -0.025280619035765062,
+                  0.02410700041948788
+                ],
+                [
+                  0.21947796783737578,
+                  0.10759301253405462,
+                  0.025178202628780344
+                ]
+              ],
+              "sagittal_stagger_m": 0.0695928405165182,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 19.30400000000018,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28788154083573125,
+                  0.017711010955189316,
+                  0.024184670125790286
+                ],
+                [
+                  0.21973679020408424,
+                  0.15417719806210559,
+                  0.024919343654029757
+                ]
+              ],
+              "sagittal_stagger_m": 0.06814475063164702,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 23.115999999998067,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28815497911247956,
+                  0.062386428036625655,
+                  0.024219979275788894
+                ],
+                [
+                  0.21986426785329766,
+                  0.19860696945655565,
+                  0.02478107440857802
+                ]
+              ],
+              "sagittal_stagger_m": 0.0682907112591819,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 26.913999999995962,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28828853822277134,
+                  0.10694160972716416,
+                  0.024226145959186818
+                ],
+                [
+                  0.21995195054194872,
+                  0.2430397684033389,
+                  0.024763165703332868
+                ]
+              ],
+              "sagittal_stagger_m": 0.06833658768082262,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 30.709999999993858,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.288101747023897,
+                  0.15166982799054124,
+                  0.024222800101161457
+                ],
+                [
+                  0.21975479703778356,
+                  0.2874444837848337,
+                  0.02472458937779165
+                ]
+              ],
+              "sagittal_stagger_m": 0.06834694998611346,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 34.5019999999962,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28803814322412225,
+                  0.19619843193726105,
+                  0.024244678926459706
+                ],
+                [
+                  0.2200346608580961,
+                  0.3319785220081066,
+                  0.024735111579670677
+                ]
+              ],
+              "sagittal_stagger_m": 0.06800348236602616,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 38.294000000000835,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2883528005005996,
+                  0.24065551003284766,
+                  0.02421098574698638
+                ],
+                [
+                  0.22014663721188235,
+                  0.3768056965725159,
+                  0.02475656462232312
+                ]
+              ],
+              "sagittal_stagger_m": 0.06820616328871723,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 42.09600000000548,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2883638169539135,
+                  0.2854568264578419,
+                  0.024230004663195914
+                ],
+                [
+                  0.2200542693979826,
+                  0.4213848047044575,
+                  0.024700037754984416
+                ]
+              ],
+              "sagittal_stagger_m": 0.06830954755593091,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "rule",
+              "physical_guards_changed": false
+            }
+          ]
+        },
+        {
+          "id": "hierarchy_s94001",
+          "seed": 94001,
+          "variant": "hierarchy_micro_rule_macro",
+          "method": "hierarchy",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94001",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94001_arguments.json",
+          "success": false,
+          "outcome": "tilt_over15",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 22.059999999998652,
+          "cycles": 4,
+          "replanning_decisions": 5,
+          "learned_replanning_decisions": 5,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "maximum_observation_lag_s": 0.016000000000005343,
+          "torque_squared_time_Nm2_s": 185.09962463378906,
+          "max_tilt_deg": 17.83852807621119,
+          "max_speed_rad_s": 9.755070686340332,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.04160920027455024,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.893999999999973,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.04160920027455024
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06159304880920913,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010757252757804814,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1315,
+                "observed_cells": 6305,
+                "occupied_cells": 951,
+                "unknown_cells_filled": 260,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.594000000000541,
+              "stage": 1,
+              "observed_com": [
+                0.25907550894643616,
+                -0.01761705125866645,
+                0.3825277960250152
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.06159304880920913,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.28762815959885635,
+                  -0.10883658488199648,
+                  0.024408319921355337
+                ],
+                [
+                  0.20673616877696172,
+                  0.07463316479347934,
+                  0.025332440662280076
+                ]
+              ],
+              "sagittal_stagger_m": 0.08089199082189463,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 15.494000000001845,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2907767030251336,
+                  -0.03826510166107946,
+                  0.024466739059066323
+                ],
+                [
+                  0.20815469701355488,
+                  0.09468934513971747,
+                  0.025776724642747606
+                ]
+              ],
+              "sagittal_stagger_m": 0.08262200601157871,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 19.246000000000212,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2910710449766327,
+                  0.004312994635887801,
+                  0.02447814220475758
+                ],
+                [
+                  0.2075326533964055,
+                  0.14145138112551087,
+                  0.02600702313664255
+                ]
+              ],
+              "sagittal_stagger_m": 0.08353839158022722,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            }
+          ]
+        },
+        {
+          "id": "hierarchy_s94002",
+          "seed": 94002,
+          "variant": "hierarchy_micro_rule_macro",
+          "method": "hierarchy",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94002",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94002_arguments.json",
+          "success": false,
+          "outcome": "tilt_over15",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 14.220000000001418,
+          "cycles": 2,
+          "replanning_decisions": 3,
+          "learned_replanning_decisions": 3,
+          "remaining_phase_decisions": 0,
+          "selected_indices": [
+            0,
+            2,
+            0
+          ],
+          "maximum_observation_lag_s": 0.014000000000004675,
+          "torque_squared_time_Nm2_s": 143.7349395751953,
+          "max_tilt_deg": 15.040846487629258,
+          "max_speed_rad_s": 9.812752723693848,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.56000000000053,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.06999999999999999,
+              "far": 0.14,
+              "observed_height": 0.041646279005058774,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.871999999999966,
+              "stage": 1,
+              "previous": {
+                "near": 0.06999999999999999,
+                "far": 0.14,
+                "height": 0.041646279005058774
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06151378802488378,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010751484961856184,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1490,
+                "observed_cells": 6410,
+                "occupied_cells": 953,
+                "unknown_cells_filled": 258,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.572000000000534,
+              "stage": 1,
+              "observed_com": [
+                0.26374395514538884,
+                0.00454444430506924,
+                0.382313059994254
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.56000000000053,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.06151378802488378,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.574000000000535,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2815253014069281,
+                  -0.08901372036966539,
+                  0.023608905534247826
+                ],
+                [
+                  0.21782592783239507,
+                  0.09459395101850837,
+                  0.025606327413609853
+                ]
+              ],
+              "sagittal_stagger_m": 0.06369937357453304,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            }
+          ]
+        },
+        {
+          "id": "hierarchy_s94003",
+          "seed": 94003,
+          "variant": "hierarchy_micro_rule_macro",
+          "method": "hierarchy",
+          "family": "sequential_box_box",
+          "width": 0.5,
+          "height": 0.06,
+          "split": "development",
+          "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94003",
+          "arguments": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_development_v7/hierarchy_s94003_arguments.json",
+          "success": false,
+          "outcome": "support_gate_timeout",
+          "checks": {
+            "no_root_support": true,
+            "torque_within_envelope": true,
+            "observed_feedback_only": true,
+            "full_soles_beyond_far_face": false,
+            "no_collision": true,
+            "three_second_hold": false,
+            "horizontal_route_verified": null
+          },
+          "route": "cross",
+          "duration_s": 17.180000000001357,
+          "cycles": 3,
+          "replanning_decisions": 5,
+          "learned_replanning_decisions": 5,
+          "remaining_phase_decisions": 1,
+          "selected_indices": [
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "maximum_observation_lag_s": 0.01800000000000601,
+          "torque_squared_time_Nm2_s": 157.56060791015625,
+          "max_tilt_deg": 10.368672950143798,
+          "max_speed_rad_s": 9.607422828674316,
+          "macro_choices": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            }
+          ],
+          "second_detour_verified": true,
+          "learned_macro_replanning": false,
+          "sequence_events": [
+            {
+              "event": "macro_route_choice",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "route": "cross",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 2.6799999999999264,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 2.6999999999999242,
+              "stage": 0,
+              "near": 0.075,
+              "far": 0.14,
+              "observed_height": 0.04157434645579227,
+              "route": "cross",
+              "source": "Current observed depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "first_passed_next_observed",
+              "clock": 9.895999999999974,
+              "stage": 1,
+              "previous": {
+                "near": 0.075,
+                "far": 0.14,
+                "height": 0.04157434645579227
+              },
+              "next": {
+                "near": 0.35,
+                "far": 0.42,
+                "depth": 0.07,
+                "height": 0.06155192655700201,
+                "width": 0.5050000000000001,
+                "y_min": -0.26,
+                "y_max": 0.25500000000000006,
+                "center_y": -0.0024999999999999745
+              },
+              "perception": {
+                "input": "calibrated depth only",
+                "uses_segmentation": false,
+                "uses_shape_parameters": false,
+                "floor_z_m": 0.0010743700499303843,
+                "depth_noise_std_m": 0.0005,
+                "component_count": 1,
+                "self_mask_uses_estimated_urdf": true,
+                "self_points_removed": 1654,
+                "observed_cells": 6330,
+                "occupied_cells": 955,
+                "unknown_cells_filled": 256,
+                "observed_component_count": 1,
+                "selected_component": {
+                  "near": 0.36,
+                  "far": 0.415
+                },
+                "component_filter_uses_shape_labels": false,
+                "next_component_minimum_x_m": 0.17
+              },
+              "physics_reset": false,
+              "reference_rebased_only": true
+            },
+            {
+              "event": "high_stance_restored",
+              "clock": 11.596000000000542,
+              "stage": 1,
+              "observed_com": [
+                0.26721433830127816,
+                -0.010694916230007075,
+                0.38224184007873085
+              ]
+            },
+            {
+              "event": "macro_route_choice",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "route": "bypass",
+              "method": "rule",
+              "scores": null,
+              "last_observation_s": 11.580000000000537,
+              "future_observations_used": false,
+              "micro_method": "hierarchy"
+            },
+            {
+              "event": "route_start",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "near": 0.35,
+              "far": 0.42,
+              "observed_height": 0.06155192655700201,
+              "route": "bypass",
+              "source": "Current depth geometry rule",
+              "physics_reset": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 11.598000000000543,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2848480258761371,
+                  -0.10534349985445284,
+                  0.02387275897581731
+                ],
+                [
+                  0.22007656434810052,
+                  0.08231649077679917,
+                  0.025262776180660862
+                ]
+              ],
+              "sagittal_stagger_m": 0.06477146152803659,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            },
+            {
+              "event": "planar_lateral_reference",
+              "clock": 15.830000000001958,
+              "stage": 1,
+              "observed_ankles": [
+                [
+                  0.2887185307698702,
+                  -0.031653083599181855,
+                  0.024051140984623076
+                ],
+                [
+                  0.22047217757946003,
+                  0.10080399536634468,
+                  0.025188570668099097
+                ]
+              ],
+              "sagittal_stagger_m": 0.06824635319041017,
+              "reference_axes": [
+                "x",
+                "y"
+              ],
+              "sagittal_second_lift_tolerance_m": 0.003,
+              "lateral_second_lift_tolerance_m": 0.001,
+              "route_still": "bypass",
+              "macro_method": "rule",
+              "micro_method": "hierarchy",
+              "physical_guards_changed": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "archives": {
+    "sequence_development_v7": {
+      "path": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_report_v7/test_sequence_development_v7.h5",
+      "episodes": 6,
+      "successes": 0,
+      "failures": 6,
+      "sha256": "bf8d2ced96ed3cf4ebf1c10b6f2888904eeb35564f5762a6455e29e4a760f23e"
+    }
+  },
+  "example_frames": null,
+  "qualification": {
+    "qualified": false,
+    "criterion": "At least2/3 hierarchy micro development successes;rule controls reported separately",
+    "development_groups": {
+      "hierarchy_micro_rule_macro": {
+        "successes": 0,
+        "trials": 3
+      },
+      "rule_micro_rule_macro": {
+        "successes": 0,
+        "trials": 3
+      }
+    }
+  },
+  "diagnostic": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_finish_20261206/sequence_planar_handoff_diagnostic_v7.json",
+  "legacy64_comparison_unchanged": true,
+  "physical_state_reset": false,
+  "external_support": false,
+  "success_criteria_changed": false,
+  "PPO": false,
+  "hardware": false,
+  "whole_project_complete": false
+}

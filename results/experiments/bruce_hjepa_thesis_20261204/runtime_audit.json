@@ -1,0 +1,2016 @@
+{
+  "scope": "Committed option selection and monitoring, not continuous action replanning",
+  "paired_physical_conditions": 9,
+  "unique_motor_noise_seeds": 3,
+  "timing_context": "Historical full simulations ran alongside other local jobs; not an isolated speed benchmark. No hardware real-time claim.",
+  "real_time_qualified": false,
+  "monitoring_does_not_change_committed_option": true,
+  "summaries": {
+    "mujoco_option_heldout": {
+      "successes": 8,
+      "trials": 9,
+      "selection": {
+        "calls": 9,
+        "sum_s": 2.072752512031002,
+        "median_s": 0.2299001089995727,
+        "p95_s": 0.23334302561124787
+      },
+      "monitoring": {
+        "calls": 463,
+        "sum_s": 20.730968680029036,
+        "median_s": 0.04446611102321185,
+        "p95_s": 0.047358411794994025
+      },
+      "total": {
+        "calls": 472,
+        "sum_s": 22.80372119206004,
+        "median_s": 0.04448381699330639,
+        "p95_s": 0.04803273324796464
+      },
+      "all_same_option": true,
+      "all_physics_bit_identical": true,
+      "first_option_candidate_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "candidate_evaluations": 499,
+      "monitor_call_reduction_fraction": 0.0,
+      "candidate_evaluation_reduction_fraction": 0.0
+    },
+    "option_adaptive_monitor": {
+      "successes": 8,
+      "trials": 9,
+      "selection": {
+        "calls": 9,
+        "sum_s": 2.738032496999949,
+        "median_s": 0.305770863982616,
+        "p95_s": 0.33976822420372627
+      },
+      "monitoring": {
+        "calls": 354,
+        "sum_s": 29.963358606561087,
+        "median_s": 0.08398774600937031,
+        "p95_s": 0.10155815046018687
+      },
+      "total": {
+        "calls": 363,
+        "sum_s": 32.701391103561036,
+        "median_s": 0.08422442202572711,
+        "p95_s": 0.10375132710614705
+      },
+      "all_same_option": true,
+      "all_physics_bit_identical": true,
+      "first_option_candidate_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "candidate_evaluations": 390,
+      "monitor_call_reduction_fraction": 0.23542116630669552,
+      "candidate_evaluation_reduction_fraction": 0.218436873747495
+    },
+    "option_fast_proposal": {
+      "successes": 8,
+      "trials": 9,
+      "selection": {
+        "calls": 9,
+        "sum_s": 2.6184836339962203,
+        "median_s": 0.28610500000650063,
+        "p95_s": 0.3161733539949637
+      },
+      "monitoring": {
+        "calls": 366,
+        "sum_s": 31.372526557795936,
+        "median_s": 0.08442150749033317,
+        "p95_s": 0.10098403699521441
+      },
+      "total": {
+        "calls": 375,
+        "sum_s": 33.99101019179216,
+        "median_s": 0.08470453301561065,
+        "p95_s": 0.10401434559025802
+      },
+      "all_same_option": false,
+      "all_physics_bit_identical": false,
+      "first_option_candidate_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "candidate_evaluations": 393,
+      "monitor_call_reduction_fraction": 0.20950323974082075,
+      "candidate_evaluation_reduction_fraction": 0.2124248496993988
+    }
+  },
+  "rows": [
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "roof_offset",
+      "seed": 11001,
+      "success": false,
+      "chosen": [
+        {
+          "clearance": 0.001,
+          "bias": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2299001089995727,
+        "median_s": 0.2299001089995727,
+        "p95_s": 0.2299001089995727
+      },
+      "monitoring": {
+        "calls": 15,
+        "sum_s": 0.6733684799983166,
+        "median_s": 0.04491041699657217,
+        "p95_s": 0.04600795749865938
+      },
+      "total": {
+        "calls": 16,
+        "sum_s": 0.9032685889978893,
+        "median_s": 0.04492903999926057,
+        "p95_s": 0.09199539348628605
+      },
+      "total_candidate_evaluations": 19,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/002_roof_offset_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/002_roof_offset_hjepa_s11001"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "roof_offset",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.23455341602675617,
+        "median_s": 0.23455341602675617,
+        "p95_s": 0.23455341602675617
+      },
+      "monitoring": {
+        "calls": 53,
+        "sum_s": 2.359439928957727,
+        "median_s": 0.04448223998770118,
+        "p95_s": 0.045707040600245816
+      },
+      "total": {
+        "calls": 54,
+        "sum_s": 2.593993344984483,
+        "median_s": 0.04449837100401055,
+        "p95_s": 0.04577987254160689
+      },
+      "total_candidate_evaluations": 57,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/005_roof_offset_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/005_roof_offset_hjepa_s11002"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "roof_offset",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2309443510021083,
+        "median_s": 0.2309443510021083,
+        "p95_s": 0.2309443510021083
+      },
+      "monitoring": {
+        "calls": 54,
+        "sum_s": 2.410874597961083,
+        "median_s": 0.04406023898627609,
+        "p95_s": 0.04748457899695495
+      },
+      "total": {
+        "calls": 55,
+        "sum_s": 2.6418189489631914,
+        "median_s": 0.04412841398152523,
+        "p95_s": 0.04772179620922543
+      },
+      "total_candidate_evaluations": 58,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/008_roof_offset_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/008_roof_offset_hjepa_s11003"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "triple",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.23152743998798542,
+        "median_s": 0.23152743998798542,
+        "p95_s": 0.23152743998798542
+      },
+      "monitoring": {
+        "calls": 73,
+        "sum_s": 3.242854267009534,
+        "median_s": 0.04444813900045119,
+        "p95_s": 0.04562589159468189
+      },
+      "total": {
+        "calls": 74,
+        "sum_s": 3.4743817069975194,
+        "median_s": 0.044466332998126745,
+        "p95_s": 0.04568389986234252
+      },
+      "total_candidate_evaluations": 77,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/011_triple_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/011_triple_hjepa_s11001"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "triple",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.23005420100525953,
+        "median_s": 0.23005420100525953,
+        "p95_s": 0.23005420100525953
+      },
+      "monitoring": {
+        "calls": 53,
+        "sum_s": 2.4398409040586557,
+        "median_s": 0.04590424001798965,
+        "p95_s": 0.04823381040478125
+      },
+      "total": {
+        "calls": 54,
+        "sum_s": 2.6698951050639153,
+        "median_s": 0.045936006514239125,
+        "p95_s": 0.04870076735969633
+      },
+      "total_candidate_evaluations": 57,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/014_triple_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/014_triple_hjepa_s11002"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "triple",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.22892274800688028,
+        "median_s": 0.22892274800688028,
+        "p95_s": 0.22892274800688028
+      },
+      "monitoring": {
+        "calls": 54,
+        "sum_s": 2.4187836310302373,
+        "median_s": 0.04447054548654705,
+        "p95_s": 0.04699749945284566
+      },
+      "total": {
+        "calls": 55,
+        "sum_s": 2.6477063790371176,
+        "median_s": 0.044509973988169804,
+        "p95_s": 0.047243367496412246
+      },
+      "total_candidate_evaluations": 58,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/017_triple_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/017_triple_hjepa_s11003"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "chamfered",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2287719050073065,
+        "median_s": 0.2287719050073065,
+        "p95_s": 0.2287719050073065
+      },
+      "monitoring": {
+        "calls": 54,
+        "sum_s": 2.4329544530191924,
+        "median_s": 0.044513122498756275,
+        "p95_s": 0.04887161999213276
+      },
+      "total": {
+        "calls": 55,
+        "sum_s": 2.661726358026499,
+        "median_s": 0.044519199000205845,
+        "p95_s": 0.04949955358752049
+      },
+      "total_candidate_evaluations": 58,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/020_chamfered_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/020_chamfered_hjepa_s11001"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "chamfered",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.22839378099888563,
+        "median_s": 0.22839378099888563,
+        "p95_s": 0.22839378099888563
+      },
+      "monitoring": {
+        "calls": 53,
+        "sum_s": 2.355723013082752,
+        "median_s": 0.043738025007769465,
+        "p95_s": 0.04828947220812551
+      },
+      "total": {
+        "calls": 54,
+        "sum_s": 2.5841167940816376,
+        "median_s": 0.0437490075128153,
+        "p95_s": 0.05265120320254935
+      },
+      "total_candidate_evaluations": 57,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/023_chamfered_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/023_chamfered_hjepa_s11002"
+    },
+    {
+      "variant": "mujoco_option_heldout",
+      "family": "chamfered",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.22968456099624746,
+        "median_s": 0.22968456099624746,
+        "p95_s": 0.22968456099624746
+      },
+      "monitoring": {
+        "calls": 54,
+        "sum_s": 2.3971294049115386,
+        "median_s": 0.043992132996208966,
+        "p95_s": 0.04611775616649538
+      },
+      "total": {
+        "calls": 55,
+        "sum_s": 2.626813965907786,
+        "median_s": 0.0440113180084154,
+        "p95_s": 0.04800080160493961
+      },
+      "total_candidate_evaluations": 58,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/026_chamfered_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/026_chamfered_hjepa_s11003"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "roof_offset",
+      "seed": 11001,
+      "success": false,
+      "chosen": [
+        {
+          "clearance": 0.001,
+          "bias": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.33804298599716276,
+        "median_s": 0.33804298599716276,
+        "p95_s": 0.33804298599716276
+      },
+      "monitoring": {
+        "calls": 15,
+        "sum_s": 1.4150104139989708,
+        "median_s": 0.0951032119919546,
+        "p95_s": 0.1066828242066549
+      },
+      "total": {
+        "calls": 16,
+        "sum_s": 1.7530533999961335,
+        "median_s": 0.09541781549341977,
+        "p95_s": 0.17072746376652503
+      },
+      "total_candidate_evaluations": 19,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/002_roof_offset_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/000_roof_offset_hjepa_s11001"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "roof_offset",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.34091838300810196,
+        "median_s": 0.34091838300810196,
+        "p95_s": 0.34091838300810196
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.3209726929781027,
+        "median_s": 0.07964237799751572,
+        "p95_s": 0.09786793601233512
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.6618910759862047,
+        "median_s": 0.07965291749860626,
+        "p95_s": 0.09813236469199182
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/005_roof_offset_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/001_roof_offset_hjepa_s11002"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "roof_offset",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.27775668998947367,
+        "median_s": 0.27775668998947367,
+        "p95_s": 0.27775668998947367
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.676902348117437,
+        "median_s": 0.09116079399245791,
+        "p95_s": 0.10434522700961679
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.954659038106911,
+        "median_s": 0.09123550349613652,
+        "p95_s": 0.10748436709982341
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/008_roof_offset_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/002_roof_offset_hjepa_s11003"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "triple",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2864736570045352,
+        "median_s": 0.2864736570045352,
+        "p95_s": 0.2864736570045352
+      },
+      "monitoring": {
+        "calls": 52,
+        "sum_s": 4.337881331099197,
+        "median_s": 0.0819428179966053,
+        "p95_s": 0.10163073294970672
+      },
+      "total": {
+        "calls": 53,
+        "sum_s": 4.6243549881037325,
+        "median_s": 0.08252766900113784,
+        "p95_s": 0.10330872360500507
+      },
+      "total_candidate_evaluations": 56,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/011_triple_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/003_triple_hjepa_s11001"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "triple",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.27620736800599843,
+        "median_s": 0.27620736800599843,
+        "p95_s": 0.27620736800599843
+      },
+      "monitoring": {
+        "calls": 40,
+        "sum_s": 3.2641630100260954,
+        "median_s": 0.07841126799758058,
+        "p95_s": 0.09631467653380239
+      },
+      "total": {
+        "calls": 41,
+        "sum_s": 3.540370378032094,
+        "median_s": 0.07922847900772467,
+        "p95_s": 0.10131546799675561
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/014_triple_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/004_triple_hjepa_s11002"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "triple",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.31742134800879285,
+        "median_s": 0.31742134800879285,
+        "p95_s": 0.31742134800879285
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.4681618469767272,
+        "median_s": 0.08454617200186476,
+        "p95_s": 0.09612615799414925
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.78558319498552,
+        "median_s": 0.08466343500185758,
+        "p95_s": 0.09675934248807606
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/017_triple_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/005_triple_hjepa_s11003"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "chamfered",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.305770863982616,
+        "median_s": 0.305770863982616,
+        "p95_s": 0.305770863982616
+      },
+      "monitoring": {
+        "calls": 42,
+        "sum_s": 3.67589436104754,
+        "median_s": 0.08877999550895765,
+        "p95_s": 0.10018803794810083
+      },
+      "total": {
+        "calls": 43,
+        "sum_s": 3.981665225030156,
+        "median_s": 0.08899973900406621,
+        "p95_s": 0.10142238471889868
+      },
+      "total_candidate_evaluations": 46,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/020_chamfered_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/006_chamfered_hjepa_s11001"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "chamfered",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.3149965750053525,
+        "median_s": 0.3149965750053525,
+        "p95_s": 0.3149965750053525
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.5273578720516525,
+        "median_s": 0.08623805700335652,
+        "p95_s": 0.10264882899355143
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.842354447057005,
+        "median_s": 0.08634382000309415,
+        "p95_s": 0.10382726883981376
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/023_chamfered_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/007_chamfered_hjepa_s11002"
+    },
+    {
+      "variant": "option_adaptive_monitor",
+      "family": "chamfered",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.28044462599791586,
+        "median_s": 0.28044462599791586,
+        "p95_s": 0.28044462599791586
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.277014730265364,
+        "median_s": 0.07951521201175638,
+        "p95_s": 0.09385440801270306
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.55745935626328,
+        "median_s": 0.07970136050425936,
+        "p95_s": 0.09432459529198241
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 4,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/026_chamfered_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_adaptive_monitor/008_chamfered_hjepa_s11003"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "roof_offset",
+      "seed": 11001,
+      "success": false,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": false,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.3093549119948875,
+        "median_s": 0.3093549119948875,
+        "p95_s": 0.3093549119948875
+      },
+      "monitoring": {
+        "calls": 27,
+        "sum_s": 2.3721513880591374,
+        "median_s": 0.0883656470105052,
+        "p95_s": 0.10087726291676517
+      },
+      "total": {
+        "calls": 28,
+        "sum_s": 2.681506300054025,
+        "median_s": 0.08853697851009201,
+        "p95_s": 0.10537306062469723
+      },
+      "total_candidate_evaluations": 30,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        },
+        "motor_request": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        },
+        "physics": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        },
+        "tasks": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        },
+        "applied_motor_torque": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        },
+        "controller_proprio": {
+          "same_shape": false,
+          "bit_identical": false,
+          "max_abs_difference": null
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/002_roof_offset_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/000_roof_offset_hjepa_s11001"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "roof_offset",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.3207189819950145,
+        "median_s": 0.3207189819950145,
+        "p95_s": 0.3207189819950145
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.5714378969569225,
+        "median_s": 0.08619432701379992,
+        "p95_s": 0.10424321499885991
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.892156878951937,
+        "median_s": 0.0874428565002745,
+        "p95_s": 0.10624380385124822
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/005_roof_offset_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/001_roof_offset_hjepa_s11002"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "roof_offset",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2875576149963308,
+        "median_s": 0.2875576149963308,
+        "p95_s": 0.2875576149963308
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.592204768967349,
+        "median_s": 0.08920586502063088,
+        "p95_s": 0.10393499498604797
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.87976238396368,
+        "median_s": 0.08924842601118144,
+        "p95_s": 0.10544890171295264
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/008_roof_offset_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/002_roof_offset_hjepa_s11003"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "triple",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2851640979934018,
+        "median_s": 0.2851640979934018,
+        "p95_s": 0.2851640979934018
+      },
+      "monitoring": {
+        "calls": 52,
+        "sum_s": 4.356817000953015,
+        "median_s": 0.08170930050255265,
+        "p95_s": 0.09983461553347298
+      },
+      "total": {
+        "calls": 53,
+        "sum_s": 4.641981098946417,
+        "median_s": 0.08207780600059777,
+        "p95_s": 0.0999141621927265
+      },
+      "total_candidate_evaluations": 55,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/011_triple_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/003_triple_hjepa_s11001"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "triple",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2839732480060775,
+        "median_s": 0.2839732480060775,
+        "p95_s": 0.2839732480060775
+      },
+      "monitoring": {
+        "calls": 40,
+        "sum_s": 3.5072839271160774,
+        "median_s": 0.08659463650838006,
+        "p95_s": 0.10001512316521258
+      },
+      "total": {
+        "calls": 41,
+        "sum_s": 3.791257175122155,
+        "median_s": 0.08681180499843322,
+        "p95_s": 0.10016214800998569
+      },
+      "total_candidate_evaluations": 43,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/014_triple_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/004_triple_hjepa_s11002"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "triple",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.30589188198791817,
+        "median_s": 0.30589188198791817,
+        "p95_s": 0.30589188198791817
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.452756200946169,
+        "median_s": 0.08413523799390532,
+        "p95_s": 0.09677104899310507
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.758648082934087,
+        "median_s": 0.08419413099181838,
+        "p95_s": 0.09860231271450175
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/017_triple_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/005_triple_hjepa_s11003"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "chamfered",
+      "seed": 11001,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.27028843900188804,
+        "median_s": 0.27028843900188804,
+        "p95_s": 0.27028843900188804
+      },
+      "monitoring": {
+        "calls": 42,
+        "sum_s": 3.491689370770473,
+        "median_s": 0.0814157579879975,
+        "p95_s": 0.09569028518308187
+      },
+      "total": {
+        "calls": 43,
+        "sum_s": 3.761977809772361,
+        "median_s": 0.08146320498781279,
+        "p95_s": 0.09660283629491459
+      },
+      "total_candidate_evaluations": 45,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/020_chamfered_hjepa_s11001",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/006_chamfered_hjepa_s11001"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "chamfered",
+      "seed": 11002,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.2694294580142014,
+        "median_s": 0.2694294580142014,
+        "p95_s": 0.2694294580142014
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.442920200963272,
+        "median_s": 0.08320022898260504,
+        "p95_s": 0.10050939198117703
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.712349658977473,
+        "median_s": 0.08357408898882568,
+        "p95_s": 0.10227228039730106
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/023_chamfered_hjepa_s11002",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/007_chamfered_hjepa_s11002"
+    },
+    {
+      "variant": "option_fast_proposal",
+      "family": "chamfered",
+      "seed": 11003,
+      "success": true,
+      "chosen": [
+        {
+          "clearance": 0.02,
+          "bias": [
+            0.02,
+            -0.02
+          ]
+        }
+      ],
+      "same_option_as_full": true,
+      "selection": {
+        "calls": 1,
+        "sum_s": 0.28610500000650063,
+        "median_s": 0.28610500000650063,
+        "p95_s": 0.28610500000650063
+      },
+      "monitoring": {
+        "calls": 41,
+        "sum_s": 3.585265803063521,
+        "median_s": 0.0882484320027288,
+        "p95_s": 0.09884639602387324
+      },
+      "total": {
+        "calls": 42,
+        "sum_s": 3.871370803070022,
+        "median_s": 0.08899989300698508,
+        "p95_s": 0.09909979237127117
+      },
+      "total_candidate_evaluations": 44,
+      "trajectory_comparison": {
+        "state": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "motor_request": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "physics": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "tasks": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "applied_motor_torque": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        },
+        "controller_proprio": {
+          "same_shape": true,
+          "bit_identical": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "first_option_candidates": 3,
+      "baseline_run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/mujoco_option_heldout/026_chamfered_hjepa_s11003",
+      "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/option_fast_proposal/008_chamfered_hjepa_s11003"
+    }
+  ]
+}

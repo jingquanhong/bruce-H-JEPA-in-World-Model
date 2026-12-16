@@ -1,0 +1,96 @@
+{
+  "method": "timed_motor_reference_with_encoder_IMU_feedback",
+  "uses_walking_velocity_command": false,
+  "hardware_io": false,
+  "hardware_actuated": false,
+  "success": false,
+  "reason": "terminal",
+  "time_s": 4.619999999999924,
+  "max_tilt_deg": 16.281465839121783,
+  "root_support_force_zero": true,
+  "parameters": {
+    "trajectory": "output/bruce_timed_motor_20261128/trajectory_v3/trajectory.npz",
+    "out": "output/bruce_timed_motor_20261128/physics_imu_balance/imu80",
+    "imu_kp": 80,
+    "imu_kd": 8,
+    "motor_kp": 10,
+    "motor_kd": 0.5,
+    "com_kp": 100,
+    "com_kd": 20,
+    "response_ms": 10.0,
+    "mass_scale": 1.0622272513690774,
+    "motor_noise": 1.0,
+    "imu_noise": 0.3,
+    "seed": 8002,
+    "initial_native_pose": "output/bruce_timed_motor_20261128/actual_initialized_pose.json",
+    "prehold_seconds": 0,
+    "empty_floor": true,
+    "contact_gated": false,
+    "video": false,
+    "cases": "output/bruce_timed_motor_20261128/cases_imu_balance.json"
+  },
+  "cpu_ms": {
+    "p50": 0.2623355,
+    "p95": 0.28786005,
+    "max": 0.33536299999999997
+  },
+  "wall_s": 13.221266159000152,
+  "last_state": {
+    "tilt": 16.281465839121783,
+    "contacts": [
+      false,
+      true
+    ],
+    "position": [
+      -0.03840004280209541,
+      0.24189749360084534,
+      0.3077374994754791
+    ]
+  },
+  "termination": {
+    "outcome": [
+      2
+    ],
+    "actuator_operating_guard_fault": [
+      false
+    ],
+    "obstacle_contact": [
+      false
+    ],
+    "obstacle_contact_links": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "motor_current_peak": [
+      [
+        0.5241380333900452,
+        6.167766094207764,
+        8.493853569030762,
+        1.4554834365844727,
+        0.520553708076477,
+        1.1122688055038452,
+        4.523193836212158,
+        7.176260471343994,
+        7.9368743896484375,
+        2.7942616939544678
+      ]
+    ],
+    "motor_velocity_substeps": 3.000168800354004,
+    "success": [
+      false
+    ]
+  },
+  "motor_request_clipped_ticks": 0,
+  "scope": "Free-base physical rollout with motor envelopes/response; no hardware qualification"
+}

@@ -1,0 +1,59 @@
+{
+  "standing": {
+    "feasible": true,
+    "samples": [
+      {
+        "future_s": 0.08,
+        "feasible": true,
+        "qp_status": "solved",
+        "predicted_motor_speed_rad_s": 0.0,
+        "support_points": 8,
+        "max_motor_torque_Nm": 2.3804951981717535,
+        "max_motor_envelope_utilization": 0.22758080288448884
+      },
+      {
+        "future_s": 0.16,
+        "feasible": true,
+        "qp_status": "solved",
+        "predicted_motor_speed_rad_s": 0.0,
+        "support_points": 8,
+        "max_motor_torque_Nm": 2.3804951981717535,
+        "max_motor_envelope_utilization": 0.22758080288448884
+      },
+      {
+        "future_s": 0.24,
+        "feasible": true,
+        "qp_status": "solved",
+        "predicted_motor_speed_rad_s": 0.0,
+        "support_points": 8,
+        "max_motor_torque_Nm": 2.3804951981717535,
+        "max_motor_envelope_utilization": 0.22758080288448884
+      }
+    ],
+    "model": "URDF inverse dynamics + friction/contact QP; no future physics rollout",
+    "measured_hardware_calibration": false
+  },
+  "unsupported": {
+    "feasible": false,
+    "samples": [
+      {
+        "future_s": 0.08,
+        "feasible": false,
+        "reason": "no predicted ground support"
+      },
+      {
+        "future_s": 0.16,
+        "feasible": false,
+        "reason": "no predicted ground support"
+      },
+      {
+        "future_s": 0.24,
+        "feasible": false,
+        "reason": "no predicted ground support"
+      }
+    ],
+    "model": "URDF inverse dynamics + friction/contact QP; no future physics rollout",
+    "measured_hardware_calibration": false
+  },
+  "root_actuation": false
+}

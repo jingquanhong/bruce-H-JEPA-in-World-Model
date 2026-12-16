@@ -1,0 +1,52 @@
+{
+  "status": "offline_integration_and_first_experiment_complete",
+  "hardware_connected_this_stage": false,
+  "physical_robot_qualified": false,
+  "new_simulation_episodes": 8,
+  "new_successes": 6,
+  "new_failures": 2,
+  "combined_episodes": 13,
+  "combined_frames": 4640,
+  "dataset_splits": {
+    "train": {
+      "episodes": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": 2396,
+      "successes": 4,
+      "failures": 3
+    },
+    "val": {
+      "episodes": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "frames": 1354,
+      "successes": 3,
+      "failures": 1
+    },
+    "test": {
+      "episodes": [
+        11,
+        12
+      ],
+      "frames": 890,
+      "successes": 2,
+      "failures": 0
+    }
+  },
+  "action_interface": "10x13 COM/ankle reference at 2ms; native WBC owns actuator output",
+  "physical_crossing_success_from_world_model": null,
+  "world_model_control_success_rate": null,
+  "planning_decision": "abstain_due_to_validation_foot_position_error",
+  "active_training_or_simulation_jobs": false,
+  "summary": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/summary.json"
+}

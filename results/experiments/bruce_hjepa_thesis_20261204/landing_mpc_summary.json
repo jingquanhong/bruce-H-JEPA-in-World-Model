@@ -1,0 +1,264 @@
+{
+  "studies": {
+    "landing_mpc_development_v1": {
+      "hierarchy_long": {
+        "trials": 2,
+        "successes": 1,
+        "outcomes": {
+          "crossing_success": 1,
+          "time_limit": 1
+        },
+        "strategies": {
+          "bypass": 2
+        },
+        "model_calls": 22,
+        "full_requested_calls": 22,
+        "full_selected_calls": 22,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 17,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": 0.48123551800017594,
+        "wall_p95_s": 1.3307481710544373,
+        "by_height": {
+          "0.04": {
+            "trials": 1,
+            "successes": 1
+          },
+          "0.06": {
+            "trials": 1,
+            "successes": 0
+          }
+        }
+      }
+    },
+    "landing_mpc_frozen_v1": {
+      "height_rule": {
+        "trials": 8,
+        "successes": 2,
+        "outcomes": {
+          "crossing_success": 2,
+          "tilt_over15": 3,
+          "time_limit": 1,
+          "actuator_guard": 2
+        },
+        "strategies": {
+          "cross": 4,
+          "bypass": 4
+        },
+        "model_calls": 0,
+        "full_requested_calls": 0,
+        "full_selected_calls": 0,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 0,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": null,
+        "wall_p95_s": null,
+        "by_height": {
+          "0.04": {
+            "trials": 4,
+            "successes": 2
+          },
+          "0.06": {
+            "trials": 4,
+            "successes": 0
+          }
+        }
+      },
+      "hierarchy_fine": {
+        "trials": 8,
+        "successes": 2,
+        "outcomes": {
+          "tilt_over15": 3,
+          "physical_termination": 2,
+          "crossing_success": 2,
+          "time_limit": 1
+        },
+        "strategies": {
+          "bypass": 8
+        },
+        "model_calls": 85,
+        "full_requested_calls": 0,
+        "full_selected_calls": 0,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 74,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": 0.15363844000239624,
+        "wall_p95_s": 0.4117189759956091,
+        "by_height": {
+          "0.04": {
+            "trials": 4,
+            "successes": 1
+          },
+          "0.06": {
+            "trials": 4,
+            "successes": 1
+          }
+        }
+      },
+      "flat_long": {
+        "trials": 8,
+        "successes": 1,
+        "outcomes": {
+          "tilt_over15": 7,
+          "crossing_success": 1
+        },
+        "strategies": {
+          "bypass": 8
+        },
+        "model_calls": 73,
+        "full_requested_calls": 73,
+        "full_selected_calls": 73,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 67,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": 0.5251575009970111,
+        "wall_p95_s": 1.2200823912004124,
+        "by_height": {
+          "0.04": {
+            "trials": 4,
+            "successes": 1
+          },
+          "0.06": {
+            "trials": 4,
+            "successes": 0
+          }
+        }
+      },
+      "hierarchy_long": {
+        "trials": 8,
+        "successes": 2,
+        "outcomes": {
+          "tilt_over15": 5,
+          "crossing_success": 2,
+          "time_limit": 1
+        },
+        "strategies": {
+          "bypass": 8
+        },
+        "model_calls": 76,
+        "full_requested_calls": 76,
+        "full_selected_calls": 76,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 64,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": 0.4816989350001677,
+        "wall_p95_s": 1.1194413907523995,
+        "by_height": {
+          "0.04": {
+            "trials": 4,
+            "successes": 2
+          },
+          "0.06": {
+            "trials": 4,
+            "successes": 0
+          }
+        }
+      }
+    },
+    "landing_choice_only_ablation_v1": {
+      "hierarchy_choice_only": {
+        "trials": 8,
+        "successes": 1,
+        "outcomes": {
+          "tilt_over15": 5,
+          "physical_termination": 1,
+          "time_limit": 1,
+          "crossing_success": 1
+        },
+        "strategies": {
+          "bypass": 8
+        },
+        "model_calls": 8,
+        "full_requested_calls": 8,
+        "full_selected_calls": 8,
+        "fallback_calls": 0,
+        "nonzero_bias_choices": 0,
+        "coarse_rejected_candidate_scores": 0,
+        "wall_median_s": 0.43883965049826656,
+        "wall_p95_s": 0.48106821100009256,
+        "by_height": {
+          "0.04": {
+            "trials": 4,
+            "successes": 1
+          },
+          "0.06": {
+            "trials": 4,
+            "successes": 0
+          }
+        }
+      }
+    }
+  },
+  "ablation_controls": [
+    {
+      "parent": "double_h04_s30001",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    },
+    {
+      "parent": "double_h04_s30002",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": true,
+      "choice_only_success": false
+    },
+    {
+      "parent": "double_h06_s30001",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    },
+    {
+      "parent": "double_h06_s30002",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    },
+    {
+      "parent": "skew_h04_s30001",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    },
+    {
+      "parent": "skew_h04_s30002",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": true,
+      "choice_only_success": true
+    },
+    {
+      "parent": "skew_h06_s30001",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    },
+    {
+      "parent": "skew_h06_s30002",
+      "full_strategy": "bypass",
+      "choice_only_strategy": "bypass",
+      "same_strategy": true,
+      "full_success": false,
+      "choice_only_success": false
+    }
+  ],
+  "ablation_role": "Post-hoc candidate-bank and execution ablation; no untouched test claim",
+  "hierarchy_advantage_claim": false,
+  "default_promoted": false,
+  "overall_project_complete": false,
+  "hardware": false,
+  "PPO": false
+}

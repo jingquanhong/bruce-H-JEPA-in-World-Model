@@ -1,0 +1,25 @@
+{
+  "actuator": "original Koala BEAR; original leg linkage; user confirmed 2026-11-26",
+  "internal_gear_ratio": 9.0,
+  "torque_constant_Nm_A": 0.35,
+  "speed_constant_rpm_V": 27.3,
+  "nominal_battery_V": 14.8,
+  "peak_torque_Nm": 10.46,
+  "manufacturer_1_5s_stall_torque_Nm": 10.5,
+  "manufacturer_15s_stall_torque_Nm_air": 3.5,
+  "reference_motor_speed_rad_s": 4.0,
+  "reference_motor_acceleration_rad_s2": 5.0,
+  "measured_motor_speed_operating_guard_rad_s": 10.0,
+  "squared_torque_budget_Nm2_s": 164.11740000000003,
+  "torque_response_time_s_assumed": 0.01,
+  "manufacturer_manual": "https://www.westwoodrobotics.io/wp-content/uploads/2023/10/BEAR_SDK_Manual_EN_0.3.2.pdf",
+  "battery_source": "https://wiki.bruce-op.com/index.php/Main_Page",
+  "calibration_status": "nominal specifications and conservative command ceilings; NOT hardware calibrated",
+  "limitations": [
+    "Linear torque-speed motoring envelope; winding resistance not identified",
+    "Squared-torque budget is a proxy, not measured temperature",
+    "Command speed ceiling is not the physical no-load speed",
+    "URDF mass/inertia, friction, backlash and latency remain unmeasured",
+    "Reflected inertia diagonal approximation omits linkage off-diagonal terms"
+  ]
+}

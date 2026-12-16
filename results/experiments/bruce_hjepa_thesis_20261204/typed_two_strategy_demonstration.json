@@ -1,0 +1,33 @@
+{
+  "wide_beam": {
+    "dimensions_yxz_m": [
+      0.5,
+      0.05,
+      0.04
+    ],
+    "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/typed_wide4_smoke",
+    "selected": "cross",
+    "success": true,
+    "rejected": [
+      {
+        "strategy": "bypass",
+        "reason": "Obstacle needs a separate lateral gait; diagonal primitive limited to6cm"
+      }
+    ]
+  },
+  "narrow_obstacle": {
+    "dimensions_yxz_m": [
+      0.1,
+      0.05,
+      0.04
+    ],
+    "offset_y_m": -0.135,
+    "run": "/home/user/\u684c\u9762/H-JEPA/H-JEPA-main/output/bruce_hjepa_thesis_20261204/typed_raw_hjepa_smoke",
+    "selected": "bypass",
+    "success": true,
+    "qualified_bypass": true
+  },
+  "model": "expanded_hierarchy85+old85_typed_readout_smoke",
+  "development_demo_not_independent_benchmark": true,
+  "hardware_qualified": false
+}

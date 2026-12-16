@@ -1,0 +1,49 @@
+{
+  "source": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_response_identification_20261129/dataset/corrected_contacts_with_v3_hjepa.h5",
+  "source_sha256": "33da99f2fb03893d038b3b5a74f14ad15fce386fc649a51bdeeba0ca76aeb04e",
+  "split_unit": "whole independent episode",
+  "physical_robot_data": false,
+  "hardware_qualified": false,
+  "test_set": null,
+  "obstacle": {
+    "width_y_m": 0.5,
+    "depth_x_m": 0.05,
+    "height_z_m": 0.04
+  },
+  "distinct_obstacle_geometries": 1,
+  "ood_evidence": false,
+  "splits": {
+    "train": {
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "frames": 1110,
+      "successes": 2,
+      "failures": 1,
+      "trajectory_hashes": [
+        "29c7c280eb4eb5a1d1f059dc1545b838a3f050313253b62535a11057aefe9232",
+        "5da8f06c56d71b1b5294ee99be881079e9c90c9fa9c6c5f0aa438969afd40a5a",
+        "17b4f7f3a2360f926dba5b3ac1cf138c1276319a82a8376cde740ca36914c2e4"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/data/bruce_train.h5",
+      "sha256": "78aadb50bb07045d145d8ab7ec715af0afce2e7e7aba4ab9e2b348493089652e"
+    },
+    "val": {
+      "episodes": [
+        3,
+        4
+      ],
+      "frames": 470,
+      "successes": 1,
+      "failures": 1,
+      "trajectory_hashes": [
+        "d35ac07a894fca869e0925a6eb68df7f6698da07e14999a997de7abd77d3e7b0",
+        "c660f9dbd36ea2b98f223955883af9160b0bc07b979cfe41454638c9290ff448"
+      ],
+      "dataset": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_20261204/data/bruce_val.h5",
+      "sha256": "235a1893610a618e63a9958e8c55523e80ae072a23d6b6e8e20846c217266abc"
+    }
+  }
+}

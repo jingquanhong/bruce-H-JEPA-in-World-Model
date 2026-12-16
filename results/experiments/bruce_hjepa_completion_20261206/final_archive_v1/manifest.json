@@ -1,0 +1,1881 @@
+{
+  "datasets": [
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_report_v1/fit_val.h5",
+      "episodes": 16,
+      "successes": 6,
+      "failures": 10,
+      "sha256": "b829a0fd83d666e0c53322a704ae12b4611936d1e038ef98ed3ea9d8e0facaca"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_report_v1/test_frozen.h5",
+      "episodes": 24,
+      "successes": 22,
+      "failures": 2,
+      "sha256": "2a022e9f9bbb45b844d513be2bac80e02d03d2803bec7fa4074ca0f53da631ca"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_report_v1/fit_train.h5",
+      "episodes": 32,
+      "successes": 13,
+      "failures": 19,
+      "sha256": "78350cb13931ec7d6e4a2595096a3179620866c4514a92f7f96910a8c8023693"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_endpoint_report_v1/fit_val.h5",
+      "episodes": 8,
+      "successes": 1,
+      "failures": 7,
+      "sha256": "b1e2abbd8da34e1cc1285aa5f49df044d119144534c51afa9fcd35c1195583dd"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_endpoint_report_v1/test_frozen.h5",
+      "episodes": 24,
+      "successes": 5,
+      "failures": 19,
+      "sha256": "8a23fabc45f7ebbec145f80b23c8abf5ab5a761eb090ed1ca05e81b9e685b3c9"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_endpoint_report_v1/fit_train.h5",
+      "episodes": 16,
+      "successes": 2,
+      "failures": 14,
+      "sha256": "6bca89b163c5ad0fc96a20f9253768d0a2b5c845892dd7663a93aa1414baa20f"
+    },
+    {
+      "path": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/final_archive_v1/evaluation_and_development.h5",
+      "episodes": 105,
+      "successes": 26,
+      "failures": 79,
+      "sha256": "899313a0bf862acfdb5aca6f0d41ec9da3978c3c831218b32a984c07efa23086"
+    }
+  ],
+  "executions": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/bounded_capture_development_s62002",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/bounded_capture_development_s64002",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 64002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/budget_objective_development_v1",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_clearance_development_s62002",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_capture_clearance_v4"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_clearance_development_s64002",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 64002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_capture_clearance_v4"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66001_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66002_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66003_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66004_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66005_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66006_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66007_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66008_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66009_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66009,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66010_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66010,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66011_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66011,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_collection_v1/box_s66012_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_collection_v1",
+      "seed": 66012,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67003_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67003_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67003_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67007_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67007_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/chamfered_s67007_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67001_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67001_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67001_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67005_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67005_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/low_arch_s67005_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67002_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67002_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67002_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67006_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67006_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/opposed_wedges_s67006_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67004_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67004_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67004_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67008_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67008_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/capture_margin_frozen_v1/round_s67008_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "capture_margin_frozen_v1",
+      "seed": 67008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/captured_routes_development_bypass_s62002",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_bounded_capture_v3"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/captured_routes_development_cross_s61201",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_bounded_capture_v3"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/centered_capture_065_development_v1",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/centered_capture_080_development_v1",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/centered_cross_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/critical_damping_preview_development_v1",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/critical_damping_quasi_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "rolling_quasistatic_positive_middle_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/cross_clearance_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_bounded_capture_v3"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/cross_plateau_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_bounded_capture_v3"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/crouched_cross_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/entry_hjepa_known_success_v1/execution",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "entry_hjepa_known_success_v1",
+      "seed": 62005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/entry_robust_hjepa_v1/execution",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "entry_robust_hjepa_v1",
+      "seed": 72001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68001_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "event_capture_collection_v1",
+      "seed": 68001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68002_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_collection_v1",
+      "seed": 68002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68003_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_collection_v1",
+      "seed": 68003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68004_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_collection_v1",
+      "seed": 68004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68005_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_collection_v1",
+      "seed": 68005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_collection_v1/box_s68006_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_collection_v1",
+      "seed": 68006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_development_v2",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69003_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69003_hierarchy",
+      "success": false,
+      "outcome": "physical_termination",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69003_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69007_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69007_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/chamfered_s69007_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69001_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69001_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69001_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69005_flat",
+      "success": false,
+      "outcome": "physical_termination",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69005_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/low_arch_s69005_rule",
+      "success": false,
+      "outcome": "physical_termination",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69002_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69002_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69002_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69006_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69006_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/opposed_wedges_s69006_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69004_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69004_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69004_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69008_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69008_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_frozen_v1/round_s69008_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "event_capture_frozen_v1",
+      "seed": 69008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/first_support_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/full_velocity_lead_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/measured_crouch_cross_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 61201,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_diagonal_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_far_bounded_development_v1",
+      "success": false,
+      "outcome": "physical_termination",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_far_development_v1",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_walking_route_development_v1",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_walking_route_development_v2",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/native_warm_feedback_development_v1",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/negative_direction_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/quasistatic_route_development_v1",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "rolling_quasistatic_positive_middle_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70001_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_collection_v1",
+      "seed": 70001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70002_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_collection_v1",
+      "seed": 70002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70003_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_collection_v1",
+      "seed": 70003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70004_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_collection_v1",
+      "seed": 70004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70005_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "robust_event_collection_v1",
+      "seed": 70005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_collection_v1/box_s70006_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_collection_v1",
+      "seed": 70006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_development_s67001",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_development_s68002",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 68002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72003_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72003_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72003_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72007_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72007_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/chamfered_s72007_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72001_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72001_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72001_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72005_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72005_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/low_arch_s72005_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72002_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72002_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72002_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72006_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72006_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/opposed_wedges_s72006_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72004_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72004_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72004_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72008_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72008_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/robust_event_frozen_v1/round_s72008_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "robust_event_frozen_v1",
+      "seed": 72008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_remaining_v2"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64003_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64003_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64003_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64007_flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64007_hierarchy",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/chamfered_s64007_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64001_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64001_hierarchy",
+      "success": false,
+      "outcome": "physical_termination",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64001_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64005_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64005_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/low_arch_s64005_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64002_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64002_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64002_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64006_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64006_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/opposed_wedges_s64006_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64004_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64004_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64004_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64008_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64008_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_budget_frozen_v2/round_s64008_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_budget_frozen_v2",
+      "seed": 64008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61001_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61002_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_collection_v1",
+      "seed": 61002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61003_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_collection_v1",
+      "seed": 61003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61004_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61005_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_collection_v1",
+      "seed": 61005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61006_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_collection_v1",
+      "seed": 61006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61007_collect",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_collection_v1",
+      "seed": 61007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61008_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61009_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61009,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61010_collect",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_collection_v1",
+      "seed": 61010,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61011_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61011,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_collection_v1/box_s61012_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_collection_v1",
+      "seed": 61012,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61201_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61201,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61202_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61202,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61203_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61203,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61204_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61204,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61205_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61205,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_cross_collection_v1/box_s61206_cross",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_cross_collection_v1",
+      "seed": 61206,
+      "strategy": "cross",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61101_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_expert_collection_v1",
+      "seed": 61101,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61102_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_expert_collection_v1",
+      "seed": 61102,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61103_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_expert_collection_v1",
+      "seed": 61103,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61104_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_expert_collection_v1",
+      "seed": 61104,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61105_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_expert_collection_v1",
+      "seed": 61105,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_expert_collection_v1/box_s61106_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_expert_collection_v1",
+      "seed": 61106,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62003_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62003_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62003_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62003,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62007_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62007_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/chamfered_s62007_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62007,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62001_flat",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62001_hierarchy",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62001_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62005_flat",
+      "success": false,
+      "outcome": "actuator_guard",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62005_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/low_arch_s62005_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62005,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62002_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62002_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62002_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62002,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62006_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62006_hierarchy",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/opposed_wedges_s62006_rule",
+      "success": true,
+      "outcome": "crossing_success",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62006,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62004_flat",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62004_hierarchy",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62004_rule",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62004,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62008_flat",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62008_hierarchy",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_frozen_evaluation_v1/round_s62008_rule",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_frozen_evaluation_v1",
+      "seed": 62008,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/step_smoke_v2/box_s60001_collect",
+      "success": false,
+      "outcome": "support_gate_timeout",
+      "parent": "step_smoke_v2",
+      "seed": 60001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    },
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/viable_capture_development_v1",
+      "success": false,
+      "outcome": "tilt_over15",
+      "parent": "bruce_hjepa_completion_20261206",
+      "seed": 67001,
+      "strategy": "bypass",
+      "controller": "prepared_rolling_step_v1"
+    }
+  ],
+  "excluded_incomplete_or_software": [
+    {
+      "run": "/home/user/桌面/H-JEPA/H-JEPA-main/output/bruce_hjepa_completion_20261206/event_capture_development_v1",
+      "reason": "interrupted"
+    }
+  ],
+  "unique_new_physical_execution_directories": 201,
+  "new_successes": 72,
+  "new_failures": 129,
+  "previous_unique_exported_runs": 1081,
+  "previous_successes": 534,
+  "previous_failures": 547,
+  "total_unique_exported_runs": 1282,
+  "total_successes": 606,
+  "total_failures": 676,
+  "independent_trials_not_equal_execution_directory_count": true,
+  "whole_project_complete": false
+}
