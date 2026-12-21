@@ -276,6 +276,46 @@ Following the reporting structure of [WARP-JEPA (`arXiv:2611.10806v1`)](https://
 | Zero-Shot OOD `v2` (`192` runs, 64 pairs) | `rule` | 60/64 (93.8%) | 4 | **0** | **0** | `9.43 ± 0.28°` |
 | Stress Pilot (`stress_pilot_v1`, 18 runs: 2 push + 4 noise/friction) | `hierarchy` / `flat` / `rule` | 2/6 each (push `2/2`, noise+friction `0/4`) | 4 each | 0 each | 0 each | `14.02°` / `13.98°` / `13.49°` |
 
+#### Table 7 — Motion-State Telemetry Across All Three Methods (`546` Total Runs: Peak Tilt, Joint Speed, Motor Current, Duration, Progress, Contact & Estimator Error)
+
+Extracted from per-episode `result.json` (`metrics` and `estimation_metrics`; all runs satisfy `max_root_control_force = 0.0 N`, i.e., free-base MuJoCo physics):
+
+| Suite & Route | Method | Succ. | Peak Tilt (`mean ± s.e.`) | Peak Motor Speed (`mean / max`, rad/s) | Peak Current (`mean / max`, A) | Time (s) | Final Rear-Foot $x$ (m) | Contact | Est. Ori. Err / Drift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ID-144 — `cross` | `hierarchy` | 16/16 | `9.65 ± 0.13°` | `9.50 / 9.87` | `17.59 / 18.22` | 9.06 | `+0.171` | 0/16 | `0.56°` / `0.47 cm` |
+| ID-144 — `cross` | `flat` | 16/16 | `9.63 ± 0.13°` | `9.36 / 9.87` | `17.66 / 18.22` | 9.06 | `+0.171` | 0/16 | `0.56°` / `0.44 cm` |
+| ID-144 — `cross` | `rule` | 16/16 | `9.61 ± 0.13°` | `9.24 / 9.58` | `17.72 / 18.38` | 9.05 | `+0.171` | 0/16 | `0.56°` / `0.44 cm` |
+| ID-144 — `bypass` | `hierarchy` | **30/32** | **`8.03 ± 0.30°`** | **`8.04`** / `9.94` | **`15.55`** / `17.49` | 38.84 | `+0.147` | **0/32** | `1.46°` / `1.29 cm` |
+| ID-144 — `bypass` | `flat` | 28/32 | `8.33 ± 0.39°` | `8.25 / 9.86` | `15.73 / 18.52` | 36.49 | `+0.146` | 1/32 | `1.41°` / `1.29 cm` |
+| ID-144 — `bypass` | `rule` | 28/32 | `8.99 ± 0.53°` | `8.56 / 9.30` | `15.95 / 16.40` | 40.53 | `+0.153` | **0/32** | `1.63°` / `1.45 cm` |
+| OOD-192 `v1` — `cross` | `hierarchy` | 26/32 | `9.68 ± 0.12°` | `9.53 / 10.26` | `17.04 / 18.24` | 8.45 | `+0.141` | 0/32 | `0.53°` / `0.47 cm` |
+| OOD-192 `v1` — `cross` | `flat` | 26/32 | `9.67 ± 0.12°` | `9.49 / 10.26` | `17.07 / 18.50` | 8.45 | `+0.140` | 0/32 | `0.53°` / `0.47 cm` |
+| OOD-192 `v1` — `cross` | `rule` | **32/32** | `9.70 ± 0.13°` | `9.29 / 9.97` | `17.71 / 18.62` | 9.06 | `+0.172` | 0/32 | `0.58°` / `0.48 cm` |
+| OOD-192 `v2` — `cross` | `hierarchy` | **32/32** | **`9.65 ± 0.13°`** | **`9.04 / 9.97`** | `17.83 / 18.62` | 9.06 | `+0.172` | 0/32 | `0.58°` / `0.47 cm` |
+| OOD-192 `v2` — `cross` | `flat` | **32/32** | **`9.65 ± 0.13°`** | **`9.03 / 9.69`** | `17.85 / 18.80` | 9.06 | `+0.172` | 0/32 | `0.58°` / `0.47 cm` |
+| OOD-192 `v2` — `cross` | `rule` | **32/32** | `9.70 ± 0.13°` | `9.29 / 9.97` | `17.71 / 18.62` | 9.06 | `+0.172` | 0/32 | `0.58°` / `0.48 cm` |
+| OOD-192 `v1`/`v2` — `bypass` | `hierarchy` | **32/32** | **`8.13 ± 0.06°`** | **`8.37 / 8.86`** | `15.84 / 16.20` | 44.78 | `+0.164` | **0/32** | `1.37°` / `1.44 cm` |
+| OOD-192 `v1`/`v2` — `bypass` | `flat` | 31/32 | `8.37 ± 0.28°` | `8.39 / 9.13` | `15.83 / 16.25` | 44.30 | `+0.158` | **0/32** | `1.37°` / `1.45 cm` |
+| OOD-192 `v1`/`v2` — `bypass` | `rule` | 28/32 | `9.15 ± 0.54°` | `8.61 / 9.17` | `15.97 / 16.34` | 43.74 | `+0.155` | **0/32** | `1.38°` / `1.50 cm` |
+| Stress-18 — `mid_detour_push` | `hierarchy` / `flat` / `rule` | 2/2 each | `8.26°` / `8.26°` / `8.20°` | `8.02` / `8.11` / `8.35` | `15.57` / `15.60` / `15.76` | ~44.2 | `+0.161` | 0/6 | `1.21°` / `1.28 cm` |
+| Stress-18 — `noise_friction` | `hierarchy` / `flat` / `rule` | 0/4 each | `16.90°` / `16.84°` / `16.13°` | `8.12` / `8.26` / `8.47` | `13.36` / `13.40` / `13.92` | ~25.9 | `-0.013` | 0/12 | `1.72°` / `1.50 cm` |
+
+#### Table 8 — Complete Failure Case & Root-Cause Attribution Across All Three Methods (`ID-144`, `OOD-192 v1/v2`, `Stress-18`)
+
+Every failure episode across all 546 runs, grouped by physical root cause with exact telemetry at termination:
+
+| Suite | Failed Condition(s) | Method(s) | Route (`Exp → Sel`) | Trigger & Time | Motion State at Failure (`Tilt` / `Peak dq` / `Peak I` / `Contact`) | Physical Root Cause |
+|---|---|---|---|---|---|---|
+| ID-144 | `bypass_triple_window_frame_v1_s93606` (2 runs) | `hierarchy`, `flat` | `bypass → bypass` | `support_gate_timeout` (`7.86 s`) | `2.24°` / `2.80 rad/s` / `8.36 A` / `No` (`rear_x=-0.037 m`) | Overly conservative initial lateral-shift option (`stage 1`): robot stays completely upright but fails to unload swing foot before the observable toe/heel support-gate timeout. |
+| ID-144 | `bypass_triple_window_frame_v1_s93614` (1 run) | `hierarchy` | `bypass → bypass` | `tilt_over15` (`40.62 s`) | `15.14°` / `6.58 rad/s` / `14.17 A` / `No` (`stage 9`) | Marginal roll overshoot (`+0.14°` over `15°` guard) during post-detour forward transition (`rear_x=[-0.018, 0.165] m`). |
+| ID-144 | `bypass_zigzag_chain_v1_s93618` (1 run) | `flat` | `bypass → cross` | `tilt_over15` (`7.10 s`) | `15.13°` / `7.97 rad/s` / `17.45 A` / `No` (overlap `[64, 100]`) | **Macro route misclassification**: single-scale `Flat-JEPA` (no `L3` coarse head) mis-scored a `6 cm` high obstacle as crossable and tipped over during crossing. |
+| ID-144 | `bypass_crenellated_bridge_v1_s91508` (1 run) | `flat` | `bypass → bypass` | `actuator_guard` (`48.86 s`) | `7.53°` / `8.23 rad/s` / `15.54 A` / **`Yes` (`ankle_pitch_link_r`)** | **Sole obstacle contact across all 546 runs**: tight detour cornering (`stage 7`) grazed `ankle_pitch_link_r` (`37` overlap samples), tripping the actuator guard. |
+| ID-144 | `bypass_triple_window_frame_v1_s91512` (1 run) | `flat` | `bypass → bypass` | `tilt_over15` (`25.80 s`) | `15.09°` / `5.97 rad/s` / `12.28 A` / `No` (`ori_err=2.51°`) | Mid-detour lateral instability (`stage 5`) under `2.51°` accumulated orientation estimation drift. |
+| ID-144 | `bypass_crenellated_bridge_v1_s91408`, `s93610`, `s93628`; `bypass_zigzag_chain_v1_s91404` (4 runs) | `rule` | `bypass → bypass` | `tilt_over15` (`34.34–41.48 s`) | `15.87–17.24°` / `8.47–8.94 rad/s` / `15.91–16.21 A` / `No` | Fixed heuristic capture margins fail to damp accumulated lateral-to-forward corner momentum and `1.62–2.16°` orientation drift right before completion (`rear_x≈0.11–0.136 m`). |
+| OOD-192 `v1` | `ood_stair_pair_low` (`s96021`, `s96022`, `s96025`, `s96026`, `s96027`, `s96028`; 12 runs) | `hierarchy` (6), `flat` (6) | `cross → cross` | `actuator_guard` (`5.76 s`) | `9.89–10.81°` / **`9.97–10.26 rad/s`** / `15.13–15.35 A` / `No` | Under `v1` cost (no swing-velocity/speed penalty), remaining-swing replanning (`stage 1`, `5.62 s`) commanded an aggressive lateral correction over unseen two-step stairs, tripping the BEAR speed guard. **Fully eliminated (`0/12`) in `v2`** via `swing_effort` + `act_pen` with zero retraining. |
+| OOD-192 `v1`/`v2` | `ood_trapezoid_high` (`s96085`, `s96088`); `ood_roof_offset_high` (`s96123`, `s96125`) (5 runs per version) | `rule` (4), `flat` (1 on `s96125`) | `bypass → bypass` | `tilt_over15` (`40.40–41.82 s`) | `15.77–18.64°` / `6.99–8.96 rad/s` / `14.26–15.93 A` / `No` | Late-stage detour-to-forward transition fall under unseen high-obstacle geometry (`stage 9–10`). `H-JEPA` avoids all 5 failures (**`0` OOD falls**). |
+| Stress-18 | `noise_friction` (`s91402`, `s91404`, `s91406`, `s91408`; 12 runs) | `hierarchy` (4), `flat` (4), `rule` (4) | `bypass → bypass` | `tilt_over15` (`5.00–45.16 s`) | `15.38–18.98°` / `6.38–9.61 rad/s` / `10.71–15.63 A` / `No` | Combined `2×` sensor noise (`gyro_std=0.005 rad/s`) + reduced friction (`μ=0.65`) degrades state-estimator orientation (`1.72°` mean, up to `2.72°`) and induces WBC foot slip; shared lower-level bottleneck across all three planners. |
+
 ### Publication Figures & LaTeX Tables
 
 Ready-to-use 300 DPI figures and `booktabs` LaTeX tables generated by `tools/generate_paper_figures.py` are stored under `results_summary/paper_figures/`:
