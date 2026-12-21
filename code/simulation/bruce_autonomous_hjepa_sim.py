@@ -31,6 +31,9 @@ def _install_envelope(envelope_folder, bypass_time_cost=3.5):
     def risk_score(predictions, actions):
         ablation = os.environ.get('BRUCE_HJEPA_ABLATION', 'none')
         base, uncertainty = original_score(predictions, actions)
+        bypass_mask = (np.asarray(actions)[:, 14] > 0.5).astype(np.float64)
+        if ablation == 'no_prefix_envelope':
+            return base + bypass_time_cost * bypass_mask, uncertainty
         p = predictions['prefix_envelope']
         if ablation == 'no_uncertainty':
             upper = p.mean(0) + predictions['prefix_calibration']
@@ -38,7 +41,6 @@ def _install_envelope(envelope_folder, bypass_time_cost=3.5):
             upper = p.mean(0) + p.std(0) + predictions['prefix_calibration']
         speed = np.maximum(upper[:, 0] - 8., 0.) / .5
         tilt = np.maximum(upper[:, 1] - 10., 0.) / 5.
-        bypass_mask = (np.asarray(actions)[:, 14] > 0.5).astype(np.float64)
         return base + speed ** 2 + 2. * tilt ** 2 + bypass_time_cost * bypass_mask, uncertainty
 
     route_sim.macro.Runtime = Runtime

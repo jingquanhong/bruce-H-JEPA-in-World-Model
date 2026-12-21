@@ -316,6 +316,56 @@ Every failure episode across all 546 runs, grouped by physical root cause with e
 | OOD-192 `v1`/`v2` | `ood_trapezoid_high` (`s96085`, `s96088`); `ood_roof_offset_high` (`s96123`, `s96125`) (5 runs per version) | `rule` (4), `flat` (1 on `s96125`) | `bypass → bypass` | `tilt_over15` (`40.40–41.82 s`) | `15.77–18.64°` / `6.99–8.96 rad/s` / `14.26–15.93 A` / `No` | Late-stage detour-to-forward transition fall under unseen high-obstacle geometry (`stage 9–10`). `H-JEPA` avoids all 5 failures (**`0` OOD falls**). |
 | Stress-18 | `noise_friction` (`s91402`, `s91404`, `s91406`, `s91408`; 12 runs) | `hierarchy` (4), `flat` (4), `rule` (4) | `bypass → bypass` | `tilt_over15` (`5.00–45.16 s`) | `15.38–18.98°` / `6.38–9.61 rad/s` / `10.71–15.63 A` / `No` | Combined `2×` sensor noise (`gyro_std=0.005 rad/s`) + reduced friction (`μ=0.65`) degrades state-estimator orientation (`1.72°` mean, up to `2.72°`) and induces WBC foot slip; shared lower-level bottleneck across all three planners. |
 
+#### Table 9 — Planning Optimization Before vs. After Latency & Numerical Equivalence (`tools/run_thesis_reinforcement.py`, 50 Steady Calls After 5 Warm-Ups)
+
+Comparing unoptimized serial encode + `batch_size=1` rollout, context-reuse-only serial rollout, and the production full-optimized (context reuse + batched rollout) path on real saved decision arrays (`50 Hz` budget = `20.0 ms`):
+
+| Level / Architecture | Candidates ($K$) | Unoptimized (ms) | Context Reuse Only (ms) | Full Optimized (ms, P95) | Speedup | 50 Hz Budget | Max Score Diff | Argmin Match |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `micro / hierarchy` | 2 | 5.47 | 4.51 | **2.99** (`3.55`) | **1.83×** | 15.0% | `6.45e-07` | Yes |
+| `micro / hierarchy` | 3 | 8.46 | 6.13 | **2.96** (`3.30`) | **2.86×** | 14.8% | `7.73e-07` | Yes |
+| `micro / hierarchy` | 6 | 15.97 | 11.12 | **3.01** (`3.42`) | **5.30×** | 15.1% | `1.63e-07` | Yes |
+| `micro / hierarchy` | 12 | 31.94 | 20.80 | **2.97** (`3.47`) | **10.75×** | **14.9%** | `1.35e-07` | Yes |
+| `micro / flat` | 12 | 30.77 | 21.34 | **2.94** (`3.43`) | **10.46×** | **14.7%** | `1.57e-07` | Yes |
+| `macro / hierarchy` | 2 | 7.43 | 4.61 | **3.91** (`4.39`) | **1.90×** | 19.6% | `0.00e+00` | Yes |
+| `macro / hierarchy` | 4 | 14.55 | 7.73 | **3.84** (`4.20`) | **3.79×** | 19.2% | `2.05e-11` | Yes |
+| `macro / hierarchy` | 8 | 29.23 | 14.15 | **3.97** (`4.35`) | **7.36×** | **19.9%** | `1.97e-09` | Yes |
+| `macro / flat` | 8 | 26.55 | 13.68 | **3.70** (`4.36`) | **7.17×** | **18.5%** | `6.12e-09` | Yes |
+
+#### Table 10 — Closed-Loop Component Ablation (`8` Paired OOD Conditions) & Obstacle/Corridor Width Matrix (`Seed 97001`)
+
+**(a) Component Ablation (8 Paired Unseen OOD Conditions; `results_summary/thesis_reinforcement_v1/component_ablation.json`)**
+
+| Variant | Overall | Low (`cross`) | High (`bypass`) | Route Match | Mean Tilt (°) | Mean Peak Speed (rad/s) | Failures |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Full H-JEPA (`v2`)** | **8/8** | 4/4 | 4/4 | **8/8** | **8.68** | 8.68 | `{}` |
+| w/o Ensemble Uncertainty (`no_uncertainty`) | **8/8** | 4/4 | 4/4 | **8/8** | 8.68 | 8.68 | `{}` |
+| w/o Prefix Risk Envelope (`no_prefix_envelope`) | 8/8 | 4/4 | 4/4 | **4/8** | 9.84 | 9.39 | All 4 high obstacles misrouted to `cross` |
+| w/o Micro Swing/Speed Penalty (`v1`) | 7/8 | 3/4 | 4/4 | **8/8** | 8.68 | 8.93 | `{'actuator_guard': 1}` |
+| w/o Hierarchy (`Flat-JEPA v2`) | 7/8 | 4/4 | 3/4 | **8/8** | 9.73 | 8.64 | `{'tilt_over15': 1}` |
+| Rule Baseline | 5/8 | 4/4 | 1/4 | **8/8** | 12.09 | 8.82 | `{'tilt_over15': 3}` |
+
+**(b) Obstacle-Width × Corridor-Width Study (`box`, `depth=0.055 m`, `near=0.08 m`, `seed=97001`; `results_summary/thesis_reinforcement_v1/corridor_width.json`)**
+
+| Scenario Cell | Height / Width / Half-Corridor (Clearance) | H-JEPA | Flat-JEPA | Rule | Key Observation |
+|---|---|---|---|---|---|
+| `narrow_obs_wide_corridor` | `0.06 / 0.30 / 0.65` (`0.50 m`) | **PASS** (`bypass`, `8.10°`, 36.3 s) | FAIL (`tilt_over15`, `16.32°`) | PASS (`bypass`, `7.89°`, 37.1 s) | Narrow obstacle bypass succeeds cleanly with H-JEPA. |
+| `wide_obs_wide_corridor` | `0.06 / 0.60 / 0.75` (`0.45 m`) | **PASS** (`bypass`, `8.03°`, 51.3 s) | PASS (`bypass`, `7.95°`, 51.4 s) | FAIL (`tilt_over15`, `17.10°`) | Max declared obstacle width (`0.60 m`); Rule tips over late-stage. |
+| `tight_corridor_low_obs` | `0.04 / 0.50 / 0.42` (`0.17 m`) | **PASS** (`cross`, `9.75°`, 9.0 s) | PASS (`cross`, `9.75°`, 9.0 s) | PASS (`cross`, `9.80°`, 9.0 s) | Tight side clearance poses no issue when crossing is feasible. |
+| `tight_corridor_high_obs` | `0.06 / 0.50 / 0.42` (`0.17 m`) | FAIL (`physical_termination`, `1.33°`, 30.3 s) | FAIL (`physical_termination`, `1.33°`, 30.3 s) | FAIL (`physical_termination`, `1.24°`, 30.3 s) | All 3 upright (`~1.3°`), hit corridor wall; highlights need for corridor-aware bypass feasibility check. |
+
+#### Table 11 — Real-vs-Sim Basic Motion Telemetry Calibration & Scope (`results_summary/thesis_reinforcement_v1/real_vs_sim_calibration.json`)
+
+| Metric / Identification Item | Value | Notes & Scope |
+|---|---|---|
+| Archived real BRUCE sessions | **10 sessions** (`13,623` state records, `9,840` usable, `5,318` quiet) | Basic standing & double-support telemetry only (`hardware_deployment_qualified = False`) |
+| Valid 10-motor telemetry records | **`467,794 / 467,794`** (`0` invalid) | Request period median `1.000 ms`; host exchange median `0.607 ms`; state `dt` median `44.75 ms` |
+| Battery voltage / motor current envelope | Voltage `15.30–16.34 V` (med. `16.15 V`); Current med. `0.35 A`, P95 `3.83 A`, max `17.92 A` | Sets simulation supply & actuator envelopes |
+| Quiet-standing IMU 1st-diff RMS (mean) | Accel `[0.098, 0.066, 0.048] m/s²`; Gyro `[0.0032, 0.0046, 0.0081] rad/s` | Empirical noise floor reference (effective decimated rate) |
+| Current-loop ID — Uncalibrated (`0 ms lag / 10 ms τ`) | Standing RMSE `0.0557 N·m` · Held-out transfer RMSE `0.2135 N·m` | Factory $K_t = 0.35\ \text{N·m/A}$; `34,628` standing / `1,349` transfer samples |
+| Current-loop ID — Calibrated (`2 ms lag / 0.25 ms τ`) | Standing RMSE **`0.0128 N·m`** · Held-out transfer RMSE **`0.0484 N·m`** | **`4.41×` lower held-out transfer error** vs. uncalibrated `10 ms` model |
+| Limitations (honest scope) | Standing & double-support transfer only | No single-support inertia, backlash, foot-switch compliance, or load-cell torque calibration claimed |
+
 ### Publication Figures & LaTeX Tables
 
 Ready-to-use 300 DPI figures and `booktabs` LaTeX tables generated by `tools/generate_paper_figures.py` are stored under `results_summary/paper_figures/`:
@@ -323,11 +373,14 @@ Ready-to-use 300 DPI figures and `booktabs` LaTeX tables generated by `tools/gen
 - `fig2_ablation_and_latency.png` — `bypass_time_cost` sensitivity plateau & 50 Hz online replanning inference latency distribution.
 - `fig3_autonomous_keyframes.png` — Bidirectional autonomous route switching keyframes (`cross` 9.06 s vs. `bypass` 43.98 s).
 - `fig4_rule_fail_vs_hjepa_success.png` — Paired high-obstacle comparison (`s91408`: `Rule` `tilt_over15` vs. `H-JEPA` success).
+- `fig5_reinforcement_summary.png` — Real-vs-sim current-loop calibration RMSE (`4.41×` reduction + per-motor inset) & planning latency before vs. after optimization (`10.75×` speedup vs. `20 ms` 50 Hz budget).
 - `paper_tables.tex` — Ready-to-paste LaTeX tables for paper manuscripts.
 
 ![Benchmark Comparison](results_summary/paper_figures/fig1_benchmark_comparison.png)
 
 ![Ablation and Inference Latency](results_summary/paper_figures/fig2_ablation_and_latency.png)
+
+![Calibration and Planning Optimization](results_summary/paper_figures/fig5_reinforcement_summary.png)
 
 ---
 

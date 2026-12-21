@@ -48,6 +48,8 @@ class PhaseAwareRuntime(margin.MarginRuntime):
         w_eff=float(os.environ.get('BRUCE_REMAINING_SWING_EFFORT_W','0.35'))
         cost=capture+.15*speed+.2*tilt+.1*tracking+contacts+w_eff*swing_effort+.15*act_pen
         uncertainty=cost.std(0)
+        if os.environ.get('BRUCE_HJEPA_ABLATION','none')=='no_uncertainty':
+            return cost.mean(0),uncertainty
         return cost.mean(0)+uncertainty,uncertainty
 
 

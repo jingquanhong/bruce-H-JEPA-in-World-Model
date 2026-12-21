@@ -1,0 +1,520 @@
+{
+  "meta": {
+    "warmup": 5,
+    "repeats": 50,
+    "control_budget_ms": 20.0,
+    "control_freq_hz": 50.0,
+    "step_sample": "/home/user/\u684c\u9762/H-JEPA/results/runs/autonomous_bench96_v1/bypass_crenellated_bridge_v1_s91402__hierarchy/step_decision_000.npz",
+    "macro_sample": "/home/user/\u684c\u9762/H-JEPA/results/runs/autonomous_bench96_v1/bypass_crenellated_bridge_v1_s91402__hierarchy/macro_route_000.npz"
+  },
+  "micro": {
+    "hierarchy": [
+      {
+        "K": 2,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 5.474224680010593,
+          "median_ms": 5.348771000001307,
+          "p95_ms": 6.147951600013357,
+          "min_ms": 5.120798000007198,
+          "max_ms": 6.313828999964244,
+          "budget_pct_mean": 27.371123400052966,
+          "budget_pct_p95": 30.739758000066786
+        },
+        "context_reuse_only": {
+          "mean_ms": 4.509475559998464,
+          "median_ms": 4.399599499947726,
+          "p95_ms": 5.081444200004626,
+          "min_ms": 4.23948099989957,
+          "max_ms": 5.240918000026795,
+          "budget_pct_mean": 22.54737779999232,
+          "budget_pct_p95": 25.407221000023128
+        },
+        "full_optimized": {
+          "mean_ms": 2.9927509999993163,
+          "median_ms": 2.9205600000068443,
+          "p95_ms": 3.5507337999433726,
+          "min_ms": 2.7655589999540098,
+          "max_ms": 3.7449129999913566,
+          "budget_pct_mean": 14.963754999996581,
+          "budget_pct_p95": 17.75366899971686
+        },
+        "speedup_full_vs_unopt": 1.82916142372414,
+        "speedup_ctx_vs_unopt": 1.2139382079304268,
+        "max_abs_score_diff_unopt": 6.451903605264597e-07,
+        "max_abs_score_diff_ctx": 6.451903605264597e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 3,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 8.464912300007654,
+          "median_ms": 8.149075000062567,
+          "p95_ms": 10.084852799934648,
+          "min_ms": 7.738324999991164,
+          "max_ms": 14.031339000098342,
+          "budget_pct_mean": 42.32456150003827,
+          "budget_pct_p95": 50.42426399967324
+        },
+        "context_reuse_only": {
+          "mean_ms": 6.127346259997921,
+          "median_ms": 5.98193899998023,
+          "p95_ms": 6.729527399983226,
+          "min_ms": 5.804341000043678,
+          "max_ms": 6.985644999986107,
+          "budget_pct_mean": 30.636731299989606,
+          "budget_pct_p95": 33.64763699991613
+        },
+        "full_optimized": {
+          "mean_ms": 2.9578315600065253,
+          "median_ms": 2.880259499931981,
+          "p95_ms": 3.2999817000074922,
+          "min_ms": 2.7421690000437593,
+          "max_ms": 3.7898409999570504,
+          "budget_pct_mean": 14.789157800032626,
+          "budget_pct_p95": 16.49990850003746
+        },
+        "speedup_full_vs_unopt": 2.861864216496824,
+        "speedup_ctx_vs_unopt": 1.381497297658926,
+        "max_abs_score_diff_unopt": 7.729745933882093e-07,
+        "max_abs_score_diff_ctx": 7.729745933882093e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 6,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 15.972444259996337,
+          "median_ms": 15.995557500048108,
+          "p95_ms": 16.711849400013534,
+          "min_ms": 15.267527999981212,
+          "max_ms": 17.40117300005295,
+          "budget_pct_mean": 79.86222129998168,
+          "budget_pct_p95": 83.55924700006767
+        },
+        "context_reuse_only": {
+          "mean_ms": 11.123067579999315,
+          "median_ms": 11.048299499975656,
+          "p95_ms": 12.086183099961545,
+          "min_ms": 10.441925999998602,
+          "max_ms": 12.271754000039437,
+          "budget_pct_mean": 55.615337899996575,
+          "budget_pct_p95": 60.430915499807725
+        },
+        "full_optimized": {
+          "mean_ms": 3.0132845199955227,
+          "median_ms": 2.929600000015853,
+          "p95_ms": 3.4216230000538412,
+          "min_ms": 2.8185589999338845,
+          "max_ms": 3.753378000055818,
+          "budget_pct_mean": 15.066422599977614,
+          "budget_pct_p95": 17.108115000269205
+        },
+        "speedup_full_vs_unopt": 5.300675775555396,
+        "speedup_ctx_vs_unopt": 1.4359747565246133,
+        "max_abs_score_diff_unopt": 1.6347949742534507e-07,
+        "max_abs_score_diff_ctx": 1.6347949742534507e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 12,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 31.93517436001457,
+          "median_ms": 31.861551000019972,
+          "p95_ms": 33.40725475001136,
+          "min_ms": 30.377953999959573,
+          "max_ms": 33.57275300004403,
+          "budget_pct_mean": 159.67587180007285,
+          "budget_pct_p95": 167.0362737500568
+        },
+        "context_reuse_only": {
+          "mean_ms": 20.798478559997875,
+          "median_ms": 20.712661499999285,
+          "p95_ms": 21.662846900079558,
+          "min_ms": 19.97425599995495,
+          "max_ms": 22.357544999977108,
+          "budget_pct_mean": 103.99239279998937,
+          "budget_pct_p95": 108.31423450039779
+        },
+        "full_optimized": {
+          "mean_ms": 2.971146439995209,
+          "median_ms": 2.9077825000172197,
+          "p95_ms": 3.470923150018734,
+          "min_ms": 2.8420670000741666,
+          "max_ms": 3.5642519999328215,
+          "budget_pct_mean": 14.855732199976046,
+          "budget_pct_p95": 17.354615750093668
+        },
+        "speedup_full_vs_unopt": 10.748434991331516,
+        "speedup_ctx_vs_unopt": 1.535457233945762,
+        "max_abs_score_diff_unopt": 1.3498541266698805e-07,
+        "max_abs_score_diff_ctx": 1.3498541266698805e-07,
+        "argmin_match": true
+      }
+    ],
+    "flat": [
+      {
+        "K": 2,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 5.135171620001984,
+          "median_ms": 5.03828699999076,
+          "p95_ms": 5.5478064000340055,
+          "min_ms": 4.929516000061085,
+          "max_ms": 5.865215999961038,
+          "budget_pct_mean": 25.67585810000992,
+          "budget_pct_p95": 27.739032000170027
+        },
+        "context_reuse_only": {
+          "mean_ms": 4.357279980001749,
+          "median_ms": 4.286543000034726,
+          "p95_ms": 4.740865399969607,
+          "min_ms": 4.151965000005475,
+          "max_ms": 5.10410000003958,
+          "budget_pct_mean": 21.786399900008746,
+          "budget_pct_p95": 23.704326999848035
+        },
+        "full_optimized": {
+          "mean_ms": 2.8094776599959914,
+          "median_ms": 2.742501499994887,
+          "p95_ms": 3.1930582500308446,
+          "min_ms": 2.664966999986973,
+          "max_ms": 3.2978609999645414,
+          "budget_pct_mean": 14.047388299979957,
+          "budget_pct_p95": 15.965291250154223
+        },
+        "speedup_full_vs_unopt": 1.8278029731723549,
+        "speedup_ctx_vs_unopt": 1.1785268891534306,
+        "max_abs_score_diff_unopt": 3.0919218740876886e-07,
+        "max_abs_score_diff_ctx": 3.0919218740876886e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 3,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 7.617107760004274,
+          "median_ms": 7.534284500025024,
+          "p95_ms": 8.129644799930702,
+          "min_ms": 7.219646000066859,
+          "max_ms": 8.272019999935765,
+          "budget_pct_mean": 38.08553880002137,
+          "budget_pct_p95": 40.64822399965351
+        },
+        "context_reuse_only": {
+          "mean_ms": 6.00544131999186,
+          "median_ms": 5.905382000037207,
+          "p95_ms": 6.517082949972064,
+          "min_ms": 5.763731000001826,
+          "max_ms": 6.568312000013066,
+          "budget_pct_mean": 30.0272065999593,
+          "budget_pct_p95": 32.58541474986032
+        },
+        "full_optimized": {
+          "mean_ms": 2.7733585400051197,
+          "median_ms": 2.7199045000543265,
+          "p95_ms": 3.2069781499387773,
+          "min_ms": 2.625930000021981,
+          "max_ms": 3.369386000031227,
+          "budget_pct_mean": 13.866792700025599,
+          "budget_pct_p95": 16.034890749693886
+        },
+        "speedup_full_vs_unopt": 2.746528315805216,
+        "speedup_ctx_vs_unopt": 1.2683676942520852,
+        "max_abs_score_diff_unopt": 3.8584052569623495e-07,
+        "max_abs_score_diff_ctx": 3.8584052569623495e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 6,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 15.027748200002407,
+          "median_ms": 14.993163999974968,
+          "p95_ms": 15.764973850042452,
+          "min_ms": 14.227074000018547,
+          "max_ms": 15.845678999994561,
+          "budget_pct_mean": 75.13874100001203,
+          "budget_pct_p95": 78.82486925021226
+        },
+        "context_reuse_only": {
+          "mean_ms": 11.244931559986071,
+          "median_ms": 11.159801499957211,
+          "p95_ms": 12.261600849984688,
+          "min_ms": 10.441807999995945,
+          "max_ms": 12.888680999935787,
+          "budget_pct_mean": 56.224657799930355,
+          "budget_pct_p95": 61.30800424992344
+        },
+        "full_optimized": {
+          "mean_ms": 2.9480892999958996,
+          "median_ms": 2.8264135000313217,
+          "p95_ms": 3.5500833000298826,
+          "min_ms": 2.690873000005922,
+          "max_ms": 3.7117420000640777,
+          "budget_pct_mean": 14.740446499979498,
+          "budget_pct_p95": 17.750416500149413
+        },
+        "speedup_full_vs_unopt": 5.097453526941435,
+        "speedup_ctx_vs_unopt": 1.3364019264890057,
+        "max_abs_score_diff_unopt": 2.2703709778859604e-07,
+        "max_abs_score_diff_ctx": 2.2703709778859604e-07,
+        "argmin_match": true
+      },
+      {
+        "K": 12,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 30.769738240003335,
+          "median_ms": 30.408581500068976,
+          "p95_ms": 33.281804799963766,
+          "min_ms": 28.918225000097664,
+          "max_ms": 35.36499000006188,
+          "budget_pct_mean": 153.84869120001667,
+          "budget_pct_p95": 166.40902399981883
+        },
+        "context_reuse_only": {
+          "mean_ms": 21.335671560000264,
+          "median_ms": 21.373306999976194,
+          "p95_ms": 22.477890100032027,
+          "min_ms": 19.91003399996316,
+          "max_ms": 23.10405500008983,
+          "budget_pct_mean": 106.67835780000132,
+          "budget_pct_p95": 112.38945050016014
+        },
+        "full_optimized": {
+          "mean_ms": 2.940350080002645,
+          "median_ms": 2.8585795000140024,
+          "p95_ms": 3.4287159000427887,
+          "min_ms": 2.724438999962331,
+          "max_ms": 3.523712999935924,
+          "budget_pct_mean": 14.701750400013225,
+          "budget_pct_p95": 17.143579500213942
+        },
+        "speedup_full_vs_unopt": 10.464651283964002,
+        "speedup_ctx_vs_unopt": 1.442173411484731,
+        "max_abs_score_diff_unopt": 1.5683950044254047e-07,
+        "max_abs_score_diff_ctx": 1.5683950044254047e-07,
+        "argmin_match": true
+      }
+    ]
+  },
+  "macro": {
+    "hierarchy": [
+      {
+        "K": 2,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 7.428080340014276,
+          "median_ms": 7.3502704999555135,
+          "p95_ms": 7.88396225005954,
+          "min_ms": 7.082158000002892,
+          "max_ms": 8.578038999985438,
+          "budget_pct_mean": 37.14040170007138,
+          "budget_pct_p95": 39.4198112502977
+        },
+        "context_reuse_only": {
+          "mean_ms": 4.609695959995861,
+          "median_ms": 4.478179999978238,
+          "p95_ms": 5.215040699999918,
+          "min_ms": 4.314494999903218,
+          "max_ms": 5.349709000029179,
+          "budget_pct_mean": 23.048479799979305,
+          "budget_pct_p95": 26.07520349999959
+        },
+        "full_optimized": {
+          "mean_ms": 3.9107712599889055,
+          "median_ms": 3.786472499939464,
+          "p95_ms": 4.391679100024248,
+          "min_ms": 3.70045099998606,
+          "max_ms": 4.589483000017935,
+          "budget_pct_mean": 19.553856299944528,
+          "budget_pct_p95": 21.95839550012124
+        },
+        "speedup_full_vs_unopt": 1.899390132072145,
+        "speedup_ctx_vs_unopt": 1.6114035295336366,
+        "max_abs_score_diff_unopt": 0.0,
+        "argmin_match": true
+      },
+      {
+        "K": 4,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 14.552449660000093,
+          "median_ms": 14.541248499995163,
+          "p95_ms": 15.358975149939624,
+          "min_ms": 13.958192000018244,
+          "max_ms": 16.191249999906177,
+          "budget_pct_mean": 72.76224830000046,
+          "budget_pct_p95": 76.79487574969812
+        },
+        "context_reuse_only": {
+          "mean_ms": 7.732074620005278,
+          "median_ms": 7.636333500045112,
+          "p95_ms": 8.34558180000613,
+          "min_ms": 7.21630800001094,
+          "max_ms": 8.693811999933132,
+          "budget_pct_mean": 38.66037310002639,
+          "budget_pct_p95": 41.72790900003065
+        },
+        "full_optimized": {
+          "mean_ms": 3.8411289000009674,
+          "median_ms": 3.7869260000320537,
+          "p95_ms": 4.198463999944124,
+          "min_ms": 3.678746999980831,
+          "max_ms": 4.376755000066623,
+          "budget_pct_mean": 19.205644500004837,
+          "budget_pct_p95": 20.99231999972062
+        },
+        "speedup_full_vs_unopt": 3.788586647013181,
+        "speedup_ctx_vs_unopt": 1.8820886211248384,
+        "max_abs_score_diff_unopt": 2.050093428351829e-11,
+        "argmin_match": true
+      },
+      {
+        "K": 8,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 29.230323260001114,
+          "median_ms": 29.045642499966107,
+          "p95_ms": 31.013080399998216,
+          "min_ms": 27.733349999948587,
+          "max_ms": 31.53229299994109,
+          "budget_pct_mean": 146.15161630000557,
+          "budget_pct_p95": 155.06540199999108
+        },
+        "context_reuse_only": {
+          "mean_ms": 14.154901400006565,
+          "median_ms": 14.099698499990154,
+          "p95_ms": 14.876650400020708,
+          "min_ms": 13.465735999943718,
+          "max_ms": 16.067705999944337,
+          "budget_pct_mean": 70.77450700003283,
+          "budget_pct_p95": 74.38325200010354
+        },
+        "full_optimized": {
+          "mean_ms": 3.9736884199919587,
+          "median_ms": 3.8841829999682886,
+          "p95_ms": 4.352869150005745,
+          "min_ms": 3.766008000070542,
+          "max_ms": 4.561635000072783,
+          "budget_pct_mean": 19.868442099959793,
+          "budget_pct_p95": 21.764345750028724
+        },
+        "speedup_full_vs_unopt": 7.355967597494789,
+        "speedup_ctx_vs_unopt": 2.065031923146251,
+        "max_abs_score_diff_unopt": 1.9710082455048905e-09,
+        "argmin_match": true
+      }
+    ],
+    "flat": [
+      {
+        "K": 2,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 7.2892778999903385,
+          "median_ms": 6.796960500025762,
+          "p95_ms": 10.548919049966798,
+          "min_ms": 6.332201999953213,
+          "max_ms": 12.291254999922785,
+          "budget_pct_mean": 36.44638949995169,
+          "budget_pct_p95": 52.74459524983399
+        },
+        "context_reuse_only": {
+          "mean_ms": 4.2047832599973844,
+          "median_ms": 4.1795525000338785,
+          "p95_ms": 4.443793649977579,
+          "min_ms": 4.084960999989562,
+          "max_ms": 4.7134579999692505,
+          "budget_pct_mean": 21.023916299986922,
+          "budget_pct_p95": 22.218968249887894
+        },
+        "full_optimized": {
+          "mean_ms": 3.4873157599963633,
+          "median_ms": 3.4427354999593263,
+          "p95_ms": 3.7119867499654897,
+          "min_ms": 3.354101000013543,
+          "max_ms": 4.611698000076103,
+          "budget_pct_mean": 17.436578799981817,
+          "budget_pct_p95": 18.559933749827447
+        },
+        "speedup_full_vs_unopt": 2.0902259507461234,
+        "speedup_ctx_vs_unopt": 1.7335680460245346,
+        "max_abs_score_diff_unopt": 0.0,
+        "argmin_match": true
+      },
+      {
+        "K": 4,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 13.139089999999669,
+          "median_ms": 13.11760350000668,
+          "p95_ms": 13.82565874997681,
+          "min_ms": 12.504559000035442,
+          "max_ms": 14.053670000066631,
+          "budget_pct_mean": 65.69544999999835,
+          "budget_pct_p95": 69.12829374988405
+        },
+        "context_reuse_only": {
+          "mean_ms": 7.804580439999427,
+          "median_ms": 7.783958000004532,
+          "p95_ms": 8.568246199985197,
+          "min_ms": 7.204440000009527,
+          "max_ms": 9.073585999999523,
+          "budget_pct_mean": 39.022902199997134,
+          "budget_pct_p95": 42.84123099992598
+        },
+        "full_optimized": {
+          "mean_ms": 3.666236479991767,
+          "median_ms": 3.5918035000008786,
+          "p95_ms": 4.118850500015014,
+          "min_ms": 3.4185739999657017,
+          "max_ms": 4.226533000064592,
+          "budget_pct_mean": 18.331182399958834,
+          "budget_pct_p95": 20.594252500075072
+        },
+        "speedup_full_vs_unopt": 3.58380864728867,
+        "speedup_ctx_vs_unopt": 1.6835101003841577,
+        "max_abs_score_diff_unopt": 1.1991527770760513e-08,
+        "argmin_match": true
+      },
+      {
+        "K": 8,
+        "device": "cuda",
+        "unoptimized": {
+          "mean_ms": 26.5469220399973,
+          "median_ms": 26.579698499972437,
+          "p95_ms": 27.72351629998866,
+          "min_ms": 24.87797599997066,
+          "max_ms": 27.841653999985283,
+          "budget_pct_mean": 132.7346101999865,
+          "budget_pct_p95": 138.6175814999433
+        },
+        "context_reuse_only": {
+          "mean_ms": 13.678220819999751,
+          "median_ms": 13.579229999947984,
+          "p95_ms": 14.54496305004227,
+          "min_ms": 13.03495499996643,
+          "max_ms": 15.317451000100846,
+          "budget_pct_mean": 68.39110409999876,
+          "budget_pct_p95": 72.72481525021135
+        },
+        "full_optimized": {
+          "mean_ms": 3.700043840003673,
+          "median_ms": 3.552656500005469,
+          "p95_ms": 4.359897500012266,
+          "min_ms": 3.4526279999909093,
+          "max_ms": 4.596992999950089,
+          "budget_pct_mean": 18.500219200018364,
+          "budget_pct_p95": 21.799487500061332
+        },
+        "speedup_full_vs_unopt": 7.1747587833907795,
+        "speedup_ctx_vs_unopt": 1.9408168934647878,
+        "max_abs_score_diff_unopt": 6.117556239360056e-09,
+        "argmin_match": true
+      }
+    ]
+  }
+}

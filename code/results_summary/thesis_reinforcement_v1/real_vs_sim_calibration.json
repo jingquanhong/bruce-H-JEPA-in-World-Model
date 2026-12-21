@@ -1,0 +1,186 @@
+{
+  "hardware_deployment_qualified": false,
+  "sessions_count": 10,
+  "total_state_records": 13623,
+  "total_usable_sensor_records": 9840,
+  "total_quiet_sensor_records": 5318,
+  "total_motor_records": 467794,
+  "total_all_ten_valid_motor_records": 467794,
+  "total_invalid_motor_samples": 0,
+  "request_period_median_ms": 1.0001110000000002,
+  "host_exchange_median_ms": 0.60724,
+  "state_record_dt_median_ms": 44.74932600000159,
+  "voltage_V": {
+    "min": 15.297096252441406,
+    "median": 16.14935302734375,
+    "max": 16.33987045288086
+  },
+  "current_A": {
+    "median_of_medians": 0.3459969833493233,
+    "median_of_p95": 3.8305688142776484,
+    "max": 17.91739273071289
+  },
+  "quiet_imu_first_diff_rms_mean": {
+    "accel_m_s2": [
+      0.09796329884246609,
+      0.0655575265922378,
+      0.04791852615118968
+    ],
+    "gyro_rad_s": [
+      0.0032399874305666645,
+      0.004624807183215919,
+      0.008146089782901739
+    ]
+  },
+  "current_loop_identification": {
+    "episode": "output/bruce_repair_20261129/hardware/step-20261129-022239",
+    "standing_samples": 34628,
+    "held_out_transfer_samples": 1349,
+    "selected_model": {
+      "command_lag_ms": 2.0,
+      "current_response_tau_ms": 0.25,
+      "standing_rmse_Nm": 0.01283249937352292,
+      "held_out_transfer_rmse_Nm": 0.04836659741752212
+    },
+    "uncalibrated_10ms_model": {
+      "command_lag_ms": 0.0,
+      "current_response_tau_ms": 10.0,
+      "standing_rmse_Nm": 0.055674285074757544,
+      "held_out_transfer_rmse_Nm": 0.21345108090319923
+    },
+    "held_out_error_ratio_10ms_to_selected": 4.413192002335702,
+    "per_motor_fit": [
+      {
+        "motor": 1,
+        "feedforward_scale": 0.9583667274787663,
+        "kp_Nm_rad": 3.3133473292618305,
+        "kd_Nm_s_rad": 0.3207923888906863,
+        "bias_Nm": -0.000194653715725579,
+        "design_condition": 786.5850712225918,
+        "held_out_rmse_Nm": 0.01692577553111051
+      },
+      {
+        "motor": 2,
+        "feedforward_scale": 0.9843200189700869,
+        "kp_Nm_rad": 13.485825465320946,
+        "kd_Nm_s_rad": 0.26686989958079566,
+        "bias_Nm": 0.0006751968666556252,
+        "design_condition": 3049.6001680456284,
+        "held_out_rmse_Nm": 0.04843989002557026
+      },
+      {
+        "motor": 3,
+        "feedforward_scale": 0.9790963421451564,
+        "kp_Nm_rad": 10.591986598128647,
+        "kd_Nm_s_rad": 0.30375730990829997,
+        "bias_Nm": 0.0007448244849825869,
+        "design_condition": 2561.6122479299224,
+        "held_out_rmse_Nm": 0.042496567855819053
+      },
+      {
+        "motor": 4,
+        "feedforward_scale": 0.9657296562916372,
+        "kp_Nm_rad": 8.448669672802009,
+        "kd_Nm_s_rad": 0.28777755866281574,
+        "bias_Nm": -0.04529533432212851,
+        "design_condition": 3933.9986284165025,
+        "held_out_rmse_Nm": 0.10320837304610767
+      },
+      {
+        "motor": 5,
+        "feedforward_scale": 0.97731500220704,
+        "kp_Nm_rad": 7.089321581593822,
+        "kd_Nm_s_rad": 0.2911876948183878,
+        "bias_Nm": 0.0014409322742512387,
+        "design_condition": 2868.641225615738,
+        "held_out_rmse_Nm": 0.04398393935556103
+      },
+      {
+        "motor": 6,
+        "feedforward_scale": 0.9320859519954048,
+        "kp_Nm_rad": 3.4655444282774877,
+        "kd_Nm_s_rad": 0.3089024348661842,
+        "bias_Nm": -0.000361692761521315,
+        "design_condition": 113.68462106989533,
+        "held_out_rmse_Nm": 0.021350131987168192
+      },
+      {
+        "motor": 7,
+        "feedforward_scale": 0.9857628831480632,
+        "kp_Nm_rad": 7.60739179749115,
+        "kd_Nm_s_rad": 0.32202581284926524,
+        "bias_Nm": -0.0010524390871742284,
+        "design_condition": 2277.2887238731664,
+        "held_out_rmse_Nm": 0.04875672337457933
+      },
+      {
+        "motor": 8,
+        "feedforward_scale": 0.9898235132848879,
+        "kp_Nm_rad": 5.362369101986974,
+        "kd_Nm_s_rad": 0.3353258234192254,
+        "bias_Nm": -0.0010458654035412351,
+        "design_condition": 3446.4145137698374,
+        "held_out_rmse_Nm": 0.043731704560171725
+      },
+      {
+        "motor": 9,
+        "feedforward_scale": 0.9668698707397412,
+        "kp_Nm_rad": 7.566649776823115,
+        "kd_Nm_s_rad": 0.2933905032777663,
+        "bias_Nm": 0.04804936439981233,
+        "design_condition": 4096.201777123289,
+        "held_out_rmse_Nm": 0.10806431899016504
+      },
+      {
+        "motor": 10,
+        "feedforward_scale": 0.9722067541276608,
+        "kp_Nm_rad": 7.193732573099922,
+        "kd_Nm_s_rad": 0.29281900635349756,
+        "bias_Nm": -0.0030799042053795134,
+        "design_condition": 3130.480223810328,
+        "held_out_rmse_Nm": 0.03861686881006828
+      }
+    ],
+    "exchange_duration_p95_ms": 0.841154,
+    "limitations": [
+      "Factory .35 Nm/A assumed, no load-cell measurement",
+      "Individual device sample time unavailable",
+      "Only standing and double-support transfer; no identified single-support behavior",
+      "Position-error excitation can be too small to identify Kp independently",
+      "This fits current loop and publication delay, not mechanical inertia, backlash or a successful trajectory"
+    ]
+  },
+  "world_model_auxiliary_rmse": {
+    "hierarchy_mixed": {
+      "sim_joint_rmse_rad_mean": 0.057400876035292946,
+      "real_joint_rmse_rad_mean": 0.0071474093322952586,
+      "l2_max_foot_rmse_mm_mean": 0.2997614598522584,
+      "l3_max_foot_rmse_mm_mean": 7.579632879545291
+    },
+    "hierarchy_sim_only": {
+      "sim_joint_rmse_rad_mean": 0.015053224749863148,
+      "real_joint_rmse_rad_mean": 0.014953354373574257,
+      "l2_max_foot_rmse_mm_mean": 0.27906296600122005,
+      "l3_max_foot_rmse_mm_mean": 9.642452312012514
+    },
+    "flat_mixed": {
+      "sim_joint_rmse_rad_mean": 0.05760863050818443,
+      "real_joint_rmse_rad_mean": 0.0072584813460707664,
+      "l2_max_foot_rmse_mm_mean": 0.24591064235816398,
+      "l3_max_foot_rmse_mm_mean": 6.723933232327302
+    },
+    "flat_sim_only": {
+      "sim_joint_rmse_rad_mean": 0.015077294471363226,
+      "real_joint_rmse_rad_mean": 0.014913102301458517,
+      "l2_max_foot_rmse_mm_mean": 0.2517036870510007,
+      "l3_max_foot_rmse_mm_mean": 8.850783730546633
+    }
+  },
+  "unresolved": [
+    "Actual armless robot mass/inertia not weighed",
+    "Foot switch thresholds and contact compliance not identified",
+    "Current-loop host timing fit exists; mechanical response under single support remains unidentified",
+    "External calibrated simulation RGBD is not a real Orbbec extrinsic calibration",
+    "Effective decimated IMU variability cannot validate synthetic 500Hz white-noise assumptions"
+  ]
+}
